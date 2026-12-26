@@ -8,6 +8,8 @@ Pídele una página a Claude y seguramente te va a dar la misma que a todos: deg
 
 Hecha para la comunidad **AI Scholars**. Gratis y abierta para quien la quiera usar.
 
+**[Instalar](#instálala-en-un-minuto)** · **[Ver páginas hechas](#páginas-hechas-con-la-skill)** · **[Cómo trabaja](#cómo-trabaja)**
+
 ## Instálala en un minuto
 
 Abre Claude Code y escribe estos dos comandos, uno por uno:
@@ -36,29 +38,53 @@ La skill se activa sola. También puedes llamarla directo con `/web-unica:web-un
 
 Entre más le cuentes de tu negocio, mejor queda: qué vendes, quién te compra, cómo es tu local, qué dicen tus clientes cuando llegan.
 
-## Lo que sale
+## Páginas hechas con la skill
 
-Tres páginas de ejemplo, hechas con la misma skill. Los negocios son ficticios.
+Mismo proceso, tres resultados que no se parecen. Los negocios son ficticios; las animaciones y capturas son de las páginas reales.
 
-### Una taquería en Monterrey
+### La Última Vuelta
 
-![Página de la taquería La Última Vuelta, con un trompo gigante](docs/taqueria.png)
+![El trompo de la taquería se rebaja mientras avanza el menú](docs/taqueria.gif)
 
-Rótulo pintado a mano. El trompo gira y **se va acabando mientras lees el menú**. [Ver código](examples/taqueria/index.html)
+El trompo gira y **se va acabando mientras lees el menú**. Cuando llegas al final, ya casi no quedan tacos.
 
-### El portafolio de una estudiante de robótica
+| Lo que se pidió | Dirección | Letra | Color |
+|---|---|---|---|
+| "Una taquería en Monterrey" | Rótulo pintado a mano | Shrikhand y Barlow Condensed | Amarillo lámina y bermellón |
 
-![Portafolio de Renata Ibarra, con un brazo robótico en vista explotada](docs/robotica.png)
+![Capturas de la página en escritorio y celular](docs/taqueria.png)
 
-Kit de plástico para armar. **Desarmas su robot con un deslizador** y arrancas las letras de su nombre. [Ver código](examples/robotica/index.html)
+[Ver el código de esta página](examples/taqueria/index.html)
 
-### Una comunidad para aprender IA
+### Renata Ibarra
 
-![Página de la comunidad Segunda Pregunta, en azul y rosa](docs/comunidad-ia.png)
+![Un brazo robótico se separa en piezas y se vuelve a armar](docs/robotica.gif)
 
-Lotería impresa a dos tintas. **Volteas las cartas** para entender qué es una alucinación, un agente o el contexto. [Ver código](examples/comunidad-ia/index.html)
+**Desarmas su robot con un deslizador** y arrancas las letras de su nombre, como piezas de un kit. Cada proyecto cuenta qué le falló.
 
-Para verlas en movimiento, descarga el repo (botón verde **Code**, luego **Download ZIP**) y abre cualquier `index.html` en tu navegador.
+| Lo que se pidió | Dirección | Letra | Color |
+|---|---|---|---|
+| "Un portafolio de un estudiante de robótica" | Kit de plástico para armar | Saira Stencil One y Schibsted Grotesk | Menta y naranja |
+
+![Capturas de la página en escritorio y celular](docs/robotica.png)
+
+[Ver el código de esta página](examples/robotica/index.html)
+
+### Segunda Pregunta
+
+![Las cartas de lotería se voltean y explican conceptos de IA](docs/comunidad-ia.gif)
+
+**Volteas las cartas de lotería** para entender qué es una alucinación, un agente o el contexto.
+
+| Lo que se pidió | Dirección | Letra | Color |
+|---|---|---|---|
+| "Una landing para una comunidad que enseña a usar IA" | Lotería impresa a dos tintas | Dela Gothic One y Atkinson Hyperlegible | Rosa y azul |
+
+![Capturas de la página en escritorio y celular](docs/comunidad-ia.png)
+
+[Ver el código de esta página](examples/comunidad-ia/index.html)
+
+Para probarlas tú, descarga el repo (botón verde **Code**, luego **Download ZIP**) y abre cualquier `index.html` de la carpeta `examples` en tu navegador.
 
 ## Cómo trabaja
 
