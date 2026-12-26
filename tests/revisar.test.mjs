@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { revisarHtml } from '../plugins/web-unica/skills/web-unica/scripts/revisar.mjs';
+
+test('detecta lo genérico', () => {
+  const { errores, avisos } = revisarHtml('<html><style>a{background:linear-gradient(#8b5cf6,#ffffff)}</style><p>Lleva tu negocio al siguiente nivel 🚀</p></html>');
+  const todo = [...errores, ...avisos].join('\n');
+  for (const esperado of ['siguiente nivel', '🚀', 'lang', 'viewport', 'title', 'morado']) assert.ok(todo.includes(esperado), esperado);
+});
+
+test('no marca una página sana', () => {
+  const r = revisarHtml('<html lang="es"><head><title>Tacos</title><meta name="viewport" content="width=device-width"><meta name="description" content="x"><style>a{background:linear-gradient(#ffc21a,#b3140a)}</style></head><p>Trompo desde las 7 → pm ©</p></html>');
+  assert.deepEqual(r, { errores: [], avisos: [] });
+});

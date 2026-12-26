@@ -1,0 +1,14 @@
+{
+  "name": "web-unica",
+  "displayName": "Web Única",
+  "version": "1.0.0",
+  "description": "Páginas web con dirección estética propia, textos reales y revisión automática. Nada genérico.",
+  "author": {
+    "name": "Gilberto-Tec",
+    "url": "https://github.com/Gilberto-Tec"
+  },
+  "homepage": "https://github.com/Gilberto-Tec/web-unica",
+  "repository": "https://github.com/Gilberto-Tec/web-unica",
+  "license": "MIT",
+  "keywords": ["web", "landing", "portafolio", "diseño", "frontend", "español"]
+}

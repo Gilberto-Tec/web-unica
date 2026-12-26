@@ -1,0 +1,17 @@
+{
+  "name": "web-unica",
+  "description": "Plugins de Claude Code para hacer páginas web con personalidad propia.",
+  "owner": {
+    "name": "Gilberto-Tec",
+    "url": "https://github.com/Gilberto-Tec"
+  },
+  "plugins": [
+    {
+      "name": "web-unica",
+      "source": "./plugins/web-unica",
+      "description": "Páginas web con dirección estética propia, textos reales y revisión automática. Nada genérico.",
+      "category": "design",
+      "tags": ["web", "landing", "portafolio", "diseño", "español"]
+    }
+  ]
+}

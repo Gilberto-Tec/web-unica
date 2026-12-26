@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<!--
+DIRECCIÓN: Kit de plástico para armar
+SE VE COMO: marco de piezas inyectadas en verde menta, con número en cada pieza e instructivo doblado
+SE RECUERDA POR: puedes desarmar su robot con un deslizador y arrancar las letras de su nombre
+-->
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renata Ibarra · Estudiante de robótica</title>
+<meta name="description" content="Portafolio de Renata Ibarra, estudiante de robótica en Monterrey: tres máquinas, cómo están hechas y qué les falló. Busca prácticas para agosto de 2027.">
+<meta name="theme-color" content="#83dbb4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Schibsted+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --menta: #83dbb4; --menta-luz: #c9f2df; --plastico: #0c6b50; --hondo: #06382b; --naranja: #ff6a2b; --papel: #f3fbf7;
+  --titulo: "Saira Stencil One", sans-serif; --texto: "Schibsted Grotesk", sans-serif;
+  --e1: .25rem; --e2: .5rem; --e3: 1rem; --e4: 1.75rem; --e5: 3rem; --e6: 5.5rem; --e7: 9rem;
+  --lado: clamp(1.1rem, 4.5vw, 4.5rem);
+  --barra: clamp(9px, 1.1vw, 16px);
+  --resorte: cubic-bezier(.3, 1.6, .5, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--menta); color: var(--hondo); font: 400 clamp(1.03rem, .98rem + .25vw, 1.18rem)/1.55 var(--texto); overflow-x: clip; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 400; line-height: .95; text-wrap: balance; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 4px solid var(--naranja); outline-offset: 3px; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Marco del kit */
+.kit { padding: var(--e3) 0 var(--e5) var(--lado); }
+.marco { border: var(--barra) solid var(--plastico); border-right: 0; border-radius: 1.6rem 0 0 1.6rem; position: relative; }
+.fila { display: flex; position: relative; }
+.fila + .fila { border-top: var(--barra) solid var(--plastico); }
+.letra { flex: 1 1 0; min-width: 0; position: relative; display: grid; place-items: center; cursor: pointer; padding: clamp(1.1rem, 2.4vw, 2.2rem) 0; -webkit-user-select: none; user-select: none; }
+.letra::before, .letra::after { content: ""; position: absolute; left: 50%; width: calc(var(--barra) * .7); height: clamp(1.6rem, 4vw, 3.7rem); margin-left: calc(var(--barra) * -.35); background: var(--plastico); transition: scale .15s; }
+.letra::before { top: 0; transform-origin: 0 0; } .letra::after { bottom: 0; transform-origin: 0 100%; }
+.letra i { font: 400 clamp(4.4rem, 21vw, 19.5rem)/.82 var(--titulo); color: var(--plastico); position: relative; z-index: 1; transition: transform .45s var(--resorte), color .15s; }
+.letra small { position: absolute; left: .5rem; bottom: .35rem; font-size: .82rem; font-weight: 700; }
+.letra.suelta i { transform: translateY(14%) rotate(var(--g)); color: var(--naranja); }
+.letra.suelta::before, .letra.suelta::after { scale: 1 .3; }
+@media (hover: hover) { .letra:hover i { transform: translateY(-3%) rotate(calc(var(--g) * .4)); color: var(--naranja); } }
+.placa { display: grid; gap: var(--e3); padding: var(--e4) var(--lado) var(--e4) clamp(1rem, 2.5vw, 2.5rem); }
+.placa p { max-width: 34em; font-size: 1.12em; line-height: 1.45; }
+.boton { display: inline-flex; align-items: center; min-height: 3.3rem; padding: .5rem 1.6rem; border: 0; border-radius: 99rem; background: var(--naranja); color: var(--hondo); font: 700 1.05rem/1.2 var(--texto); text-decoration: none; position: relative; transition: transform .25s var(--resorte); }
+.boton::before, .boton::after { content: ""; position: absolute; top: calc(50% - 5px); width: 1rem; height: 10px; background: var(--naranja); transition: scale .15s; }
+.boton::before { right: 100%; transform-origin: 100% 0; } .boton::after { left: 100%; transform-origin: 0 0; }
+.placa .boton { justify-self: start; margin-left: 1rem; }
+@media (hover: hover) { .boton:hover { transform: rotate(-2deg) scale(1.04); } .boton:hover::before, .boton:hover::after { scale: .3 1; } }
+
+/* K-01: vista explotada */
+.explota { background: var(--hondo); color: var(--menta-luz); padding: var(--e6) var(--lado); position: relative; }
+.explota h2 { font-size: clamp(3.4rem, 9.6vw, 9rem); color: var(--menta); margin-left: -.03em; }
+.explota .intro { max-width: 34em; margin-top: var(--e3); }
+.mesa { display: grid; gap: var(--e4); margin-top: var(--e4); }
+.mesa svg { width: 100%; height: auto; display: block; max-height: 88svh; overflow: visible; }
+.pieza { transform: translate(calc(var(--x, 0) * var(--sep) * 1px), calc(var(--y, 0) * var(--sep) * 1px)); }
+.pieza :is(path, rect, circle) { stroke: var(--hondo); stroke-width: 5; stroke-linejoin: round; fill: var(--menta); transition: fill .15s; }
+.pieza .osc { fill: var(--plastico); }
+.pieza.viva :is(path, rect, circle) { fill: var(--naranja); }
+.pieza text { font: 400 25px var(--titulo); fill: var(--menta-luz); }
+.guia { stroke: var(--menta); stroke-width: 2.5; stroke-dasharray: 7 7; opacity: calc(var(--sep) * .9); }
+.control { display: grid; gap: .4rem; font-weight: 700; }
+.control span { display: flex; justify-content: space-between; font-weight: 400; }
+.control i { font-style: normal; }
+input[type=range] { appearance: none; width: 100%; height: 3rem; background: linear-gradient(var(--plastico), var(--plastico)) 50% / 100% 12px no-repeat; cursor: grab; margin: 0; }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 3.2rem; height: 2.6rem; border-radius: .7rem; background: var(--naranja); border: 5px solid var(--hondo); outline: 3px solid var(--naranja); }
+input[type=range]::-moz-range-thumb { width: 2.6rem; height: 2rem; border-radius: .7rem; background: var(--naranja); border: 5px solid var(--hondo); outline: 3px solid var(--naranja); }
+.piezas { list-style: none; padding: 0; border-top: 3px solid var(--plastico); }
+.piezas li { display: grid; grid-template-columns: 3rem 1fr; padding: .7rem 0; border-bottom: 3px solid var(--plastico); line-height: 1.4; }
+.piezas li b { font: 400 1.5rem/1.1 var(--titulo); color: var(--menta); }
+.piezas li.viva b { color: var(--naranja); }
+.nota { margin-top: var(--e4); max-width: 34em; }
+.nota strong { color: var(--naranja); }
+
+/* K-02 y K-03: hojas de instructivo */
+.hojas { padding: var(--e6) 0; }
+.hoja { background: var(--papel); position: relative; padding: var(--e4) var(--lado) var(--e5); }
+.hoja h2 { font-size: clamp(3rem, 11vw, 8.5rem); color: var(--plastico); }
+.hoja svg { display: block; width: 100%; height: auto; }
+.hoja dl { display: grid; gap: var(--e3); margin-top: var(--e3); }
+.hoja dt { font-weight: 700; } .hoja dd { margin: 0; }
+.hoja .fallo { background: var(--naranja); padding: 1rem 1.2rem; }
+/* La hoja de Lázaro sale del marco por la derecha, con la esquina doblada */
+.pista { margin-left: var(--lado); padding-left: clamp(1.1rem, 4vw, 4rem); border-radius: 1.6rem 0 0 1.6rem; }
+.pista::after { content: ""; position: absolute; left: 0; bottom: 0; width: 5rem; height: 5rem; background: linear-gradient(45deg, var(--menta) 50%, var(--plastico) 50%); border-top-right-radius: 1.6rem; }
+.pista { padding-bottom: 7rem; }
+.pista svg { width: calc(100% + clamp(1.1rem, 4vw, 4rem) + var(--lado)); margin-left: calc(-1 * clamp(1.1rem, 4vw, 4rem)); }
+.riego { background: none; padding-top: var(--e5); display: grid; gap: var(--e4); }
+.riego svg { margin-inline: calc(-1 * var(--lado) / 2); width: calc(100% + var(--lado)); }
+.trazo { fill: none; stroke: var(--hondo); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Lista de partes */
+.partes { padding: 0 var(--lado) var(--e6); display: grid; gap: var(--e4); }
+.partes h2 { font-size: clamp(2.6rem, 8vw, 6rem); }
+.partes ul { list-style: none; padding: 0; columns: 17rem; column-gap: 2.5rem; }
+.partes li { break-inside: avoid; display: flex; gap: .8rem; padding: .55rem 0; align-items: baseline; }
+.partes li b { font: 400 1.9rem/1 var(--titulo); min-width: 2.6rem; color: var(--plastico); }
+
+/* Falta una pieza */
+.falta { background: var(--naranja); padding: var(--e6) var(--lado) var(--e5); overflow: clip; }
+.falta h2 { font-size: clamp(4rem, 19vw, 17rem); line-height: .82; margin-left: -.03em; white-space: nowrap; }
+.hueco { border: 5px dashed var(--hondo); border-radius: 2rem; padding: var(--e4) clamp(1.1rem, 4vw, 3rem); margin-top: clamp(2.2rem, 6vw, 5.5rem); display: grid; gap: var(--e3); }
+.hueco p { max-width: 36em; }
+.falta .boton { background: var(--hondo); color: var(--papel); justify-self: start; margin-left: 1rem; }
+.falta .boton::before, .falta .boton::after { background: var(--hondo); }
+.falta :focus-visible { outline-color: var(--hondo); }
+footer { background: var(--naranja); padding: 0 var(--lado) var(--e4); }
+
+@media (min-width: 860px) {
+  .placa { grid-template-columns: 1fr auto; align-items: center; }
+  .mesa { grid-template-columns: 1.15fr 1fr; gap: var(--e5); align-items: start; }
+  .explota .intro { max-width: 27em; }
+  .mesa svg { order: 1; margin-top: -19rem; }
+  .pista { margin-left: 14vw; }
+  .pista svg { margin-top: -5rem; }
+  .pista dl { grid-template-columns: 1fr 1fr 1.1fr; gap: var(--e4); margin-top: var(--e4); }
+  .riego { grid-template-columns: 5fr 7fr; align-items: center; padding-top: var(--e6); }
+  .riego svg { margin: -3rem 0 0; width: calc(100% + var(--lado)); }
+  .riego dl { max-width: 40em; }
+  .partes { grid-template-columns: 5fr 8fr; }
+  .hueco { grid-template-columns: 1fr auto; align-items: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .letra i { animation: moldea .7s var(--resorte) backwards; animation-delay: calc(var(--i) * 55ms); }
+  @keyframes moldea { from { transform: scaleY(.05); opacity: 0; } }
+  .mesa svg.mueve .pieza { transition: transform .5s var(--resorte); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="kit">
+    <h1 class="oculto">Renata Ibarra, estudiante de robótica</h1>
+    <div class="marco">
+      <div class="fila" aria-hidden="true" id="fila1"></div>
+      <div class="fila" aria-hidden="true" id="fila2"></div>
+      <div class="fila"><div class="placa">
+        <p>Estudio robótica en Monterrey, sexto semestre. Diseño, imprimo, sueldo y programo mis propias máquinas. Aquí están tres, desarmadas, con todo y lo que les falló.</p>
+        <!-- CAMBIAR: correo de muestra -->
+        <a class="boton" href="mailto:renata@example.com">Escribirle a Renata</a>
+      </div></div>
+    </div>
+  </header>
+
+  <section class="explota" aria-labelledby="k1">
+    <h2 id="k1">Pinza Tímida</h2>
+    <p class="intro">Un brazo de escritorio que agarra cosas frágiles. Mide la corriente del motor y, cuando siente resistencia, deja de apretar. La entrené con conchas de la panadería de mi calle.</p>
+    <div class="mesa">
+      <svg viewBox="0 0 690 860" id="brazo" style="--sep:1" role="img" aria-label="Vista explotada del brazo: base, hombro, antebrazo, muñeca y dos dedos, numerados del 1 al 6">
+        <path class="guia" d="M250 800V500M250 500L200 330M200 330L390 170M390 170L520 130"/>
+        <g class="pieza" data-n="1" style="--y:40"><path class="osc" d="M130 740h240l30 56H100Z"/><rect x="170" y="700" width="160" height="42" rx="10"/><circle cx="196" cy="768" r="8"/><circle cx="304" cy="768" r="8"/><text x="34" y="782">1</text></g>
+        <g class="pieza" data-n="2" style="--y:-34;--x:0"><path d="M206 700v-70a44 44 0 0 1 88 0v70Z"/><circle class="osc" cx="250" cy="632" r="24"/><circle cx="250" cy="632" r="7"/><text x="330" y="650">2</text></g>
+        <g class="pieza" data-n="3" style="--y:-104;--x:-14"><path d="M222 640L150 430a36 36 0 0 1 68-24l68 212a34 34 0 0 1-64 22Z"/><path class="osc" d="M226 582l-44-128 22-8 42 128Z"/><text x="104" y="560">3</text></g>
+        <g class="pieza" data-n="4" style="--y:-150;--x:-14"><circle cx="184" cy="418" r="50"/><circle class="osc" cx="184" cy="418" r="26"/><circle cx="184" cy="418" r="8"/><text x="96" y="400">4</text></g>
+        <g class="pieza" data-n="5" style="--y:-172;--x:44"><path d="M196 384l190-84a30 30 0 0 1 26 54l-190 86a30 30 0 0 1-26-56Z"/><path class="osc" d="M246 388l120-54 8 18-120 54Z"/><text x="300" y="318">5</text></g>
+        <g class="pieza" data-n="6" style="--y:-196;--x:96"><path class="osc" d="M392 282l44-18 32 74-44 20Z"/><path d="M438 262c40-40 76-34 100-8l-16 20c-22-16-44-10-66 14Z"/><path d="M466 332c44 14 80-4 92-38l-24-8c-12 22-32 26-60 18Z"/><text x="438" y="232">6</text></g>
+      </svg>
+      <div>
+        <label class="control" for="desarma">Desarma el brazo
+          <input type="range" id="desarma" min="0" max="100" value="100">
+          <span aria-hidden="true"><i>Armado</i><i>En piezas</i></span>
+        </label>
+        <ol class="piezas">
+          <li data-n="1"><b>1</b><span>Base con contrapeso: un kilo de tuercas que nadie quería en el taller.</span></li>
+          <li data-n="2"><b>2</b><span>Hombro impreso en PETG, con balero de patineta.</span></li>
+          <li data-n="3"><b>3</b><span>Brazo hueco. Los cables van por dentro desde la versión tres.</span></li>
+          <li data-n="4"><b>4</b><span>Codo con encoder magnético.</span></li>
+          <li data-n="5"><b>5</b><span>Antebrazo con el ESP32 y el sensor de corriente INA219.</span></li>
+          <li data-n="6"><b>6</b><span>Dedos de silicón, moldeados en un recipiente para hielos.</span></li>
+        </ol>
+      </div>
+    </div>
+    <p class="nota"><strong>Lo que falló:</strong> leía la corriente cada 200 milisegundos y para entonces la concha ya era migaja. Bajé la lectura a 10 y agregué un filtro para el ruido del motor.</p>
+  </section>
+
+  <div class="hojas">
+    <article class="hoja pista">
+      <h2>Lázaro</h2>
+      <svg viewBox="0 0 1200 330" role="img" aria-label="Robot de dos ruedas siguiendo una línea curva en el piso">
+        <path id="linea" class="trazo" style="stroke-width:16" d="M-40 250C160 250 180 90 350 90S560 270 740 270 960 130 1260 130"/>
+        <g id="carrito"><rect x="-62" y="-40" width="124" height="80" rx="16" fill="#ff6a2b" stroke="#06382b" stroke-width="6"/><rect x="-40" y="-56" width="58" height="18" rx="6" fill="#06382b"/><rect x="-40" y="38" width="58" height="18" rx="6" fill="#06382b"/><circle cx="40" cy="-18" r="7" fill="#06382b"/><circle cx="40" cy="0" r="7" fill="#06382b"/><circle cx="40" cy="18" r="7" fill="#06382b"/></g>
+      </svg>
+      <dl>
+        <div><dt>Qué hace</dt><dd>Sigue una línea negra y, si la pierde, regresa a buscarla en espiral. Por eso el nombre.</dd></div>
+        <div><dt>Con qué</dt><dd>Dos impresoras muertas: motores, engranes y hasta los tornillos. Lo único comprado fue el arreglo de sensores.</dd></div>
+        <div class="fallo"><dt>Lo que falló</dt><dd>En mi casa funcionaba y en la escuela no. Era la luz del salón. Ahora se calibra solo dando una vuelta antes de arrancar.</dd></div>
+      </dl>
+    </article>
+
+    <article class="hoja riego">
+      <div>
+        <h2>Doña Regadera</h2>
+        <dl>
+          <div><dt>Qué hace</dt><dd>Riega las catorce macetas de mi abuela. Baja una sonda, mide la humedad y decide si toca agua.</dd></div>
+          <div><dt>Con qué</dt><dd>Riel de cortina, bomba de pecera, Raspberry Pi y ROS 2.</dd></div>
+          <div class="fallo"><dt>Lo que falló</dt><dd>Regó el teléfono de mi tía. Desde entonces una cámara confirma que abajo hay una maceta.</dd></div>
+        </dl>
+      </div>
+      <svg viewBox="0 0 800 560" role="img" aria-label="Robot colgado de un riel que riega una fila de macetas">
+        <path class="trazo" style="stroke-width:16;stroke:#0c6b50" d="M0 70H860"/>
+        <path class="trazo" d="M390 130v130M350 260h80l-14 34h-52Z"/>
+        <rect x="320" y="52" width="140" height="92" rx="18" fill="#ff6a2b" stroke="#06382b" stroke-width="6"/><circle cx="352" cy="52" r="17" fill="#06382b"/><circle cx="428" cy="52" r="17" fill="#06382b"/><circle cx="390" cy="102" r="20" fill="#f3fbf7" stroke="#06382b" stroke-width="6"/><circle cx="394" cy="104" r="7" fill="#06382b"/>
+        <path class="trazo" stroke-dasharray="4 20" d="M368 312v54M390 312v66M412 312v54"/>
+        <g fill="#0c6b50" stroke="#06382b" stroke-width="6" stroke-linejoin="round"><path d="M60 440h140l-18 104H78Z"/><path d="M320 440h140l-18 104H338Z"/><path d="M580 440h140l-18 104H598Z"/></g>
+        <path class="trazo" d="M130 440V330M130 390c-50 0-62-34-62-60 40 0 62 24 62 60ZM130 370c50 0 62-34 62-60-40 0-62 24-62 60ZM390 440v-44M650 440V250M650 400c-60 0-74-40-74-70 48 0 74 28 74 70ZM650 350c60 0 74-40 74-70-48 0-74 28-74 70ZM650 290c-44 0-54-28-54-52 36 0 54 20 54 52Z"/>
+      </svg>
+    </article>
+  </div>
+
+  <section class="partes" aria-labelledby="t-partes">
+    <h2 id="t-partes">Incluye estas partes</h2>
+    <ul>
+      <li><b>3</b><span>lenguajes: C++, Python y MATLAB</span></li>
+      <li><b>1</b><span>impresora 3D que ya reparé más veces de las que imprimió</span></li>
+      <li><b>2</b><span>programas de diseño: SolidWorks y KiCad</span></li>
+      <li><b>4</b><span>semestres dando asesorías de electrónica</span></li>
+      <li><b>1</b><span>cautín propio y pulso firme para montaje superficial</span></li>
+      <li><b>2</b><span>idiomas: español e inglés</span></li>
+    </ul>
+  </section>
+
+  <section class="falta" aria-labelledby="t-falta">
+    <h2 id="t-falta">Falta<br>una pieza</h2>
+    <div class="hueco">
+      <p>Busco prácticas para agosto de 2027, en un equipo que construya hardware y me deje equivocarme en prototipos y no en producción. Contesto el mismo día.</p>
+      <a class="boton" href="mailto:renata@example.com">Escribirle a Renata</a>
+    </div>
+  </section>
+</main>
+<footer><p>Página de ejemplo hecha con web-unica. Renata y sus máquinas son ficticias.</p></footer>
+<script>
+// Letras del marco: se arrancan con un toque (adorno; el nombre real está en el h1).
+let k = 0;
+for (const [id, palabra] of [['fila1', 'RENATA'], ['fila2', 'IBARRA']]) {
+  document.getElementById(id).innerHTML = [...palabra].map(l => `<div class="letra" style="--i:${k};${l === 'I' ? 'flex-grow:.55;' : ''}--g:${[-11, 8, -6, 13, -9, 10][k % 6]}deg"><i>${l}</i><small>${++k}</small></div>`).join('');
+}
+document.querySelector('.marco').addEventListener('click', e => e.target.closest('.letra')?.classList.toggle('suelta'));
+
+// Vista explotada
+const brazo = document.getElementById('brazo'), desarma = document.getElementById('desarma');
+desarma.addEventListener('input', () => brazo.style.setProperty('--sep', desarma.value / 100));
+const marcar = n => document.querySelectorAll('[data-n]').forEach(e => e.classList.toggle('viva', e.dataset.n === n));
+for (const e of document.querySelectorAll('[data-n]')) {
+  e.addEventListener('pointerenter', () => marcar(e.dataset.n));
+  e.addEventListener('pointerleave', () => marcar(null));
+}
+
+// Lázaro recorre la línea según el scroll
+const linea = document.getElementById('linea'), carrito = document.getElementById('carrito'), largo = linea.getTotalLength();
+const calma = matchMedia('(prefers-reduced-motion: reduce)');
+let pendiente = false;
+function rodar() {
+  pendiente = false;
+  const r = linea.ownerSVGElement.getBoundingClientRect();
+  const p = calma.matches ? .5 : Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+  const d = largo * (.06 + p * .86), a = linea.getPointAtLength(d), b = linea.getPointAtLength(d + 2);
+  carrito.setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI})`);
+}
+addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(rodar); } }, { passive: true });
+rodar();
+</script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<!--
+DIRECCIÓN: Lotería impresa en risografía
+SE VE COMO: fanzine a dos tintas, azul y rosa fluorescente, con trama de puntos y registro corrido
+SE RECUERDA POR: las cartas de lotería que explican la IA ("La Alucinación", "La Fuente", "El Agente")
+-->
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segunda Pregunta · Comunidad para aprender a usar IA</title>
+<meta name="description" content="Comunidad en español para aprender a usar IA en tu trabajo, preguntando mejor. Sesiones en vivo martes y jueves. La primera semana es gratis.">
+<meta name="theme-color" content="#ff7da6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rosa: #ff7da6; --azul: #17259c; --encima: #1c1050; --papel: #edf0ee;
+  --titulo: "Dela Gothic One", sans-serif; --texto: "Atkinson Hyperlegible", sans-serif;
+  --e1: .25rem; --e2: .5rem; --e3: 1rem; --e4: 1.75rem; --e5: 3.25rem; --e6: 6rem; --e7: 9rem;
+  --lado: clamp(1.1rem, 5vw, 5.5rem);
+  --trama: radial-gradient(circle, var(--azul) 34%, transparent 37%);
+  --salida: cubic-bezier(.16, 1, .3, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--papel); color: var(--azul); font: 400 clamp(1.06rem, 1rem + .3vw, 1.25rem)/1.55 var(--texto); overflow-x: clip; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 400; line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 4px solid var(--azul); outline-offset: 4px; }
+
+/* Botón: boleto con perforación; al pasar encima se imprime la segunda tinta */
+.boton { display: inline-block; padding: 1em 1.7em; background: var(--azul); color: var(--papel); font: 400 1.05rem/1.2 var(--titulo); text-decoration: none; -webkit-mask: radial-gradient(circle at 0 50%, transparent .55rem, #000 .6rem) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent .55rem, #000 .6rem) right / 51% 100% no-repeat; mask: radial-gradient(circle at 0 50%, transparent .55rem, #000 .6rem) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent .55rem, #000 .6rem) right / 51% 100% no-repeat; transition: background .2s, color .2s; }
+@media (hover: hover) { .boton:hover { background: var(--papel); color: var(--azul); } }
+
+/* Portada */
+.portada { background: var(--rosa); position: relative; padding: var(--e4) var(--lado) 13rem; overflow: clip; }
+.marca { font: 400 1.1rem/1 var(--titulo); position: relative; z-index: 2; }
+.signo { position: absolute; right: -46vw; top: -2rem; height: 104%; width: auto; }
+.signo .tinta1 { stroke: #ff9dbd; } .signo circle.tinta1 { fill: #ff9dbd; stroke: none; }
+.portada h1 { position: relative; z-index: 2; font-size: clamp(2.75rem, 11.6vw, 10rem); margin: var(--e5) 0 var(--e4) -.03em; max-width: 9.2em; }
+.portada :is(.marca, h1, .gancho) { -webkit-text-stroke: .28em var(--rosa); paint-order: stroke fill; }
+.portada h1 { -webkit-text-stroke-width: .1em; }
+.portada .gancho { position: relative; z-index: 2; max-width: 25em; font-size: 1.15em; margin-bottom: var(--e4); font-weight: 700; }
+.portada .boton { z-index: 2; }
+
+/* Cartas */
+.baraja { position: relative; z-index: 3; margin-top: -10rem; padding: 0 var(--lado) var(--e6); }
+.cartas { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem .9rem; }
+.cartas li { rotate: var(--g); transition: rotate .35s var(--salida), translate .35s var(--salida); }
+.cartas li:nth-child(even) { translate: 0 2.2rem; }
+.carta { display: block; width: 100%; aspect-ratio: 5 / 7.6; border: 0; padding: 0; background: none; cursor: pointer; perspective: 1200px; text-align: left; }
+.giro { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .6s var(--salida); }
+.carta[aria-pressed=true] .giro { transform: rotateY(180deg); }
+.cara { position: absolute; inset: 0; backface-visibility: hidden; background: var(--papel); border: 3px solid var(--azul); padding: .5rem; display: flex; flex-direction: column; overflow: hidden; }
+.cara svg { flex: 1; min-height: 0; width: 100%; background: var(--fondo, transparent); }
+.cara b { font: 400 clamp(.92rem, 3.9vw, 1.35rem)/1.05 var(--titulo); padding: .5rem 0 .15rem; }
+.cara.atras { transform: rotateY(180deg); background: var(--azul); color: var(--papel); padding: .85rem; gap: .5rem; justify-content: space-between; font-size: clamp(.9rem, 3.5vw, 1.08rem); line-height: 1.32; }
+.cara.atras em { font: 400 clamp(1rem, 4.1vw, 1.32rem)/1.12 var(--titulo); font-style: normal; color: var(--rosa); }
+@media (hover: hover) { .cartas li:hover { rotate: 0deg; translate: 0 -.6rem; } }
+.explica { margin-top: 5rem; max-width: 34em; }
+.explica h2 { font-size: clamp(2rem, 6vw, 4.2rem); margin-bottom: var(--e3); }
+
+/* Prueba */
+.prueba { background: var(--azul); color: var(--papel); padding: var(--e6) var(--lado); }
+.prueba :focus-visible { outline-color: var(--rosa); }
+.prueba h2 { font-size: clamp(2.4rem, 9vw, 7.4rem); color: var(--rosa); }
+.prueba > p { max-width: 36em; margin-top: var(--e4); }
+.dialogo { display: grid; gap: var(--e4); margin-top: var(--e5); }
+.dice { padding: 1.3rem 1.4rem; max-width: 40rem; }
+.dice h3 { font-size: 1.05rem; margin-bottom: .6rem; }
+.yo { background: var(--rosa); color: var(--azul); }
+.ella { border: 3px solid var(--rosa); }
+fieldset { border: 0; padding: 0; display: grid; gap: .7rem; min-width: 0; }
+legend { font: 400 1.35rem/1.15 var(--titulo); margin-bottom: .9rem; padding: 0; }
+.opcion { display: flex; gap: .8rem; align-items: center; min-height: 3.4rem; padding: .7rem 1rem; border: 3px solid var(--papel); cursor: pointer; line-height: 1.35; transition: transform .18s; }
+.opcion input { accent-color: var(--azul); width: 1.3rem; height: 1.3rem; flex: none; margin: 0; }
+.opcion:has(:checked) { background: var(--papel); color: var(--azul); transform: translateX(.5rem); }
+.opcion:has(:focus-visible) { outline: 4px solid var(--rosa); outline-offset: 3px; }
+.opcion input:focus-visible { outline: 0; }
+.aclara { font-size: .95em; }
+
+/* Semana */
+.semana { padding: var(--e6) var(--lado); position: relative; }
+.semana h2 { font-size: clamp(2.3rem, 7.5vw, 6rem); max-width: 10em; }
+.dias { margin-top: var(--e5); display: grid; gap: var(--e5); }
+.dia h3 { font-size: clamp(3.2rem, 14vw, 9rem); line-height: .9; color: var(--azul); text-shadow: .045em .045em 0 var(--rosa); }
+.dia p { max-width: 27em; margin-top: .8rem; }
+
+/* Entrar */
+.entrar { background: var(--rosa); padding: var(--e6) var(--lado) var(--e5); position: relative; display: grid; gap: var(--e5); }
+/* Orilla perforada, como planilla de cartas */
+.entrar::before { content: ""; position: absolute; inset: -.9rem 0 auto; height: 1.8rem; background: radial-gradient(circle, var(--papel) .6rem, transparent .65rem) 50% 0 / 2.4rem 1.8rem repeat-x; }
+.precio { font: 400 clamp(5.5rem, 29vw, 23rem)/.8 var(--titulo); letter-spacing: -.05em; margin-left: -.05em; }
+.precio small { display: block; font-size: 1.4rem; letter-spacing: 0; line-height: 1.2; margin: 1.4em 0 0 .3rem; }
+.entrar h2 { font-size: clamp(1.9rem, 5vw, 3.6rem); margin-bottom: var(--e3); }
+.entrar ul { padding-left: 1.2em; margin: var(--e3) 0 var(--e4); }
+.entrar li { margin-bottom: .4em; }
+footer { margin-top: -1px; background: var(--rosa); padding: var(--e3) var(--lado) var(--e4); }
+
+@media (min-width: 860px) {
+  .portada { padding-bottom: 17rem; }
+  .portada h1 { font-size: clamp(5rem, 9.6vw, 10rem); }
+  .signo { right: -7vw; top: -3rem; height: 118%; mix-blend-mode: multiply; }
+  .signo .tinta1 { stroke: #ff5a8e; } .signo circle.tinta1 { fill: #ff5a8e; }
+  .baraja { margin-top: -14rem; padding-inline: 0; }
+  .cartas { display: flex; gap: 0; justify-content: center; }
+  .cartas li { width: 16.6vw; max-width: 19rem; margin: calc(var(--sube) * 1px) -.35vw 0; }
+  .cartas li:nth-child(even) { translate: none; }
+  .cartas li:is(:hover, :focus-within) { z-index: 2; translate: 0 -1.2rem; }
+  .cara b { font-size: clamp(.95rem, 1.45vw, 1.4rem); }
+  .cara.atras { font-size: clamp(.86rem, 1.12vw, 1.08rem); padding: 1.1rem; }
+  .cara.atras em { font-size: clamp(1rem, 1.5vw, 1.45rem); }
+  .explica { margin: var(--e5) 0 0 38vw; padding-right: var(--lado); }
+  .dialogo { grid-template-columns: 1fr 1fr; align-items: start; }
+  .dialogo > :nth-child(2) { margin-top: 4rem; }
+  .dialogo > :nth-child(4) { margin-top: 3rem; }
+  .dia { display: grid; grid-template-columns: minmax(0, 1.5fr) 1fr; align-items: end; gap: 2rem; }
+  .dia:nth-child(2) { margin-left: 12vw; } .dia:nth-child(3) { margin-left: 4vw; }
+  .entrar { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; }
+  .precio { font-size: min(16vw, 18rem); }
+  .precio small { margin-top: 2.6em; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cartas li { animation: reparte .8s var(--salida) backwards; animation-delay: calc(var(--i) * 90ms + 250ms); }
+  @keyframes reparte { from { translate: -30vw 60vh; rotate: -50deg; } }
+  .signo .tinta2 { animation: registra 1.1s var(--salida) both .1s; }
+  @keyframes registra { from { transform: translate(-70px, 50px); } }
+  .ella.cambia { animation: imprime .45s var(--salida); }
+  @keyframes imprime { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  @supports (animation-timeline: view()) {
+    .dia h3 { animation: corre linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    @keyframes corre { from { text-shadow: .35em .12em 0 var(--rosa); } }
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="p-azul" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4.5" cy="4.5" r="2.7" fill="#17259c"/></pattern>
+  <pattern id="p-rosa" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><circle cx="4" cy="4" r="2.7" fill="#ff7da6"/></pattern>
+</defs></svg>
+<main>
+  <header class="portada">
+    <svg class="signo" viewBox="0 0 520 900" aria-hidden="true">
+      <g fill="none" stroke-width="130" stroke-linecap="butt"><path class="tinta1" d="M110 290C110 60 420 60 420 290c0 170-160 160-160 340"/><path class="tinta2" stroke="url(#p-azul)" d="M130 306C130 76 440 76 440 306c0 170-160 160-160 340"/></g>
+      <circle class="tinta1" cx="262" cy="780" r="78"/><circle class="tinta2" cx="282" cy="796" r="78" fill="url(#p-azul)"/>
+    </svg>
+    <p class="marca">Segunda Pregunta</p>
+    <h1>La primera respuesta casi nunca es la buena.</h1>
+    <p class="gancho">Somos una comunidad en español para aprender a usar IA en tu trabajo. Nos juntamos en vivo a preguntar, dudar y volver a preguntar.</p>
+    <a class="boton" href="#entrar">Entrar una semana gratis</a>
+  </header>
+
+  <section class="baraja" aria-labelledby="t-baraja">
+    <ul class="cartas" id="cartas">
+      <li style="--i:0;--g:-7deg;--sube:46"><button class="carta" aria-pressed="false"><span class="giro">
+        <span class="cara"><svg viewBox="0 0 200 240" aria-hidden="true"><g style="mix-blend-mode:multiply"><rect x="28" y="92" width="150" height="112" rx="10" fill="#ff7da6"/></g><g fill="none" stroke="#17259c" stroke-width="7"><rect x="20" y="84" width="150" height="112" rx="10"/><path d="M68 84V58h54v26M50 84v112M140 84v112"/><path d="M170 110l22 20v38l-22-6" fill="#edf0ee"/></g><path d="M50 84h90v112H50Z" fill="url(#p-azul)"/></svg><b>El Contexto</b></span>
+        <span class="cara atras"><em>Cuéntale todo, que no vive contigo.</em><span>Quién eres, para quién es y qué ya intentaste. Sin eso, la IA adivina.</span></span></span></button></li>
+      <li style="--i:1;--g:5deg;--sube:14"><button class="carta" aria-pressed="false"><span class="giro">
+        <span class="cara"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M28 112c30-52 98-52 128-8l34-30v82l-34-28c-30 42-98 36-128-16Z" fill="#ff7da6"/><path d="M20 104c30-52 98-52 128-8l34-30v82l-34-28c-30 42-98 36-128-16Z" fill="none" stroke="#17259c" stroke-width="7" stroke-linejoin="round"/><path d="M84 66c22-4 46 6 64 30v24c-16 18-40 26-64 22 14-24 14-52 0-76Z" fill="url(#p-azul)"/><circle cx="54" cy="96" r="9" fill="#17259c"/><path d="M74 142v62H48M110 142v62H84" fill="none" stroke="#17259c" stroke-width="11" stroke-linejoin="round"/><path d="M36 62l10-34h38l8 30M24 66l78-12" fill="none" stroke="#17259c" stroke-width="8"/></svg><b>La Alucinación</b></span>
+        <span class="cara atras"><em>Lo dijo muy segura y el libro no existía.</em><span>La IA puede inventar datos con buena ortografía. Aquí aprendes a cacharla.</span></span></span></button></li>
+      <li style="--i:2;--g:-3deg;--sube:0"><button class="carta" aria-pressed="false"><span class="giro">
+        <span class="cara"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M64 74c20 0 22 26 26 46 4 18 20 26 20 52 0 26-20 40-46 40s-46-14-46-40c0-26 16-34 20-52 4-20 6-46 26-46Z" fill="#ff7da6"/><path d="M64 74c2-18 10-30 22-38" fill="none" stroke="#17259c" stroke-width="8"/><g transform="translate(76 -8)"><path d="M64 74c20 0 22 26 26 46 4 18 20 26 20 52 0 26-20 40-46 40s-46-14-46-40c0-26 16-34 20-52 4-20 6-46 26-46Z" fill="url(#p-azul)" stroke="#17259c" stroke-width="7"/><path d="M64 74c2-18 10-30 22-38" fill="none" stroke="#17259c" stroke-width="8"/></g></svg><b>El Ejemplo</b></span>
+        <span class="cara atras"><em>Enséñale una pera y te da otra pera.</em><span>Pega un texto que te guste y pide otro así. Funciona mejor que diez adjetivos.</span></span></span></button></li>
+      <li style="--i:3;--g:4deg;--sube:4"><button class="carta" aria-pressed="false"><span class="giro">
+        <span class="cara"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M20 236c4-56 40-66 84-66s80 10 84 66Z" fill="#17259c"/><path d="M66 74h76v70c0 26-16 42-38 42s-38-16-38-42Z" fill="#ff7da6"/><path d="M60 68h76v70c0 26-16 42-38 42s-38-16-38-42Z" fill="none" stroke="#17259c" stroke-width="7"/><path d="M26 72h146M52 70l12-44h70l12 44Z" fill="#17259c" stroke="#17259c" stroke-width="10" stroke-linejoin="round"/><path d="M60 92h34v20H62ZM104 92h32v20h-30Z" fill="#17259c"/><path d="M98 134c-10-10-26-6-32 8 14 4 24 2 32-4 8 6 18 8 32 4-6-14-22-18-32-8Z" fill="#17259c"/><path d="M98 180l-16 56h32Z" fill="#edf0ee"/></svg><b>El Agente</b></span>
+        <span class="cara atras"><em>Le das el mandado y las llaves.</em><span>Es una IA que hace pasos sola. Aprendes qué encargarle y qué llaves no darle.</span></span></span></button></li>
+      <li style="--i:4;--g:-5deg;--sube:20"><button class="carta" aria-pressed="false"><span class="giro">
+        <span class="cara"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M26 174h164l-22 42H48Z" fill="#ff7da6"/><path d="M58 112h100l-14 28H72Z" fill="#ff7da6"/><g fill="none" stroke="#17259c" stroke-width="7" stroke-linejoin="round"><path d="M18 168h164l-22 42H40ZM50 106h100l-14 28H64ZM88 134v34M112 134v34M100 106V62"/><path d="M100 62C96 34 66 34 62 66M100 62c4-28 34-28 38 4M50 116c-12 8-16 20-16 34M150 116c12 8 16 20 16 34"/></g><path d="M18 168h164l-22 42H40Z" fill="url(#p-azul)"/></svg><b>La Fuente</b></span>
+        <span class="cara atras"><em>Si no me dices de dónde, no me la tomo.</em><span>Pide el origen de cada dato y ábrelo. Dos minutos ahora evitan una pena después.</span></span></span></button></li>
+      <li style="--i:5;--g:8deg;--sube:56"><button class="carta" aria-pressed="false"><span class="giro">
+        <span class="cara"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M54 78h104l-14 134H68Z" fill="#ff7da6"/><path d="M46 70h104l-14 134H60Z" fill="url(#p-azul)" stroke="#17259c" stroke-width="7" stroke-linejoin="round"/><path d="M34 74c0-34 26-26 34-42 12-18 34-8 38 4 20-10 36 4 34 20 18 0 26 12 22 28" fill="#ff7da6" stroke="#17259c" stroke-width="7"/><path d="M34 74v52a9 9 0 0 0 18 0M162 84v28a8 8 0 0 0 16 0" fill="none" stroke="#17259c" stroke-width="7"/></svg><b>El Límite</b></span>
+        <span class="cara atras"><em>Al vaso lleno ya no le cabe tu historia.</em><span>En pláticas muy largas la IA pierde el hilo. A veces conviene empezar otra.</span></span></span></button></li>
+    </ul>
+    <div class="explica">
+      <h2 id="t-baraja">Voltea una carta</h2>
+      <p>Cada semana jugamos una. Se explica en cinco minutos, se prueba con tu propio trabajo y se queda pegada en la pared del grupo. Si nunca has abierto un chat de IA, empiezas por El Contexto.</p>
+    </div>
+  </section>
+
+  <section class="prueba" aria-labelledby="t-prueba">
+    <h2 id="t-prueba">Haz la segunda pregunta</h2>
+    <p>Lupita vende pasteles y quiere un mensaje para sus clientas. Mira lo que recibe al primer intento y elige cómo seguir.</p>
+    <div class="dialogo">
+      <div class="dice yo"><h3>Primera pregunta</h3><p>Hazme un mensaje para vender mis pasteles.</p></div>
+      <div class="dice ella"><h3>Primera respuesta</h3><p>¡Hola! Tenemos deliciosos pasteles para toda ocasión. Haz tu pedido hoy. ¡Te esperamos!</p></div>
+      <fieldset>
+        <legend>Ahora pregúntale…</legend>
+        <label class="opcion"><input type="radio" name="segunda" value="0" checked> ¿Qué necesitas saber de mí para que esto no suene igual a todos?</label>
+        <label class="opcion"><input type="radio" name="segunda" value="1"> Escríbelo como este mensaje mío: “Muchachas, ya salió el de tres leches”.</label>
+        <label class="opcion"><input type="radio" name="segunda" value="2"> ¿Por qué una clienta ignoraría este mensaje?</label>
+      </fieldset>
+      <div class="dice ella" id="segunda" aria-live="polite"><h3>Segunda respuesta</h3><p></p></div>
+    </div>
+    <p class="aclara">Las respuestas las escribimos nosotros para mostrar la idea. En la sesión lo haces con tu caso y con una IA de verdad.</p>
+  </section>
+
+  <section class="semana" aria-labelledby="t-semana">
+    <h2 id="t-semana">Tres ratos a la semana, a la hora que se puede</h2>
+    <!-- CAMBIAR: días y horarios de muestra -->
+    <div class="dias">
+      <article class="dia"><h3>Martes</h3><p><strong>Mesa de dudas, 8 pm.</strong> Alguien comparte pantalla con un problema real y entre todos lo resolvemos. Dura una hora y se graba.</p></article>
+      <article class="dia"><h3>Jueves</h3><p><strong>Taller de una sola cosa, 8 pm.</strong> Resumir juntas, limpiar un Excel, preparar una clase. Sales con eso hecho.</p></article>
+      <article class="dia"><h3>Sábado</h3><p><strong>Carta nueva, cuando te despiertes.</strong> Un concepto y un ejercicio de diez minutos en tu correo.</p></article>
+    </div>
+  </section>
+
+  <section class="entrar" id="entrar" aria-labelledby="t-entrar">
+    <!-- CAMBIAR: precio de muestra -->
+    <p class="precio">$190<small>pesos al mes, después de la primera semana</small></p>
+    <div>
+      <h2 id="t-entrar">Entra, pregunta y luego decides</h2>
+      <p>Te sirve si trabajas con textos, clientes, clases o papeleo y quieres hacerlo en menos tiempo. Si buscas programar modelos desde cero, este no es tu grupo.</p>
+      <ul><li>Las sesiones en vivo y sus grabaciones</li><li>La baraja completa para descargar</li><li>El chat del grupo, sin mensajes de buenos días</li></ul>
+      <!-- CAMBIAR: enlace real de inscripción -->
+      <a class="boton" href="https://example.com/entrar">Entrar una semana gratis</a>
+    </div>
+  </section>
+</main>
+<footer><p>Página de ejemplo hecha con web-unica. La comunidad es ficticia.</p></footer>
+<script>
+document.getElementById('cartas').addEventListener('click', e => {
+  const c = e.target.closest('.carta');
+  if (c) c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true');
+});
+const RESPUESTAS = [
+  'Cuatro cosas: qué pastel se te acaba primero, quién te compra más, para qué día necesitas pedidos y cómo saludas a tus clientas. Con eso lo escribo de nuevo.',
+  'Muchachas, ya salió el de zanahoria. Hice seis y dos ya tienen dueña. La que quiera el suyo para el domingo, que me avise antes del viernes a mediodía.',
+  'Porque no dice qué pastel, cuánto cuesta ni para cuándo. Tampoco se nota que lo escribiste tú. Empieza por un pastel, un precio y una fecha límite.',
+];
+const caja = document.getElementById('segunda');
+function responder(n) {
+  caja.querySelector('p').textContent = RESPUESTAS[n];
+  caja.classList.remove('cambia'); void caja.offsetWidth; caja.classList.add('cambia');
+}
+document.querySelector('fieldset').addEventListener('change', e => responder(e.target.value));
+responder(0);
+</script>
+</body>
+</html>
