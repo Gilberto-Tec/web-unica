@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CAMBIAR: nombre del taller aquí y en el encabezado -->
+<title>Taller de bicis viejas en Guadalajara | Arreglo y restauración</title>
+<meta name="description" content="Arreglo y restauro bicicletas viejas en Guadalajara. Manda fotos de la tuya por WhatsApp y te digo qué se salva y cuánto cuesta.">
+<meta name="theme-color" content="#c4a88e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231f343f'/%3E%3Ccircle cx='8' cy='8' r='4.5' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
+<style>
+/* Página de muestra de la skill web-unica. Negocio ficticio. */
+:root {
+  --pared: #c4a88e;      /* la pared de la portada, ya aclarada */
+  --tinta: #17130f;
+  --cafe: #40342a;       /* texto secundario sobre la pared */
+  --azul: #1f343f;       /* la puerta detrás de la bici plateada */
+  --claro: #f1f3f3;
+  --gris: #56626a;
+  --linea: #1f343f33;
+
+  --t-1: .875rem;
+  --t-2: 1.0625rem;
+  --t-3: clamp(1.25rem, 1.1rem + .6vw, 1.5rem);
+  --t-4: clamp(1.9rem, 1.4rem + 1.9vw, 3rem);
+  --t-5: clamp(2.2rem, 1.3rem + 2.9vw, 3.6rem);
+
+  --e1: .5rem; --e2: 1rem; --e3: 1.5rem; --e4: 2.5rem; --e5: 4rem;
+  --e6: clamp(5rem, 9vw, 9rem);
+  --orilla: clamp(1.25rem, 4vw, 4rem);
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { font: 400 var(--t-2)/1.5 "Instrument Sans", sans-serif; color: var(--tinta); background: var(--pared); }
+img { display: block; width: 100%; height: auto; }
+h1, h2, h3 { font-weight: 500; text-wrap: balance; }
+h1 { font-size: var(--t-5); line-height: 1.06; letter-spacing: -.03em; }
+h2 { font-size: var(--t-4); line-height: 1.1; letter-spacing: -.025em; }
+p { text-wrap: pretty; }
+ul, ol { list-style: none; padding: 0; }
+a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+::selection { background: var(--azul); color: var(--claro); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.boton { display: inline-flex; align-items: center; min-height: 50px; padding: 0 1.4rem; background: var(--azul); color: var(--claro); font-weight: 500; text-decoration: none; }
+.boton:focus-visible { outline-color: var(--tinta); }
+.boton.inverso { background: var(--claro); color: var(--azul); }
+.boton.inverso:focus-visible { outline-color: var(--claro); }
+
+/* Portada */
+.portada { position: relative; min-height: 100svh; padding: 0 var(--orilla); overflow: hidden; }
+.portada picture { position: absolute; inset: auto 0 0; }
+.portada img, .revision img { filter: brightness(1.45); }
+.portada img { mask-image: linear-gradient(transparent, #000 35%); transform-origin: 50% 100%; }
+header, .dicho { position: relative; z-index: 1; }
+header { display: flex; justify-content: space-between; align-items: center; min-height: 64px; }
+header nav { display: flex; gap: var(--e3); }
+header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+header .marca { font-weight: 500; }
+.dicho { padding-top: var(--e2); }
+.dicho p { margin: var(--e2) 0 var(--e3); max-width: 34ch; }
+
+/* La revisión */
+.revision { padding: var(--e6) 0; }
+.revision .entrada { padding: 0 var(--orilla); margin-bottom: var(--e5); }
+.revision .entrada p { color: var(--cafe); max-width: 46ch; margin-top: var(--e2); }
+.revision li + li { margin-top: var(--e5); }
+.revision li div { padding: var(--e2) var(--orilla) 0; }
+.revision h3, .fallo { font-size: var(--t-3); line-height: 1.25; letter-spacing: -.01em; }
+.fallo { color: var(--cafe); }
+.revision li p:last-child { margin-top: var(--e2); max-width: 38ch; }
+
+/* La bici lista */
+.lista { background: #242a30; color: var(--claro); }
+.lista img { height: 74svh; object-fit: cover; object-position: 62% 50%; }
+.lista div { padding: var(--e4) var(--orilla) var(--e5); background: var(--azul); }
+.lista p { margin-top: var(--e2); max-width: 52ch; }
+
+/* Precios */
+.precios { background: var(--claro); padding: var(--e6) var(--orilla); }
+.precios .nota { color: var(--gris); margin-top: var(--e2); max-width: 40ch; }
+table { width: 100%; border-collapse: collapse; margin-top: var(--e4); }
+th, td { padding: 1.1rem 0; border-top: 1px solid var(--linea); vertical-align: top; }
+tbody tr:last-child > * { border-bottom: 1px solid var(--linea); }
+thead th { border: 0; padding: 0 0 var(--e1); font-size: var(--t-1); font-weight: 400; color: var(--gris); }
+th { text-align: left; font-weight: 500; }
+th span { display: block; font-weight: 400; color: var(--gris); font-size: var(--t-1); }
+td, thead th + th { text-align: right; padding-left: var(--e2); white-space: nowrap; }
+td { font-variant-numeric: tabular-nums; }
+.t { display: none; }
+
+/* Cierre */
+footer { background: var(--azul); color: var(--claro); padding: var(--e6) var(--orilla) var(--e4); }
+footer .fotos { margin: var(--e3) 0 var(--e4); max-width: 44ch; }
+.datos { display: grid; gap: var(--e4); margin-top: var(--e6); padding-top: var(--e3); border-top: 1px solid #ffffff3d; }
+.datos dt { color: #b3c1c8; font-size: var(--t-1); }
+.datos dd { margin: 0; }
+.datos dd a { display: inline-flex; align-items: center; min-height: 44px; }
+.datos dd > a:first-child { margin-top: -.6rem; }
+.credito { margin-top: var(--e5); font-size: var(--t-1); color: #b3c1c8; }
+
+@media (min-width: 800px) {
+  .portada { min-height: max(100svh, 64vw); }
+  .portada img { mask-image: none; height: max(100svh, 64vw); object-fit: cover; object-position: 50% 100%; }
+  .dicho { display: grid; grid-template-columns: calc(58.3vw - var(--orilla)) 1fr; align-items: start; padding-top: var(--e3); }
+  .dicho p { margin-top: .35rem; }
+  .revision .entrada, .revision li { display: grid; grid-template-columns: 58.3vw 1fr; align-items: end; }
+  .revision .entrada { grid-template-columns: calc(58.3vw - var(--orilla)) 1fr; }
+  .revision .entrada p { margin: 0; }
+  .revision li + li { margin-top: var(--e4); }
+  .revision li div { padding: 0 var(--orilla) 0 var(--e4); }
+  .revision .entrada p { padding-left: var(--e4); }
+  .dicho > div { padding-left: var(--e4); }
+  .lista img { height: auto; max-height: 100svh; aspect-ratio: 3/2; object-position: 50% 80%; }
+  .lista div { display: grid; grid-template-columns: calc(58.3vw - var(--orilla)) 1fr; padding-block: var(--e5); }
+  .lista p { margin: 0; padding-left: var(--e4); }
+  .precios { display: grid; grid-template-columns: 4fr 8fr; }
+  table { margin-top: .4rem; }
+  .t { display: table-cell; color: var(--gris); }
+  td:last-child { width: 11rem; }
+  .datos { grid-template-columns: calc(58.3vw - var(--orilla)) 1fr 1fr; gap: 0; }
+  .datos div + div { padding-left: var(--e4); }
+}
+@media (hover: hover) {
+  .boton { transition: background-color .15s; }
+  .boton:hover { background: var(--tinta); }
+  .boton.inverso:hover { background: #fff; }
+  header a:hover { text-decoration: underline; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .portada img { animation: asentar 1.5s cubic-bezier(.16, 1, .3, 1) both; }
+  @keyframes asentar { from { transform: scale(1.04); } }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="portada">
+    <header>
+      <span class="marca">Taller de bicis viejas</span>
+      <nav aria-label="Secciones"><a href="#precios">Precios</a><a href="#taller">Taller</a></nav>
+    </header>
+    <div class="dicho">
+      <h1>Arreglo y restauro bicis viejas en Guadalajara</h1>
+      <div>
+        <p>Mándame fotos de la tuya, como esté. Te digo qué se salva y cuánto cuesta antes de que la traigas.</p>
+        <!-- CAMBIAR: número de WhatsApp en los dos enlaces wa.me -->
+        <a class="boton" href="https://wa.me/523300000000?text=Hola%2C%20te%20mando%20fotos%20de%20mi%20bici.">Mandar fotos por WhatsApp</a>
+      </div>
+    </div>
+    <!-- CAMBIAR: foto propia de una bici como llegó -->
+    <picture>
+      <source media="(max-width: 799px)" srcset="https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;rect=850,0,2800,3456&amp;w=800 800w, https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;rect=850,0,2800,3456&amp;w=1200 1200w" sizes="100vw" width="2800" height="3456">
+      <img src="https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;w=2600" srcset="https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;w=1200 1200w, https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;w=1800 1800w, https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;w=2600 2600w" sizes="100vw" width="4608" height="3456" alt="Bicicleta vieja recargada en una pared, con el manubrio oxidado y el asiento deshecho" fetchpriority="high">
+    </picture>
+  </section>
+
+  <section class="revision">
+    <div class="entrada">
+      <h2>Qué haría con esta bici</h2>
+      <!-- CAMBIAR: confirma que trabajas así -->
+      <p>Reviso cada bici pieza por pieza y te paso la lista antes de tocarla. Tú decides qué se hace.</p>
+    </div>
+    <!-- CAMBIAR: fotos propias, acercamientos de una misma bici -->
+    <ul>
+      <li>
+        <img src="https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;rect=960,1500,1440,960&amp;w=1440" srcset="https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;rect=960,1500,1440,960&amp;w=640 640w, https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;rect=960,1500,1440,960&amp;w=1000 1000w, https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;rect=960,1500,1440,960&amp;w=1440 1440w" sizes="(min-width: 800px) 58vw, 100vw" width="1440" height="960" alt="Manubrio oxidado con un puño de hule negro y la palanca de freno doblada" loading="lazy">
+        <div><h3>Manubrio</h3><p class="fallo">Se conserva</p><p>El óxido está en la superficie. Se desarma, se lija y se pule; si el cromo ya no existe, se manda cromar.</p></div>
+      </li>
+      <li>
+        <img src="https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;rect=2340,1560,1440,960&amp;w=1440" srcset="https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;rect=2340,1560,1440,960&amp;w=640 640w, https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;rect=2340,1560,1440,960&amp;w=1000 1000w, https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;rect=2340,1560,1440,960&amp;w=1440 1440w" sizes="(min-width: 800px) 58vw, 100vw" width="1440" height="960" alt="Asiento con la cubierta rota y los resortes de alambre a la vista" loading="lazy">
+        <div><h3>Asiento</h3><p class="fallo">Se arregla</p><p>Los resortes y el armazón sirven. Se limpian y se tapiza encima, en piel o en vinil.</p></div>
+      </li>
+      <li>
+        <img src="https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;rect=1240,2380,1440,960&amp;w=1440" srcset="https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;rect=1240,2380,1440,960&amp;w=640 640w, https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;rect=1240,2380,1440,960&amp;w=1000 1000w, https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;rect=1240,2380,1440,960&amp;w=1440 1440w" sizes="(min-width: 800px) 58vw, 100vw" width="1440" height="960" alt="Tubos del cuadro cubiertos con cinta vieja y óxido" loading="lazy">
+        <div><h3>Cuadro</h3><p class="fallo">Se conserva</p><p>Se quita la cinta y se revisan soldaduras y alineación. Un cuadro de acero sin fisuras se puede volver a pintar.</p></div>
+      </li>
+      <li>
+        <img src="https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;rect=3000,2400,1440,960&amp;w=1440" srcset="https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;rect=3000,2400,1440,960&amp;w=640 640w, https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;rect=3000,2400,1440,960&amp;w=1000 1000w, https://images.unsplash.com/photo-1692366852639-dab0950c511f?auto=format&amp;q=75&amp;rect=3000,2400,1440,960&amp;w=1440 1440w" sizes="(min-width: 800px) 58vw, 100vw" width="1440" height="960" alt="Rueda trasera con rayos opacos, llanta vieja y una cadena oxidada colgando" loading="lazy">
+        <div><h3>Ruedas y cadena</h3><p class="fallo">Se cambia</p><p>Llantas, cámaras, cadena y rayos vencidos van nuevos. La maza se abre, se limpia y se engrasa.</p></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="lista">
+    <!-- CAMBIAR: foto propia de una bici ya restaurada -->
+    <img src="https://images.unsplash.com/photo-1655930064812-43a8c1b292cc?auto=format&amp;q=75&amp;w=2600" srcset="https://images.unsplash.com/photo-1655930064812-43a8c1b292cc?auto=format&amp;q=75&amp;w=900 900w, https://images.unsplash.com/photo-1655930064812-43a8c1b292cc?auto=format&amp;q=75&amp;w=1600 1600w, https://images.unsplash.com/photo-1655930064812-43a8c1b292cc?auto=format&amp;q=75&amp;w=2600 2600w" sizes="(min-width: 800px) 100vw, 170vw" width="5387" height="3591" alt="Bicicleta de ruta antigua color plata, completa y limpia, frente a una puerta azul" loading="lazy">
+    <!-- CAMBIAR: confirma que ofreces esto -->
+    <div>
+      <h2>De vuelta a la calle</h2>
+      <p>Uso pieza original cuando se consigue y te aviso cuando no. Te devuelvo en una bolsa todo lo que se cambió.</p>
+    </div>
+  </section>
+
+  <section class="precios" id="precios">
+    <div>
+      <h2>Precios</h2>
+      <p class="nota">Son de mano de obra. Las piezas nuevas se cotizan aparte y las apruebas antes.</p>
+    </div>
+    <!-- CAMBIAR: servicios, tiempos y precios reales -->
+    <table>
+      <thead><tr><th scope="col">Trabajo</th><th scope="col" class="t">Tiempo</th><th scope="col">Pesos</th></tr></thead>
+      <tbody>
+          <tr><th scope="row">Ajuste general<span>Frenos, cambios, presión y engrase</span></th><td class="t">2 días</td><td>$350</td></tr>
+          <tr><th scope="row">Parchar o cambiar cámara<span>Mientras esperas</span></th><td class="t">20 min</td><td>$60</td></tr>
+          <tr><th scope="row">Centrar una rueda<span>Se ajustan los rayos hasta que gire derecha</span></th><td class="t">1 día</td><td>$150</td></tr>
+          <tr><th scope="row">Cambio de cadena y piñón<span>Mano de obra; la pieza se cotiza aparte</span></th><td class="t">1 día</td><td>$200</td></tr>
+          <tr><th scope="row">Restauración mecánica<span>Se desarma completa y se deja la pintura original</span></th><td class="t">2 semanas</td><td>desde $2,500</td></tr>
+          <tr><th scope="row">Restauración completa<span>Mecánica, pintura, cromo y asiento</span></th><td class="t">6 semanas</td><td>desde $6,500</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer id="taller">
+  <h2>Con tres fotos me basta</h2>
+  <p class="fotos">La bici completa de lado, la zona de los pedales y la cadena, y lo que más te preocupe.</p>
+  <a class="boton inverso" href="https://wa.me/523300000000?text=Hola%2C%20te%20mando%20fotos%20de%20mi%20bici.">Mandar fotos por WhatsApp</a>
+  <!-- CAMBIAR: dirección, horario y teléfono reales -->
+  <dl class="datos">
+    <div><dt>Dirección</dt><dd>Calle Ejemplo 123, Guadalajara, Jalisco<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Guadalajara%2C%20Jalisco">Ver en el mapa</a></dd></div>
+    <div><dt>Horario</dt><dd>Lunes a viernes, 10:00 a 19:00<br>Sábado, 10:00 a 14:00</dd></div>
+    <div><dt>Teléfono</dt><dd><a href="tel:+523300000000">33 0000 0000</a></dd></div>
+  </dl>
+  <p class="credito">Negocio ficticio, página de muestra. Fotos: <a href="https://unsplash.com/@maryam_goli">Maryam Rad</a> y <a href="https://unsplash.com/@erwimadethis">@erwimadethis</a>, en Unsplash.</p>
+</footer>
+</body>
+</html>

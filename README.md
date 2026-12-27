@@ -1,10 +1,10 @@
-![Web Única: cada letra con el estilo de una página distinta](docs/portada.png)
+![Cuatro páginas hechas con Web Única: una taquería, una taza de cerámica, un portafolio de robótica y una comunidad](docs/portada.jpg)
 
 # Web Única
 
-Pídele una página a Claude y seguramente te va a dar la misma que a todos: degradado morado, título al centro, tres tarjetas con íconos.
+Una skill para Claude Code que hace páginas web con acabado profesional y estilo propio, sin la cara de "esto lo hizo una IA".
 
-**Web Única** es una skill para Claude Code que lo obliga a pensar primero en tu negocio. Escoge una dirección visual que solo te queda a ti, escribe los textos de verdad, construye la página completa y la revisa con capturas antes de entregártela.
+En lugar de diseñar de memoria, **estudia páginas reales** de marcas que lo hacen bien, consigue fotografía de verdad y toma pocas decisiones firmes. Después se revisa con capturas, puestas al lado de esas mismas referencias.
 
 Hecha para la comunidad **AI Scholars**. Gratis y abierta para quien la quiera usar.
 
@@ -32,7 +32,7 @@ Pide tu página como se la pedirías a una persona:
 
 > Necesito un portafolio, soy fotógrafa de bodas y no quiero que se vea cursi.
 
-> Mi landing se ve genérica, rediséñala.
+> Hazme una página para mi marca de velas, que se vea premium, tipo Apple.
 
 La skill se activa sola. También puedes llamarla directo con `/web-unica:web-unica`.
 
@@ -40,64 +40,78 @@ Entre más le cuentes de tu negocio, mejor queda: qué vendes, quién te compra,
 
 ## Páginas hechas con la skill
 
-Mismo proceso, tres resultados que no se parecen. Los negocios son ficticios; las animaciones y capturas son de las páginas reales.
+Mismo proceso, cinco resultados distintos. Los negocios son ficticios, las páginas son reales y las fotos son de Unsplash.
 
 ### La Última Vuelta
 
-![El trompo de la taquería se rebaja mientras avanza el menú](docs/taqueria.gif)
+*"Una página para una taquería en Monterrey"*
 
-El trompo gira y **se va acabando mientras lees el menú**. Cuando llegas al final, ya casi no quedan tacos.
+![La página de la taquería en escritorio y celular](docs/taqueria.jpg)
 
-| Lo que se pidió | Dirección | Letra | Color |
-|---|---|---|---|
-| "Una taquería en Monterrey" | Rótulo pintado a mano | Shrikhand y Barlow Condensed | Amarillo lámina y bermellón |
+Abre con el cuchillo entrando al trompo. El menú está **ordenado por la hora en que se acaba cada platillo**, que es lo que de verdad quieres saber a las 11 de la noche. [Ver el código](examples/taqueria/index.html)
 
-![Capturas de la página en escritorio y celular](docs/taqueria.png)
+### Canto
 
-[Ver el código de esta página](examples/taqueria/index.html)
+*"Una página de producto tipo Apple para una taza de cerámica"*
+
+![La página de la taza en escritorio y celular](docs/taza.jpg)
+
+El producto solo, con los colores sacados de su propia foto. Cambias entre las dos alturas, ves el barro de cerca y al final está la ficha técnica completa. [Ver el código](examples/taza/index.html)
 
 ### Renata Ibarra
 
-![Un brazo robótico se separa en piezas y se vuelve a armar](docs/robotica.gif)
+*"Un portafolio para una estudiante de robótica"*
 
-**Desarmas su robot con un deslizador** y arrancas las letras de su nombre, como piezas de un kit. Cada proyecto cuenta qué le falló.
+![El portafolio en escritorio y celular](docs/robotica.jpg)
 
-| Lo que se pidió | Dirección | Letra | Color |
-|---|---|---|---|
-| "Un portafolio de un estudiante de robótica" | Kit de plástico para armar | Saira Stencil One y Schibsted Grotesk | Menta y naranja |
-
-![Capturas de la página en escritorio y celular](docs/robotica.png)
-
-[Ver el código de esta página](examples/robotica/index.html)
+Los proyectos son un índice a todo lo ancho. Cada uno trae sus datos y un renglón que casi nadie pone: **lo que falló**. [Ver el código](examples/robotica/index.html)
 
 ### Segunda Pregunta
 
-![Las cartas de lotería se voltean y explican conceptos de IA](docs/comunidad-ia.gif)
+*"Una landing para una comunidad que enseña a usar IA"*
 
-**Volteas las cartas de lotería** para entender qué es una alucinación, un agente o el contexto.
+![La página de la comunidad en escritorio y celular](docs/comunidad-ia.jpg)
 
-| Lo que se pidió | Dirección | Letra | Color |
-|---|---|---|---|
-| "Una landing para una comunidad que enseña a usar IA" | Lotería impresa a dos tintas | Dela Gothic One y Atkinson Hyperlegible | Rosa y azul |
+En vez de prometer, **enseña un ejercicio completo**: la primera pregunta, la respuesta floja, la segunda pregunta y por qué cambió todo. [Ver el código](examples/comunidad-ia/index.html)
 
-![Capturas de la página en escritorio y celular](docs/comunidad-ia.png)
+### Taller de bicis
 
-[Ver el código de esta página](examples/comunidad-ia/index.html)
+*"Hazme una página para mi taller de bicicletas en Guadalajara, arreglo y restauro bicis viejas. Hazlo tú, no me preguntes nada"*
+
+![La página del taller en escritorio y celular](docs/bicicletas.jpg)
+
+Esta fue la prueba de fuego: ese único mensaje, en una sesión limpia que no conocía las otras páginas. Toma una bici oxidada y dice, pieza por pieza, **qué se conserva, qué se arregla y qué se cambia**. [Ver el código](examples/bicicletas/index.html)
 
 Para probarlas tú, descarga el repo (botón verde **Code**, luego **Download ZIP**) y abre cualquier `index.html` de la carpeta `examples` en tu navegador.
 
 ## Cómo trabaja
 
-1. **Entiende.** Para quién es, qué debe lograr y qué sensación debe dar. Te hace 3 preguntas como máximo.
-2. **Elige una dirección** y te la escribe en 3 líneas antes de tocar código.
-3. **Arma un mini sistema de diseño**: dos tipografías con carácter, un color dominante, un acento y un recurso visual que hace algo.
-4. **Construye** la página completa, primero para celular, con textos reales y animaciones con propósito.
-5. **Se revisa** contra una checklist y corrige lo que falle.
+1. **Entiende** para quién es, qué debe lograr y qué se puede mostrar. Te hace 3 preguntas como máximo.
+2. **Estudia páginas reales.** Abre 3 referencias para tu caso, las mide y las captura. Toma decisiones de cada una, no las copia.
+3. **Consigue la imagen**: tus fotos primero; si no hay, fotografía con licencia libre.
+4. **Elige una dirección** y te la escribe en 4 líneas antes de tocar código.
+5. **Construye** la página completa, primero para celular y con textos concretos.
+6. **Se revisa** junto a sus referencias y corrige lo que la delate.
+
+### En qué se basa
+
+Se midieron 22 portadas, entre ellas Apple, Leica, Linear, Teenage Engineering, Polestar, Aman, noma y Contramar. Algunas cosas que salieron:
+
+| | Páginas premium | Lo que suele dar una IA |
+|---|---|---|
+| Letra | Una sola familia en 16 de 22 | Dos o tres "con personalidad" |
+| Texto más grande | Unos 50 px a la mitad de la tabla | Lo más grande que quepa |
+| Sombras | 3 o menos en 18 de 22 | Una por tarjeta |
+| Protagonista | Una foto o el producto funcionando | Íconos y dibujos |
+
+El estudio completo está en [referencias.md](plugins/web-unica/skills/web-unica/references/referencias.md).
 
 ### Lo que tiene prohibido
 
 Salvo que tú lo pidas:
 
+- Dibujos de comida, personas u objetos donde va una foto
+- Disfrazar la página de letrero, boleto, terminal o pizarrón
 - Inter, Roboto, Arial y demás letras de siempre
 - Degradados morados sobre blanco
 - Título centrado, tres tarjetas, testimonios y pie de página
@@ -115,7 +129,7 @@ Por defecto te entrega un solo archivo `index.html`. Para subirlo gratis a Verce
 npx vercel
 ```
 
-Antes de publicar, cambia los datos marcados con `CAMBIAR` en el código: teléfono, dirección, precios y enlaces.
+Antes de publicar, cambia los datos marcados con `CAMBIAR` en el código: teléfono, dirección, precios y enlaces. **Las fotos de muestra también**: con las tuyas la página gana muchísimo, aunque sean de celular.
 
 Si pides algo más grande, como un blog o varias páginas, usa Astro o Next.js con Tailwind y tu propio sistema de diseño.
 
@@ -129,13 +143,25 @@ Sin eso también funciona, pero revisa leyendo el código en lugar de ver la pá
 <details>
 <summary><strong>Usar el revisor en cualquier página</strong></summary>
 
-Sirve aunque la página no la haya hecho esta skill:
+Para medir y capturar páginas que te gusten:
+
+```
+node plugins/web-unica/skills/web-unica/scripts/revisar.mjs --estudiar https://noma.dk https://linear.app --salida referencias
+```
+
+Para comparar fotos candidatas en una sola hoja:
+
+```
+node plugins/web-unica/skills/web-unica/scripts/revisar.mjs --fotos "https://..." "https://..." --salida fotos
+```
+
+Para revisar la tuya, aunque no la haya hecho esta skill:
 
 ```
 node plugins/web-unica/skills/web-unica/scripts/revisar.mjs tu-pagina.html --tramos
 ```
 
-Guarda capturas de celular y escritorio en `capturas/` y busca letras prohibidas, contraste bajo, desbordes, frases vacías, emojis, controles sin nombre y animaciones que ignoran `prefers-reduced-motion`. Si no encuentra tu navegador, pon su ruta en la variable `CHROME_PATH`.
+Guarda capturas de celular y escritorio en `capturas/` y busca letras prohibidas, contraste bajo, desbordes, imágenes rotas, dibujos de relleno, frases vacías, emojis, controles sin nombre y animaciones que ignoran `prefers-reduced-motion`. Si no encuentra tu navegador, pon su ruta en la variable `CHROME_PATH`.
 
 </details>
 
@@ -161,7 +187,7 @@ plugins/web-unica/
     SKILL.md                         el flujo de trabajo
     references/                      guías que se cargan solo cuando hacen falta
     scripts/revisar.mjs              capturas y revisión automática
-examples/                            las 3 páginas de prueba
+examples/                            las 5 páginas de muestra
 tests/                               pruebas del revisor: node --test
 ```
 

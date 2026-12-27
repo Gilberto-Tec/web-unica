@@ -1,11 +1,11 @@
 ---
 name: web-unica
-description: Úsala siempre que alguien pida crear, diseñar o rediseñar una página web, landing page, portafolio, sitio, página de negocio, de evento, de producto o de comunidad, aunque solo diga "hazme una página", "necesito un sitio", "una web para mi negocio", "mi página se ve genérica" o "que no parezca hecha con IA". Also use for website, landing page, portfolio or homepage requests in English. No es para dashboards, paneles internos ni para corregir bugs de una app existente.
+description: Úsala siempre que alguien pida crear, diseñar o rediseñar una página web, landing page, portafolio, sitio, página de negocio, de evento, de producto o de comunidad, aunque solo diga "hazme una página", "necesito un sitio", "una web para mi negocio", "mi página se ve genérica", "que se vea premium", "tipo Apple" o "que no parezca hecha con IA". Also use for website, landing page, portfolio or homepage requests in English. No es para dashboards, paneles internos ni para corregir bugs de una app existente.
 ---
 
 # Web Única
 
-Una página memorable sale de una idea que solo le queda a ESE negocio. Si le cambias el nombre y el logo y todavía funciona para otro giro, no está terminada.
+Lo que hace que una página se vea profesional es que **el producto real está al frente y el diseño se quita de en medio**. La personalidad sale de la foto, el texto y dos o tres decisiones firmes; nunca de disfrazar la página de otra cosa.
 
 Trabaja en este orden. Responde y escribe la página en el idioma de la persona.
 
@@ -13,70 +13,84 @@ Trabaja en este orden. Responde y escribe la página en el idioma de la persona.
 
 Necesitas saber tres cosas:
 
-- **Para quién es** la página (quién la abre, desde dónde, con qué prisa).
+- **Para quién es** (quién la abre, desde dónde, con qué prisa).
 - **Qué debe lograr**: una sola acción principal (pedir, agendar, escribir, inscribirse).
-- **Qué sensación debe dejar.**
+- **Qué se puede mostrar**: fotos propias, producto, interfaz, trabajo hecho, datos reales.
 
 Si falta algo que cambiaría el diseño, haz **máximo 3 preguntas, todas en un solo mensaje**. Si ya puedes deducirlo o la persona dijo "hazlo tú", no preguntes: decide y dilo en una línea.
 
-Luego junta el material del mundo real de ese negocio: sus objetos, oficios, letreros, herramientas, empaques, jerga, horarios. Anota 5. De ahí sale el diseño, no de otras páginas web.
+## 2. Estudiar páginas reales
 
-## 2. Elegir UNA dirección estética
+No diseñes de memoria: de memoria sale el promedio, y el promedio es lo que se ve hecho con IA. Lee [references/referencias.md](references/referencias.md), que trae lo medido en 22 páginas de marcas como Apple, Leica, Linear, noma y Polestar.
 
-Lee [references/direcciones.md](references/direcciones.md). Antes de tocar código, escribe esto en el chat:
+Después elige **3 páginas para este encargo**: una del mismo giro que sea muy buena, una marca premium de otro giro y una que resuelva el mismo problema (mostrar un menú, un portafolio, un producto). Encuéntralas buscando en internet, no de memoria: muchas direcciones recordadas ya no existen. Mídelas y míralas:
 
-```
-DIRECCIÓN: <nombre propio y concreto, no "moderno y limpio">
-SE VE COMO: <objeto o lugar físico del mundo del negocio, con materiales y colores>
-SE RECUERDA POR: <lo único que alguien le contaría a un amigo después de verla>
+```bash
+node "${CLAUDE_SKILL_DIR}/scripts/revisar.mjs" --estudiar https://sitio1.com https://sitio2.com https://sitio3.com --salida referencias
 ```
 
-Prueba del cambio de giro: si esas 3 líneas le quedan a otro negocio, descártalas y vuelve a los 5 objetos.
+Abre las capturas. De cada una anota **una** decisión que sirva (cómo encuadra la foto, cómo ordena los precios, cuánto aire deja) y una que no. Toma decisiones, no copies: ni textos, ni fotos, ni logos, ni la composición completa de una sola. Si un sitio bloquea la visita, cámbialo por otro; con 2 buenas basta. Sin internet o sin navegador, trabaja con `referencias.md`.
 
-Si en el proyecto ya hay páginas hechas con esta skill, revísalas y elige otra familia de color, otro tipo de letra, otra estructura, otra forma de botón y otra manera de romper la cuadrícula.
+## 3. Conseguir la imagen
 
-## 3. Definir el mini sistema
+Lee [references/imagenes.md](references/imagenes.md). Decide **antes de diseñar** qué se ve en la primera pantalla, en este orden: fotos de la persona, fotos con licencia libre, imágenes generadas si hay herramienta y la persona acepta, o el producto mismo como contenido (interfaz, menú, texto, datos).
+
+Una comida, un objeto, un lugar o una persona **nunca se sustituye por un dibujo SVG**. Si no hay imagen buena, la página se resuelve con tipografía y contenido real, que también es premium.
+
+## 4. Decidir la dirección
+
+Lee [references/direcciones.md](references/direcciones.md) y escribe esto en el chat antes de tocar código. No esperes respuesta, salvo que la persona haya pedido opinar:
+
+```
+PROTAGONISTA: <la foto, pieza o contenido exacto que llena la primera pantalla>
+LENGUAJE: <una de las 6 direcciones, y qué le cambias para este negocio>
+TOMO DE: <referencia 1: decisión> / <referencia 2: decisión> / <referencia 3: decisión>
+FIRMA: <el único detalle propio, y qué trabajo hace>
+```
+
+La firma es una decisión de composición, encuadre, orden o interacción que solo tiene sentido aquí: el menú con el corte visto de cerca junto a cada nombre, la ficha técnica a tamaño real, la conversación completa como portada. Si es un adorno, bórrala y busca otra.
+
+Si en el proyecto ya hay páginas hechas con esta skill, elige otro lenguaje, otra letra y otro fondo.
+
+## 5. Definir el sistema
 
 Lee [references/sistema.md](references/sistema.md). Todo vive en variables CSS en `:root`:
 
 | Pieza | Qué definir |
 |---|---|
-| Tipografía | 2 de Google Fonts: una con carácter para títulos, una muy legible para texto |
-| Color | 1 dominante que cubra superficies grandes, 1 acento fuerte, tinta y fondo |
-| Espacio | Una escala de 6 a 8 pasos; secciones con ritmos distintos entre sí |
-| Forma | Bordes, esquinas y sombras que salgan del material elegido |
-| Recurso distintivo | Uno solo, llevado lejos: ilustración SVG, textura, patrón, forma o letra gigante |
+| Tipografía | 1 familia, 2 si la segunda tiene un trabajo claro. De 5 a 9 tamaños en total |
+| Color | Fondo, tinta y gris sacados de la foto principal; 1 acento reservado a la acción |
+| Espacio | Una escala de 6 a 8 pasos; mucho aire entre temas, poco dentro de cada tema |
+| Forma | Un solo criterio de esquinas; sin sombras salvo que algo flote de verdad |
+| Movimiento | Un momento bien hecho en toda la página, o ninguno |
 
-El recurso distintivo debe **hacer algo**: contar, explicar, reaccionar o guiar. Un adorno en la esquina no cuenta.
-
-## 4. Construir
+## 6. Construir
 
 Lee [references/anti-generico.md](references/anti-generico.md) antes de escribir la primera sección.
 
 **Stack.** Por defecto, un solo `index.html` con CSS y JS adentro. Si piden varias páginas, blog, CMS o app, lee [references/proyectos-grandes.md](references/proyectos-grandes.md).
 
-**Orden.** Escribe primero todos los textos, después la estructura, después el estilo y al final el movimiento.
+**Orden.** Textos, después imágenes encuadradas, después estructura, después estilo y al final movimiento.
 
-- **Textos reales** para ese negocio, con detalles concretos: platillos, medidas, horarios, cómo se hace. Los botones dicen qué pasa: "Pedir por WhatsApp", no "Saber más".
-- **Nunca inventes pruebas**: ni testimonios, ni clientes, ni premios, ni cifras de resultados. Los datos que falten (teléfono, dirección, precios) van con un valor de muestra y una marca `<!-- CAMBIAR: ... -->`, y los listas al entregar.
-- **Estructura** según lo que hay que contar. Decide las secciones desde el contenido, no desde una plantilla.
-- **Romper la cuadrícula** al menos una vez a propósito: asimetría, superposición, texto que se sale o corte diagonal. También debe notarse en celular.
-- **Celular primero**: estilos base a 390 px, `min-width` para crecer.
-- **Movimiento con propósito**: una entrada escalonada, algo ligado al scroll y hover con detalle. Todo respeta `prefers-reduced-motion`, y el contenido se lee aunque el JS falle.
-- **HTML semántico**, foco visible, contraste WCAG AA, SVG en línea en vez de librerías.
+- **Textos cortos y concretos.** El título dice un hecho o nombra el producto. Los botones dicen qué pasa: "Pedir por WhatsApp", no "Saber más".
+- **Nunca inventes pruebas**: ni testimonios, ni clientes, ni premios, ni cifras de resultados. Los datos que falten (teléfono, dirección, precios) van con un valor de muestra y una marca `<!-- CAMBIAR: ... -->`. Lo mismo con cualquier política o promesa que hayas redactado tú (garantías, tiempos, formas de trabajar). Al entregar los listas todos, con los precios primero: en pantalla parecen reales.
+- **Sin nombre de negocio**, usa una descripción simple ("Taller de bicicletas") y márcala; no inventes una marca.
+- **Cada sección cambia de escala**: imagen a sangre, detalle, tabla, texto solo. Dos secciones seguidas con la misma composición son una de más; las filas de una misma lista o serie no cuentan.
+- **Celular primero**: estilos base a 390 px, `min-width` para crecer. Elige el encuadre de cada foto para vertical también.
+- **HTML semántico**, foco visible, contraste WCAG AA, `prefers-reduced-motion`, y el contenido se lee aunque el JS falle.
 
-## 5. Revisar y corregir
+## 7. Revisar y corregir
 
-Corre el revisor. Toma capturas en celular y escritorio, y detecta fuentes prohibidas, contraste bajo, desbordes, frases vacías y más. Solo necesita Node 22+ y Chrome, Edge o Chromium; no instala nada:
+Corre el revisor. Toma capturas en celular y escritorio, y detecta fuentes prohibidas, contraste bajo, desbordes, imágenes rotas, dibujos de relleno y más. Solo necesita Node 22+ y Chrome, Edge o Chromium; no instala nada:
 
 ```bash
-node "${CLAUDE_SKILL_DIR}/scripts/revisar.mjs" index.html --salida capturas
+node "${CLAUDE_SKILL_DIR}/scripts/revisar.mjs" index.html --salida capturas --tramos
 ```
 
-Después **abre las capturas y míralas**. El revisor no sabe si algo se ve bien. Agrega `--tramos` para tener una captura por pantalla de scroll, que es como se ve lo que se mueve o se queda fijo. Recorre [references/checklist.md](references/checklist.md) completa y corrige cada punto que falle. Repite hasta que el revisor salga sin errores y la checklist pase.
+Después **abre `hoja-escritorio.png` y `hoja-celular.png` y ponlas junto a las de tus 3 referencias**. La pregunta es una: si estuvieran en la misma carpeta, ¿la tuya se notaría como la hecha con IA? Di qué la delata y corrígelo. Recorre [references/checklist.md](references/checklist.md) completa y repite hasta que el revisor salga sin errores y la checklist pase.
 
 Si no se puede correr el revisor, usa las herramientas de navegador que tengas. Si tampoco hay, recorre la checklist leyendo el código y dile a la persona que no pudiste verla en pantalla.
 
-## 6. Entregar
+## 8. Entregar
 
-Mensaje corto con: dónde está el archivo, la dirección en una frase, los datos marcados `CAMBIAR`, y cómo publicarla (arrastrar la carpeta a Vercel o `npx vercel`). No publiques sin que lo pidan. Borra las capturas si la persona no las quiere.
+Mensaje corto con: dónde está el archivo, la dirección en una frase, qué fotos son de muestra y hay que cambiar por propias, los datos marcados `CAMBIAR`, y cómo publicarla (arrastrar la carpeta a Vercel o `npx vercel`). No publiques sin que lo pidan. Borra las capturas si la persona no las quiere.

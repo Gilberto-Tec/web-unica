@@ -9,7 +9,7 @@
     {
       "name": "web-unica",
       "source": "./plugins/web-unica",
-      "description": "Páginas web con dirección estética propia, textos reales y revisión automática. Nada genérico.",
+      "description": "Páginas web con acabado profesional: estudia referencias reales, usa fotografía de verdad y se revisa con capturas.",
       "category": "design",
       "tags": ["web", "landing", "portafolio", "diseño", "español"]
     }

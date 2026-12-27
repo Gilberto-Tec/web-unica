@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 // Revisa una página contra la lista anti-genérico y toma capturas en celular y escritorio.
 // Uso: node revisar.mjs <archivo.html | http://...> [--salida carpeta] [--tramos]
-// --tramos guarda además una captura por cada pantalla de scroll.
+// --tramos guarda además una captura por cada pantalla de scroll y las junta en una hoja por vista.
+// Uso: node revisar.mjs --estudiar <http://...> [más direcciones] [--salida carpeta]
+// --estudiar no revisa: mide letra, color, sombras e imagen de páginas de referencia y las captura.
+// Uso: node revisar.mjs --fotos <url de imagen> [más] [--salida carpeta]
+// --fotos junta las candidatas en una sola hoja y dice el color de la orilla de cada una.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -81,7 +85,7 @@ function revisarEnPagina(ancho) {
   const vistos = new Set(), encimados = [], salidos = [];
   const dibujos = [...document.querySelectorAll('svg,img,video,canvas')].filter(visible).map(e => {
     let n = e; while (n !== document.body && getComputedStyle(n).position === 'static') n = n.parentElement;
-    return { n, e, suelto: n !== document.body && ['absolute', 'fixed'].includes(getComputedStyle(n).position), r: e.getBoundingClientRect() };
+    return { n, e, foto: e.matches('img,video,canvas'), suelto: n !== document.body && ['absolute', 'fixed'].includes(getComputedStyle(n).position), r: e.getBoundingClientRect() };
   }).filter(d => d.suelto && d.r.width > 40 && d.r.height > 40);
   while (pasos.nextNode()) {
     const e = pasos.currentNode.parentElement;
@@ -93,7 +97,9 @@ function revisarEnPagina(ancho) {
     const t = rango.getBoundingClientRect(), muestra = `${nombre(e)} "${e.textContent.trim().slice(0, 24)}"`;
     let caja = e; while (caja !== document.body && getComputedStyle(caja).display === 'inline') caja = caja.parentElement;
     if (caja.clientWidth > 1 && t.right > Math.min(innerWidth, caja.getBoundingClientRect().right) + 3) salidos.push(muestra);
-    if (dibujos.some(d => !d.n.contains(e) && getComputedStyle(d.n).backfaceVisibility !== 'hidden' && t.left < d.r.right - 8 && t.right > d.r.left + 8 && t.top < d.r.bottom - 8 && t.bottom > d.r.top + 8)) encimados.push(muestra);
+    const debajo = dibujos.filter(d => !d.n.contains(e) && getComputedStyle(d.n).backfaceVisibility !== 'hidden' && t.left < d.r.right - 8 && t.right > d.r.left + 8 && t.top < d.r.bottom - 8 && t.bottom > d.r.top + 8);
+    if (debajo.length) encimados.push(muestra);
+    if (debajo.some(d => d.foto)) continue;   // sobre una foto el color de fondo del CSS no dice nada
     const capas = []; let n = e, plano = true;
     for (; n; n = n.parentElement) {
       const sn = getComputedStyle(n);
@@ -112,10 +118,23 @@ function revisarEnPagina(ancho) {
   }
   if (malos.length) errores.push(`Contraste bajo: ${resumen(malos)}`);
   if (salidos.length) avisos.push(`Texto que se sale de su caja o de la pantalla: ${resumen(salidos)}`);
-  if (encimados.length) avisos.push(`Texto encima de una ilustración, confirma que se lea: ${resumen(encimados)}`);
+  if (encimados.length) avisos.push(`Texto encima de una imagen, confirma en la captura que se lea y que no tape lo importante: ${resumen(encimados)}`);
   if (chicos.length) avisos.push(`Texto menor a 13px: ${resumen(chicos)}`);
   if (sinMedir) avisos.push(`${sinMedir} textos sobre imagen o degradado: revisa su contraste a ojo`);
 
+  const rotas = [...document.images].filter(i => visible(i) && i.complete && !i.naturalWidth);
+  if (rotas.length) errores.push(`Imágenes que no cargaron: ${resumen(rotas.map(i => i.currentSrc.split('?')[0] || nombre(i)))}`);
+  if (ancho > 1000) {
+    if (![...document.querySelectorAll('img,video,canvas')].some(e => visible(e) && e.getBoundingClientRect().width > 300)) avisos.push('No hay ninguna foto o video grande: confirma que el contenido real sostiene la página');
+    const dibujos = [...document.querySelectorAll('svg')].filter(e => { const r = e.getBoundingClientRect(); return visible(e) && r.width * r.height > innerWidth * innerHeight * .1 && e.querySelectorAll('path,rect,circle,ellipse,polygon').length > 8; });
+    if (dibujos.length) avisos.push(`${dibujos.length} dibujos SVG grandes: si representan comida, personas u objetos, usa una foto`);
+    const sombras = [...document.querySelectorAll('body *')].filter(e => visible(e) && getComputedStyle(e).boxShadow !== 'none').length;
+    if (sombras > 6) avisos.push(`${sombras} elementos con sombra: las páginas premium casi no usan`);
+    const tamanos = new Set([...vistos].map(e => Math.round(parseFloat(getComputedStyle(e).fontSize))));
+    if (tamanos.size > 10) avisos.push(`${tamanos.size} tamaños de letra distintos (${[...tamanos].sort((a, b) => a - b).join(', ')}): junta los parecidos`);
+    const etiquetas = [...document.querySelectorAll('h1,h2,h3')].filter(h => { const a = h.previousElementSibling, c = a && getComputedStyle(a); return c && a.textContent.trim().length < 50 && c.textTransform === 'uppercase' && parseFloat(c.letterSpacing) > 0; }).length;
+    if (etiquetas > 1) avisos.push(`${etiquetas} títulos con etiquetita en mayúsculas arriba: quítalas`);
+  }
   if (ancho < 600) {
     const bajos = [...document.querySelectorAll('button,input:not([type=hidden]),select,a')].filter(e => {
       const r = e.getBoundingClientRect();
@@ -125,6 +144,43 @@ function revisarEnPagina(ancho) {
     if (bajos.length) avisos.push(`Controles de menos de 44px de alto: ${resumen(bajos.map(e => `${nombre(e)} ${Math.round(e.getBoundingClientRect().height)}px`))}`);
   }
   return { errores, avisos, fuentes, sinCargar: fuentes.filter(f => !cargadas.has(f)), alto: document.documentElement.scrollHeight };
+}
+
+/** Corre dentro de una página de referencia. Esconde los avisos de cookies solo en la captura; no acepta nada. */
+function esconderAvisos() {
+  for (const e of document.querySelectorAll('body *')) {
+    const s = getComputedStyle(e);
+    if (!['fixed', 'sticky', 'absolute'].includes(s.position) && !e.matches('dialog,[role=dialog]')) continue;
+    if (e.querySelector('h1,main') || e.matches('header,nav')) continue;
+    if (/cookie|consent|onetrust|privacy/i.test(`${e.id} ${e.className?.baseVal ?? e.className}`) || (/cookie|privacidad|your privacy/i.test(e.textContent) && e.querySelector('button') && e.textContent.length < 6000 && s.position !== 'absolute')) e.style.setProperty('display', 'none', 'important');
+  }
+  for (const e of [document.documentElement, document.body]) e.style.setProperty('overflow', 'auto', 'important');
+}
+
+/** Corre dentro de una página de referencia. */
+function medirReferencia() {
+  const visible = e => e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  const letras = {}, tamanos = {}, pesos = {}, colores = {}, botones = {};
+  const suma = (o, k, n) => { o[k] = (o[k] || 0) + n; };
+  const orden = (o, n) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k]) => k).join(' | ');
+  const pasos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let mayor;
+  while (pasos.nextNode()) {
+    const e = pasos.currentNode.parentElement, n = pasos.currentNode.textContent.trim().length;
+    if (n < 2 || e.closest('script,style,noscript') || !visible(e) || !e.getBoundingClientRect().width) continue;
+    const s = getComputedStyle(e), px = parseFloat(s.fontSize), familia = s.fontFamily.split(',')[0].replace(/["']/g, '');
+    suma(letras, familia, n); suma(tamanos, Math.round(px), n); suma(pesos, s.fontWeight, n); suma(colores, s.color, n);
+    if (!mayor || px > mayor.px) mayor = { px, texto: `"${e.textContent.trim().slice(0, 40)}" ${Math.round(px)}px, ${familia}, peso ${s.fontWeight}, interletraje ${((parseFloat(s.letterSpacing) || 0) / px).toFixed(3)}em, interlineado ${(parseFloat(s.lineHeight) / px || 0).toFixed(2)}` };
+  }
+  for (const e of document.querySelectorAll('a,button')) {
+    const s = getComputedStyle(e), r = e.getBoundingClientRect();
+    if (visible(e) && r.height > 30 && r.height < 70 && r.width > 60 && r.width < 320 && (s.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(s.borderTopWidth))) suma(botones, `${Math.min(999, parseFloat(s.borderRadius) || 0)}px de esquina, ${Math.round(r.height)}px de alto`, 1);
+  }
+  return {
+    'Texto más grande': mayor?.texto, Familias: orden(letras, 3), 'Tamaños (del más usado)': `${Object.keys(tamanos).length}: ${orden(tamanos, 7)}`,
+    Pesos: orden(pesos, 4), 'Color de texto': orden(colores, 4), Fondo: getComputedStyle(document.body).backgroundColor, Botones: orden(botones, 3),
+    'Elementos con sombra': [...document.querySelectorAll('body *')].filter(e => visible(e) && getComputedStyle(e).boxShadow !== 'none').length,
+  };
 }
 
 function buscarChrome() {
@@ -172,38 +228,116 @@ async function abrirChrome(ruta) {
   } catch (e) { await cerrar(); throw e; }
 }
 
+/** Abre una pestaña del tamaño pedido y devuelve lo necesario para manejarla. */
+async function abrirPestana({ enviar }, salida, width, height) {
+  const { targetId } = await enviar('Target.createTarget', { url: 'about:blank' });
+  const { sessionId } = await enviar('Target.attachToTarget', { targetId, flatten: true });
+  const p = (m, x) => enviar(m, x, sessionId);
+  const evalua = async expression => {
+    const r = await p('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+    if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
+    return r.result.value;
+  };
+  const foto = async (archivo, clip) => {
+    const { data } = await p('Page.captureScreenshot', { format: 'png', ...(clip && { clip, captureBeyondViewport: true }) });
+    writeFileSync(join(salida, archivo), Buffer.from(data, 'base64'));
+  };
+  await p('Page.enable'); await p('Runtime.enable');
+  await p('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 });
+  return { targetId, sessionId, p, evalua, foto };
+}
+
+/** Junta imágenes en una sola hoja para compararlas de un vistazo. */
+async function hoja(navegador, salida, archivo, fotos, columnas, ancho) {
+  const temporal = join(salida, '.hoja.html');
+  const { targetId, p, evalua, foto } = await abrirPestana(navegador, salida, ancho, 900);
+  try {
+    writeFileSync(temporal, `<meta charset="utf-8"><body style="margin:0;background:#777;display:grid;grid-template-columns:repeat(${columnas},1fr);gap:8px;align-items:start;font:16px sans-serif;color:#fff">${fotos.map((f, i) => `<div>${i + 1}<img ${/^http/.test(f) ? 'crossorigin="anonymous" ' : ''}src="${(/^http/.test(f) ? f : pathToFileURL(f).href).replace(/&/g, '&amp;').replace(/"/g, '%22')}" style="width:100%;display:block"></div>`).join('')}`);
+    await p('Page.navigate', { url: pathToFileURL(temporal).href });
+    await espera(500);
+    const datos = await evalua(`(async () => {
+      await Promise.race([Promise.allSettled([...document.images].map(i => i.decode())), new Promise(r => setTimeout(r, 20000))]);
+      return [...document.images].map(i => {
+        if (!i.naturalWidth) return null;
+        try {
+          const c = document.createElement('canvas'), n = c.width = c.height = 40, x = c.getContext('2d'); x.drawImage(i, 0, 0, n, n);
+          const d = x.getImageData(0, 0, n, n).data, s = [0, 0, 0]; let k = 0;
+          for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) if (a < 2 || b < 2 || a > n - 3 || b > n - 3) { for (let q = 0; q < 3; q++) s[q] += d[(a * n + b) * 4 + q]; k++; }
+          return '#' + s.map(v => Math.round(v / k).toString(16).padStart(2, '0')).join('');
+        } catch { return 'sin medir'; }
+      });
+    })()`);
+    const alto = await evalua('document.documentElement.scrollHeight');
+    await foto(archivo, { x: 0, y: 0, width: ancho, height: Math.min(alto, 8000), scale: 1 });
+    return datos;
+  } finally { rmSync(temporal, { force: true }); await navegador.enviar('Target.closeTarget', { targetId }); }
+}
+
+async function estudiar(navegador, urls, salida) {
+  let medidas = 0;
+  for (const url of urls) {
+    const { targetId, p, evalua, foto } = await abrirPestana(navegador, salida, 1440, 900);
+    try {
+      const { errorText } = await p('Page.navigate', { url });
+      if (errorText) throw new Error(errorText);
+      await espera(7000);
+      await evalua(`(${esconderAvisos})()`);
+      const nombre = new URL(url).hostname.replace(/^www\./, '').replace(/[^a-z0-9]+/gi, '-');
+      for (let n = 1; n <= 5; n++) {
+        await foto(`${nombre}-${n}.png`);
+        await evalua(`scrollTo({ top: ${n * 900}, behavior: 'instant' })`);
+        await espera(1200);
+        await evalua(`(${esconderAvisos})()`);
+      }
+      const m = await evalua(`(${medirReferencia})()`);
+      console.log(`\n${url}\n${Object.entries(m).map(([k, v]) => `  ${k}: ${v}`).join('\n')}`);
+      medidas++;
+    } catch (e) { console.log(`\n${url}\n  No se pudo estudiar: ${e.message}`); }
+    await navegador.enviar('Target.closeTarget', { targetId });
+  }
+  console.log(`\nCapturas en ${salida}\nÁbrelas: si un sitio salió bloqueado o tapado, usa otro.`);
+  if (!medidas) process.exitCode = 2;
+}
+
 async function principal() {
   const args = process.argv.slice(2);
   const i = args.indexOf('--salida');
   const salida = resolve(i >= 0 ? args.splice(i, 2)[1] : 'capturas');
   const tramos = args.includes('--tramos');
-  const destino = args.find(a => !a.startsWith('--'));
+  const destinos = args.filter(a => !a.startsWith('--')), destino = destinos[0];
   if (!destino) throw new Error('Uso: node revisar.mjs <archivo.html | http://...> [--salida carpeta] [--tramos]');
   if (typeof WebSocket === 'undefined') throw new Error('Se necesita Node 22 o más nuevo');
+  const ruta = buscarChrome();
+  if (!ruta) throw new Error('No encontré Chrome, Edge ni Chromium. Indica la ruta en CHROME_PATH.');
+  if (args.includes('--estudiar')) {
+    if (!destinos.every(d => /^https?:/.test(d))) throw new Error('--estudiar necesita direcciones que empiecen con http');
+    mkdirSync(salida, { recursive: true });
+    const navegador = await abrirChrome(ruta);
+    try { return await estudiar(navegador, destinos, salida); } finally { await navegador.cerrar(); }
+  }
+  if (args.includes('--fotos')) {
+    if (!destinos.every(d => /^https:/.test(d))) throw new Error('--fotos necesita direcciones de imagen que empiecen con https');
+    mkdirSync(salida, { recursive: true });
+    const navegador = await abrirChrome(ruta);
+    try {
+      const colores = await hoja(navegador, salida, 'fotos.png', destinos, 4, 1900);
+      console.log(destinos.map((d, n) => `${n + 1}. ${colores[n] ? `orilla ${colores[n]}` : 'NO CARGÓ'}  ${d}`).join('\n') + `\nHoja en ${join(salida, 'fotos.png')}`);
+      if (colores.includes(null)) process.exitCode = 1;
+    } finally { await navegador.cerrar(); }
+    return;
+  }
   const remota = /^https?:/.test(destino);
   const html = remota ? await (await fetch(destino)).text() : readFileSync(destino, 'utf8');
   const url = remota ? destino : pathToFileURL(resolve(destino)).href;
 
   const { errores, avisos } = revisarHtml(html);
   const agrega = (lista, titulo, nuevos) => nuevos.forEach(n => { const t = `${titulo}: ${n}`; if (!lista.includes(t)) lista.push(t); });
-  const ruta = buscarChrome();
-  if (!ruta) throw new Error('No encontré Chrome, Edge ni Chromium. Indica la ruta en CHROME_PATH.');
   mkdirSync(salida, { recursive: true });
-  const { enviar, oyentes, cerrar } = await abrirChrome(ruta);
+  const navegador = await abrirChrome(ruta), { enviar, oyentes, cerrar } = navegador;
   try {
     for (const [vista, width, height] of [['celular', 390, 844], ['escritorio', 1440, 900], ['angosto', 360, 740]]) {
-      const { targetId } = await enviar('Target.createTarget', { url: 'about:blank' });
-      const { sessionId } = await enviar('Target.attachToTarget', { targetId, flatten: true });
-      const p = (m, x) => enviar(m, x, sessionId);
-      const evalua = async expression => {
-        const r = await p('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
-        if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
-        return r.result.value;
-      };
-      const foto = async (archivo, clip) => {
-        const { data } = await p('Page.captureScreenshot', { format: 'png', ...(clip && { clip, captureBeyondViewport: true }) });
-        writeFileSync(join(salida, archivo), Buffer.from(data, 'base64'));
-      };
+      const { targetId, sessionId, p, evalua, foto } = await abrirPestana(navegador, salida, width, height);
+      const pantallas = [];
       const cargar = async () => {
         const lista = new Promise(ok => oyentes.push(m => m.sessionId === sessionId && m.method === 'Page.loadEventFired' && ok()));
         const { errorText } = await p('Page.navigate', { url });
@@ -215,21 +349,20 @@ async function principal() {
       oyentes.push(m => {
         if (m.sessionId === sessionId && m.method === 'Runtime.exceptionThrown') agrega(errores, 'JavaScript', [m.params.exceptionDetails.exception?.description?.split('\n')[0] || m.params.exceptionDetails.text]);
       });
-      await p('Page.enable'); await p('Runtime.enable');
-      await p('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 });
       await cargar();
       const alto = await evalua('document.documentElement.scrollHeight');
       if (vista !== 'angosto') await foto(`${vista}-inicio.png`);
       for (let y = 0, n = 1; y < alto; y += height, n++) {   // recorre la página para disparar lo ligado al scroll
         await evalua(`scrollTo({ top: ${y}, behavior: 'instant' })`);
         await espera(tramos ? 900 : 250);
-        if (tramos && vista !== 'angosto') await foto(`${vista}-${String(n).padStart(2, '0')}.png`);
+        if (tramos && vista !== 'angosto') { pantallas.push(join(salida, `${vista}-${String(n).padStart(2, '0')}.png`)); await foto(`${vista}-${String(n).padStart(2, '0')}.png`); }
       }
       await espera(700);
       const r = await evalua(`(${revisarEnPagina})(${width})`);
       agrega(errores, vista, r.errores); agrega(avisos, vista, r.avisos);
       agrega(errores, 'Tipografía', r.fuentes.filter(f => FUENTES.test(f)).map(f => `${f} está en la lista prohibida`));
       agrega(errores, 'Tipografía', r.sinCargar.filter(f => !FUENTES.test(f)).map(f => `${f} no cargó (¿nombre mal escrito o sin internet?)`));
+      if (pantallas.length) await hoja(navegador, salida, `hoja-${vista}.png`, pantallas, vista === 'celular' ? 6 : 3, 1900);
       if (vista !== 'angosto') {
         await evalua(`scrollTo({ top: 0, behavior: 'instant' })`); await espera(300);
         await foto(`${vista}-completa.png`, { x: 0, y: 0, width, height: Math.min(r.alto, 16_000), scale: 1 });

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canto, la taza de Estudio Loma</title>
+<meta name="description" content="Canto es una taza de gres torneada a mano en Tlaquepaque, en dos alturas. $680 con envío a todo México.">
+<meta name="theme-color" content="#1b1814">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b1814'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23dfe5e3' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap">
+<style>
+/* Página de muestra de la skill web-unica. Producto y estudio ficticios. */
+:root {
+  --cortina: #1b1814; --mantel: #dfe5e3; --tinta: #1b1d1b; --gris: #59605d; --linea: #1b1d1b2b; --claro: #eef1ef;
+  --t-1: .875rem; --t-2: 1.0625rem; --t-3: clamp(1.3rem, 1.1rem + .9vw, 1.9rem);
+  --t-4: clamp(2.1rem, 1.5rem + 2.7vw, 4rem); --t-5: clamp(4.5rem, 2.5rem + 9vw, 10rem);
+  --e2: 1rem; --e3: 1.75rem; --e4: 3rem; --e5: 5rem; --e6: clamp(7rem, 15vw, 14rem);
+  --orilla: clamp(1.25rem, 4vw, 4rem);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--mantel); color: var(--tinta); font: 400 var(--t-2)/1.5 "Hanken Grotesk", sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { color: inherit; text-underline-offset: .28em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+::selection { background: var(--tinta); color: var(--claro); }
+h1, h2 { font-weight: 500; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
+h2 { font-size: var(--t-4); }
+.gris { color: var(--gris); }
+
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.6rem; border-radius: 99px; background: var(--claro); color: var(--tinta); font-weight: 500; text-decoration: none; transition: background .15s, color .15s; }
+.boton.oscuro { background: var(--tinta); color: var(--claro); }
+@media (hover: hover) { .boton:hover { background: #fff; } .boton.oscuro:hover { background: #3a3f3c; } }
+
+.portada { position: relative; height: 100svh; min-height: 560px; background: var(--cortina); color: var(--claro); overflow: hidden; }
+.portada > img { position: absolute; inset: 0; object-position: 50% 100%; }
+.portada::after { content: ""; position: absolute; inset: 0 0 45%; background: linear-gradient(#1b1814d9, #1b181400); }
+.portada-texto { position: relative; z-index: 1; padding: 1rem var(--orilla) 0; }
+.firma { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
+.firma a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.portada h1 { font-size: var(--t-5); line-height: .95; margin: clamp(1rem, 5svh, 3.5rem) 0 var(--e2) -.05em; letter-spacing: -.05em; }
+.portada p { font-size: var(--t-3); line-height: 1.3; letter-spacing: -.01em; max-width: 17em; }
+.compra { position: absolute; z-index: 1; inset: auto var(--orilla) 1.5rem; display: flex; align-items: center; justify-content: space-between; color: var(--tinta); }
+
+.frase { padding: var(--e6) var(--orilla); }
+.frase h2 { max-width: 15em; }
+
+.pieza { display: grid; background: var(--cortina); color: var(--claro); }
+.pieza-foto { position: relative; height: 118vw; max-height: 80svh; }
+.pieza-foto img { position: absolute; inset: 0; opacity: 0; }
+.pieza:has(#alta:checked) .f-alta, .pieza:has(#baja:checked) .f-baja { opacity: 1; }
+.pieza-datos { padding: var(--e4) var(--orilla) var(--e5); }
+fieldset { border: 0; padding: 0; margin: var(--e4) 0 0; }
+legend { padding: 0; color: #b3b1a9; font-size: var(--t-1); }
+.opcion { display: flex; align-items: baseline; gap: 1rem; min-height: 48px; padding: .9rem 0; border-top: 1px solid #ffffff2e; cursor: pointer; }
+legend + .opcion { margin-top: .8rem; }
+.opcion input { appearance: none; flex: none; width: 1.05rem; height: 1.05rem; margin: 0; translate: 0 .15rem; border: 1px solid var(--claro); border-radius: 50%; }
+.opcion input:checked { background: var(--claro); box-shadow: inset 0 0 0 3px var(--cortina); }
+.opcion b { font-weight: 500; }
+.opcion span { margin-left: auto; color: #b3b1a9; font-variant-numeric: tabular-nums; }
+
+.detalle { padding: var(--e6) 0 0; }
+.detalle figure { height: 88vw; }
+.detalle div { padding: var(--e3) var(--orilla) 0; }
+.detalle p { font-size: var(--t-3); line-height: 1.35; letter-spacing: -.01em; max-width: 25em; }
+
+.ficha { padding: var(--e6) var(--orilla); }
+dl { margin: var(--e4) 0; font-variant-numeric: tabular-nums; }
+dl div { display: grid; grid-template-columns: 2fr 3fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--linea); }
+dt { color: var(--gris); } dd { margin: 0; }
+
+.cierre { display: grid; }
+.cierre figure { height: 110vw; }
+.cierre div { padding: var(--e4) var(--orilla) var(--e5); }
+.cierre p { margin: var(--e2) 0 var(--e3); max-width: 36ch; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 3rem; padding: var(--e3) var(--orilla); border-top: 1px solid var(--linea); font-size: var(--t-1); color: var(--gris); }
+
+@media (min-width: 860px) {
+  .portada > img { object-position: 50% 83%; }
+  .portada > img { left: 14%; width: 86%; }
+  .portada::after { inset: 0; background: linear-gradient(90deg, #1b1814 14%, #1b1814b8 24%, #1b181452 36%, #1b181400 52%); }
+  .portada p { max-width: 11.5em; }
+  .compra { bottom: 2.25rem; justify-content: flex-end; gap: 1.5rem; }
+  .pieza { grid-template-columns: 7fr 5fr; }
+  .pieza-foto { height: 100svh; max-height: none; min-height: 620px; }
+  .pieza-datos { align-self: end; }
+  .detalle { display: grid; grid-template-columns: 4fr 8fr; align-items: end; }
+  .detalle figure { order: 2; height: 82svh; }
+  .detalle div { padding: 0 3vw 0 var(--orilla); }
+  .ficha { display: grid; grid-template-columns: 4fr 8fr; }
+  .ficha dl { margin-top: .4rem; }
+  .cierre { grid-template-columns: 1fr 1fr; }
+  .cierre figure { height: 92svh; }
+  .cierre div { align-self: end; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portada > img { animation: asentar 1.8s cubic-bezier(.16, 1, .3, 1) both; transform-origin: 50% 80%; }
+  @keyframes asentar { from { transform: scale(1.05); } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="portada">
+    <!-- CAMBIAR: fotos propias en toda la página -->
+    <img src="https://images.unsplash.com/photo-1659355013386-77420b44e7ec?auto=format&fit=crop&w=1800&q=80" srcset="https://images.unsplash.com/photo-1659355013386-77420b44e7ec?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1659355013386-77420b44e7ec?auto=format&fit=crop&w=1800&q=80 1800w, https://images.unsplash.com/photo-1659355013386-77420b44e7ec?auto=format&fit=crop&w=2600&q=80 2600w" sizes="100vw" width="1800" height="2700" fetchpriority="high" alt="Taza de gres blanco moteado con pie angosto y asa redonda, sobre un mantel claro">
+    <div class="portada-texto">
+      <div class="firma"><span>Estudio Loma</span><a href="#ficha">Ficha técnica</a></div>
+      <h1>Canto</h1>
+      <p>Una taza de gres torneada a mano, con un asa que es un círculo completo.</p>
+    </div>
+    <!-- CAMBIAR: precio -->
+    <div class="compra"><span>$680, envío incluido</span><a class="boton oscuro" href="#comprar">Comprar</a></div>
+  </section>
+
+  <section class="frase">
+    <h2>El pie es angosto para que levantes la taza sin tocar lo caliente. <span class="gris">Lo demás se quedó como sale del torno.</span></h2>
+  </section>
+
+  <section class="pieza" aria-labelledby="t-pieza">
+    <div class="pieza-foto">
+      <img class="f-alta" loading="lazy" src="https://images.unsplash.com/photo-1659355063702-b124878a5447?auto=format&fit=crop&w=1500&q=78" width="1500" height="2145" alt="Canto alta junto a un plato del mismo gres">
+      <img class="f-baja" loading="lazy" src="https://images.unsplash.com/photo-1659355101722-ce4fd4e01739?auto=format&fit=crop&w=1500&q=78" width="1500" height="2250" alt="Una mano sirve café en la Canto baja, junto a un frutero con moras">
+    </div>
+    <div class="pieza-datos">
+      <h2 id="t-pieza">Dos alturas, la misma asa.</h2>
+      <fieldset>
+        <legend>Ver la pieza</legend>
+        <label class="opcion"><input type="radio" name="pieza" id="alta" checked><b>Alta, con pie</b><span>280 ml</span></label>
+        <label class="opcion"><input type="radio" name="pieza" id="baja"><b>Baja, sin pie</b><span>220 ml</span></label>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="detalle">
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1659355013386-77420b44e7ec?auto=format&rect=820,2480,1180,800&w=1600&q=82" width="1600" height="1085" alt="Acercamiento a la superficie moteada de la taza y a su asa circular"></figure>
+    <div><p>Las motas son hierro del propio barro. <span class="gris">Aparecen en el horno, a 1,230 grados, y nunca caen igual. Por eso no hay dos Canto idénticas ni la vendemos por par.</span></p></div>
+  </section>
+
+  <section class="ficha" id="ficha" aria-labelledby="t-ficha">
+    <h2 id="t-ficha">Ficha técnica</h2>
+    <!-- CAMBIAR: datos de la pieza -->
+    <dl>
+      <div><dt>Material</dt><dd>Gres de alta temperatura, esmalte mate sin plomo</dd></div>
+      <div><dt>Alto</dt><dd>9.5 cm la alta, 7 cm la baja</dd></div>
+      <div><dt>Diámetro</dt><dd>8.2 cm</dd></div>
+      <div><dt>Peso</dt><dd>340 g la alta, 290 g la baja</dd></div>
+      <div><dt>Asa</dt><dd>4.6 cm, caben dos dedos</dd></div>
+      <div><dt>Uso</dt><dd>Lavavajillas y microondas. No va directo al fuego</dd></div>
+      <div><dt>Hecha en</dt><dd>Tlaquepaque, Jalisco. Doce días por pieza, casi todos de secado</dd></div>
+    </dl>
+  </section>
+
+  <section class="cierre" id="comprar" aria-labelledby="t-comprar">
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1659355101722-ce4fd4e01739?auto=format&fit=crop&w=1400&q=78" width="1400" height="2100" alt="Café cayendo desde una jarra de vidrio a la taza"></figure>
+    <div>
+      <h2 id="t-comprar">Horneamos el primer lunes de cada mes.</h2>
+      <p>Aparta la tuya y sale en la siguiente hornada. Te escribimos el día que entra al horno y el día que sale.</p>
+      <a class="boton oscuro" href="https://wa.me/523300000000">Comprar por $680</a><!-- CAMBIAR: teléfono o tienda -->
+    </div>
+  </section>
+</main>
+<footer>
+  <span>Estudio Loma. Producto ficticio, página de muestra.</span>
+  <span>Fotos: <a href="https://unsplash.com/@mary_skr">mary_skr en Unsplash</a></span>
+</footer>
+</body>
+</html>

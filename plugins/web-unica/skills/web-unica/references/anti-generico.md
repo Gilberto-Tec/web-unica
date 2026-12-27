@@ -1,58 +1,59 @@
-# Lista anti-genérico
+# Lo que delata una página hecha con IA
 
-## Prohibido por defecto
+## 1. El disfraz
 
-Solo se vale si la persona lo pide con esas palabras.
+La trampa más común al intentar "tener personalidad". Prohibido por defecto:
+
+- **Dibujos SVG de comida, robots, personas u objetos** donde debería haber una foto. Es lo primero que delata.
+- La página vestida de otra cosa: letrero, boleto, periódico, kit, pizarrón, expediente, terminal, videojuego.
+- Letra de cartel, estarcido, pixel o manuscrita para "dar carácter".
+- Color saturado cubriendo toda la pantalla **junto con** dibujos y letra gruesa.
+- Contornos negros gruesos, sombras duras desplazadas, tarjetas chuecas, cortes diagonales.
+- Texto enorme como único recurso.
+- Un truco interactivo (deslizador, volteo, piezas que vuelan) que nadie pidió y no ayuda a decidir.
+- Juegos de palabras en cada título.
+
+## 2. La plantilla
 
 | Prohibido | En su lugar |
 |---|---|
-| Inter, Roboto, Arial, Helvetica, Open Sans, Poppins, Montserrat o fuentes del sistema como tipografía principal | Una fuente de títulos que alguien pueda describir ("la gorda de los letreros") |
-| Degradados morados, violeta o índigo sobre blanco | Color plano del material elegido |
-| Hero centrado + 3 tarjetas con íconos + testimonios + footer | Secciones que salen del contenido: un menú, un recorrido, un instructivo |
-| La misma sombra y el mismo `border-radius` en todo | Una regla de forma que salga del material |
-| Emojis como íconos | SVG propio, número, letra o nada |
-| Frases vacías: "Lleva tu negocio al siguiente nivel", "Soluciones innovadoras", "Potencia tu…", "Bienvenido a…", "Descubre la magia de…", "Pasión por…" | Un hecho concreto que solo este negocio puede decir |
-| Lorem ipsum o "Texto de ejemplo" | Textos escritos para el negocio |
+| Inter, Roboto, Arial, Helvetica, Open Sans, Poppins, Montserrat o fuentes del sistema como tipografía principal | Otra neutra bien dibujada: ver `direcciones.md` |
+| Degradados morados, violeta o índigo sobre blanco | Tonos sacados de la foto |
+| Título centrado + 3 tarjetas con íconos + testimonios + pie | Secciones que salen de lo que hay que enseñar |
+| Tarjetas con esquinas redondas y sombra para todo | Líneas de 1 px, aire y alineación |
+| Emojis o íconos de relleno | Nada. El texto solo se ve mejor |
+| "Lleva tu negocio al siguiente nivel", "Soluciones innovadoras", "Potencia tu…", "Bienvenido a…", "Descubre la magia de…", "Pasión por…" | Un hecho concreto |
+| Lorem ipsum | Textos escritos para el negocio |
 
-## El genérico nuevo
+## 3. El falso premium
 
-Lo que sale cuando se intenta evitar lo anterior sin pensar. También está prohibido por defecto:
+Lo que sale cuando se pide "tipo Apple" sin mirar a Apple:
 
 - Fondo crema + serif elegante + acento terracota.
-- Fondo casi negro + un acento verde neón o ámbar + letra monoespaciada "de terminal".
+- Casi negro + un acento neón o ámbar + letra monoespaciada.
 - Etiquetita en mayúsculas espaciadas arriba de cada título.
 - Secciones numeradas 01, 02, 03 cuando el orden no importa.
-- Una palabra del título en cursiva o en otro color "para dar énfasis".
-- Tarjetas con una barra de color a la izquierda.
+- Una palabra del título en cursiva, en otro color o con degradado.
 - Fila de tres cifras enormes con texto chiquito abajo.
-- Cinta de texto en movimiento que no dice nada.
-- Píldora con puntito parpadeante de "disponible".
-- Vidrio esmerilado, manchas borrosas y destellos de fondo.
-- Fórmula "No es X, es Y" en los textos.
+- Vidrio esmerilado, manchas borrosas, destellos, cuadrícula tenue de fondo.
+- Cinta de texto en movimiento; píldora con puntito de "disponible".
+- Rejilla "bento" de cajas redondeadas sin nada que ver adentro.
+- Fórmulas: "No es X, es Y", "Sin A. Sin B. Solo C.", tríos de adjetivos.
 - Todo aparece con el mismo desvanecido hacia arriba.
+- Foto de banco con gente sonriendo a una pantalla.
 
-## Los trucos de siempre
-
-Romper la cuadrícula también tiene su versión floja. Estos salen solos y, repetidos, hacen que todas las páginas parezcan hermanas. Usa **como máximo uno** por página, y solo si el material lo pide:
-
-- Corte diagonal entre secciones.
-- Botón con sombra dura desplazada.
-- Tarjetas chuecas sin razón (un letrero colgado o una carta sí la tienen).
-- Todas las secciones abren igual: título gigante a la izquierda y párrafo abajo.
-- Cierre a todo color con frase enorme y botón.
-
-Mejor busca el corte en el propio objeto: la orilla perforada de un boleto, el marco que sale de la pantalla, la esquina doblada de una hoja, la tortilla que tapa el borde.
+Lo de las tres listas solo se vale si la persona lo pide con esas palabras.
 
 ## Obligatorio
 
-1. Al menos un elemento que **rompe la cuadrícula**, visible en celular y en escritorio.
-2. Contraste WCAG AA.
+1. En la primera pantalla se ve el producto, el lugar, el trabajo o el contenido real.
+2. Contraste WCAG AA, también sobre fotos.
 3. HTML semántico: un `h1`, `main`, encabezados en orden, botones que son `button` y enlaces que son `a`.
-4. Carga ligera: sin librerías si CSS o 40 líneas de JS alcanzan; imágenes con medidas y `loading="lazy"` fuera de la primera pantalla.
+4. Carga ligera: sin librerías si CSS o 40 líneas de JS alcanzan.
 5. Diseñada primero para celular.
 
 ## Tres pruebas rápidas
 
-- **Cambio de giro:** pon el nombre de otro negocio. Si sigue funcionando, falta idea.
-- **Ojos entrecerrados:** mira la captura en miniatura. ¿Se reconoce qué lugar es solo por color y forma?
-- **Contarla por teléfono:** describe la página en una frase sin decir "moderna", "limpia" o "elegante".
+- **Quitar:** borra un elemento de cada sección. Si nada se pierde, sobraba.
+- **Cambio de giro:** pon el nombre de otro negocio. Si sigue funcionando, faltan foto y datos propios.
+- **Misma carpeta:** pon tu captura junto a las 3 referencias. ¿Cuál es la que no pertenece, y por qué?

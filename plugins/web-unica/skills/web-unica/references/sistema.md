@@ -1,100 +1,80 @@
-# Mini sistema de diseño
+# Sistema de diseño
 
 ## Variables base
 
 ```css
 :root {
-  /* Color: nombres del material, no "primary" */
-  --lamina: #ffc21a;      /* dominante: ~60% de la superficie */
-  --bermellon: #b3140a;   /* acento: solo donde se decide o se grita */
-  --tinta: #22100a;
-  --cal: #fff6df;
+  /* Sacados de la foto principal, no de una paleta */
+  --fondo: #14110f;
+  --tinta: #f3ede6;
+  --gris: #a79c92;        /* texto secundario: 4.5:1 contra el fondo */
+  --linea: #ffffff24;
+  --acento: #e8632b;      /* solo la acción principal y el estado activo */
 
-  --titulo: "Shrikhand", serif;
-  --texto: "Barlow Condensed", sans-serif;
+  --letra: "Archivo", sans-serif;
 
-  /* Espacio: saltos grandes, para que haya ritmo */
-  --e1: .25rem; --e2: .5rem; --e3: 1rem; --e4: 1.75rem;
-  --e5: 3rem;   --e6: 5rem;  --e7: 8rem;
+  --t-1: .8125rem;                              /* pie de foto, legales */
+  --t-2: 1rem;
+  --t-3: clamp(1.15rem, 1rem + .6vw, 1.5rem);   /* entrada */
+  --t-4: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);  /* título de sección */
+  --t-5: clamp(2.6rem, 1.4rem + 5vw, 6rem);     /* título principal */
 
-  --t-gigante: clamp(4rem, 21vw, 17rem);
-  --t-grande: clamp(2.2rem, 7vw, 5rem);
-  --t-texto: clamp(1.06rem, 1rem + .3vw, 1.25rem);
-
-  --salida: cubic-bezier(.16, 1, .3, 1);
+  --e1: .5rem; --e2: 1rem; --e3: 1.5rem; --e4: 2.5rem;
+  --e5: 4rem;  --e6: 7rem; --e7: clamp(7rem, 14vw, 13rem);
+  --orilla: clamp(1.25rem, 4vw, 4rem);
 }
 ```
 
 ## Tipografía
 
-- Máximo 2 familias y solo los pesos que uses. `preconnect` a los dos dominios de Google y `&display=swap`.
-- Contraste de tamaño fuerte: el título principal mide al menos 5 veces el texto en escritorio y 3.5 en celular.
-- Línea de lectura de 45 a 70 caracteres. Interlineado .85 a 1 en títulos enormes; 1.45 a 1.65 en texto.
-- En español las palabras son largas: prueba el título más largo a 360 px. Si se parte, baja el tamaño o cambia el texto; no cortes sílabas al azar.
-- Títulos con acentos en mayúsculas e interlineado apretado: revisa que Á, É y Ñ no choquen con la línea de arriba.
+- Empieza con **una familia y dos pesos** (400 y 500, o 400 y 600). Agrega otra solo si hace un trabajo distinto.
+- Título: peso 400 a 600, interlineado 1 a 1.1, interletraje -0.015 a -0.04em conforme crece. `text-wrap: balance`.
+- El tamaño grande se gana: úsalo una o dos veces en la página, en el nombre o la frase que importa. Un título de 34 px sobre una foto enorme se ve más seguro que uno de 140.
+- Texto corrido: 16 a 19 px, interlineado 1.45 a 1.6, 45 a 70 caracteres por línea, `text-wrap: pretty`.
+- **Dos tonos en vez de dos tamaños**: primera frase en tinta, la explicación en gris, mismo tamaño y misma línea.
+- Precios, medidas y horas: `font-variant-numeric: tabular-nums` y alineados a la derecha.
+- En español las palabras son largas: prueba el título más largo a 360 px. Revisa que Á, É y Ñ no choquen con la línea de arriba.
 
 ## Color
 
-- El dominante se ve de lejos. Fondo blanco con un botoncito de color no tiene dominante.
-- Mide el contraste: 4.5:1 en texto normal; 3:1 en texto de 24 px o más (18.66 px si es negrita) y en bordes de controles.
-- El acento sobre el dominante suele fallar en texto chico. Úsalo en letra grande o como fondo con tinta encima.
-- Cambia de fondo entre secciones según el contenido, no alternando blanco y gris.
+- Muestrea la foto principal: fondo, tinta y gris salen de ahí. Un negro cálido o un blanco frío se siente a la medida; `#000` y `#fff` puros se sienten de fábrica.
+- El acento aparece en menos del 5% de la pantalla. Si está en títulos, íconos y líneas, dejó de señalar la acción.
+- Sin foto, un color pleno a toda la pantalla también funciona, con tinta encima y nada más.
+- Mide el contraste: 4.5:1 en texto normal; 3:1 en texto de 24 px o más y en bordes de controles.
+- Cambia el fondo solo cuando cambie el tema. No alternes blanco y gris por costumbre.
+
+## Composición
+
+- Una retícula de 12 columnas y **2 o 3 líneas de arranque** para todo. Lo que se sale, se sale por completo: a sangre, no 20 px.
+- Asimetría por peso: foto en 8 columnas y texto en 3, no mitad y mitad.
+- El espacio entre temas es de 2 a 4 veces el que hay dentro de un tema.
+- Ordena con líneas de 1 px y aire. Antes de hacer una tarjeta, prueba sin la caja.
+- La acción principal cabe completa en la primera pantalla de una laptop y de un celular.
 
 ## Forma
 
-Decide una regla que salga del material y respétala: el plástico inyectado tiene esquinas redondas iguales; la lámina tiene cortes rectos; el papel recortado no tiene ninguna igual. La sombra también es material: dura y desplazada en rótulo o papel, ninguna en tinta impresa.
-
-## Recursos distintivos que sí hacen algo
-
-- Una ilustración que cambia con el avance del scroll (se consume, se arma, se llena).
-- Un control que la persona mueve y le explica el producto (deslizador, volteo, comparación).
-- Texto gigante que funciona como navegación o como contenedor.
-- Un patrón hecho con el objeto del negocio que además separa o cuenta secciones.
-
-## Encimar sin perder lectura
-
-Superponer es la forma más fácil de romper la cuadrícula y también de arruinar la página. Si un título pisa una ilustración, dale un contorno del color del fondo:
-
-```css
-.sobre-dibujo { -webkit-text-stroke: .1em var(--lamina); paint-order: stroke fill; }
-```
-
-- Solo los títulos se enciman. El texto corrido y los botones van sobre color plano; en celular, corre o recorta el dibujo.
-- Una ilustración que explica algo debe caber completa en una pantalla (`max-height: 88svh`), junto al control que la mueve.
-- Limita los títulos por ancho y por alto, `min(25vw, 28svh)`, para que el botón principal se vea completo en una laptop.
+Botones rectos (0 a 4 px) o píldora: uno de los dos, en toda la página. Alto de 44 a 52 px. Uno relleno por pantalla; los demás son enlaces subrayados con `text-underline-offset: .25em`. Sombra solo en lo que flota sobre el contenido, como un menú abierto.
 
 ## Movimiento
 
-Cada animación contesta una pregunta: ¿qué llegó?, ¿dónde estoy?, ¿qué pasa si toco? Si no contesta ninguna, quítala.
+Uno, y con motivo. Los que funcionan casi siempre:
 
-Entrada escalonada solo con CSS (se ve aunque falle el JS):
+- La foto principal se asienta al cargar: `scale(1.04)` a `1` en 1.2 a 1.8 s.
+- Una imagen fija (`position: sticky`) mientras el texto avanza a su lado.
+- Al pasar sobre una fila de la lista, aparece su foto.
+- Cambio directo de imagen al elegir variante, sin transición larga.
 
 ```css
 @media (prefers-reduced-motion: no-preference) {
-  .entra { animation: entra .8s var(--salida) both; animation-delay: calc(var(--i) * 80ms); }
-  @keyframes entra { from { transform: translateY(40%) rotate(3deg); opacity: 0; } }
+  .portada img { animation: asentar 1.6s cubic-bezier(.16, 1, .3, 1) both; }
+  @keyframes asentar { from { transform: scale(1.04); } }
 }
 ```
 
-Avance de scroll como variable CSS:
+- Nada empieza invisible esperando al JS. Anima `transform`, `opacity` o `clip-path`.
+- Hover de 120 a 200 ms, con lo mismo en `:focus-visible` y dentro de `@media (hover: hover)`.
+- No secuestres el scroll ni hagas aparecer cada bloque.
 
-```js
-const zona = document.querySelector('[data-avance]');
-const calma = matchMedia('(prefers-reduced-motion: reduce)');
-let pendiente = false;
-function medir() {
-  pendiente = false;
-  const r = zona.getBoundingClientRect();
-  const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight || 1)));
-  zona.style.setProperty('--p', calma.matches ? 0 : p);
-}
-addEventListener('scroll', () => {
-  if (!pendiente) { pendiente = true; requestAnimationFrame(medir); }
-}, { passive: true });
-medir();
-```
+## Detalles que delatan oficio
 
-- Anima `transform`, `opacity` o `clip-path`. Entradas de 500 a 900 ms; hover de 120 a 250 ms.
-- El hover con detalle usa el material: la etiqueta se levanta, la tinta se desfasa, la pieza se desprende. Dale lo mismo a `:focus-visible` y envuelve el hover en `@media (hover: hover)`.
-- No pongas la misma aparición de abajo hacia arriba en todas las secciones.
-- Una animación infinita necesita pausa si dura más de 5 segundos y distrae, y se detiene con movimiento reducido.
+`::selection` con los colores del sistema, foco visible propio, `accent-color`, `scroll-margin-top` en las anclas, `<meta name="theme-color">` del color del fondo, ícono de pestaña, comillas “así” y signos ¿ ¡ completos.

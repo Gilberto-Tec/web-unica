@@ -1,37 +1,30 @@
-# Direcciones estéticas
+# Seis lenguajes que se ven profesionales
 
-Son puntos de partida, no plantillas. Copiar una fila tal cual también es genérico: úsala para arrancar y tuércela con los objetos reales del negocio.
+Elige uno según lo que tengas para mostrar, no según el giro. Luego cámbiale algo con intención: el tono sale de la foto principal y la firma sale del negocio.
 
-## Cómo llegar a una dirección propia
-
-1. Toma los 5 objetos que anotaste del mundo del negocio.
-2. Pregunta de cada uno: ¿qué letra tiene?, ¿qué color?, ¿de qué material es?, ¿cómo se usa?
-3. Elige el que tenga la **mecánica** más interesante: algo que gira, se dobla, se arma, se llena, se tacha, se voltea. Esa mecánica es tu recurso distintivo.
-4. Descarta la primera idea si es la que cualquiera tendría para ese giro (café = tonos crema; tecnología = fondo negro con neón; ecológico = verde con hojas).
-
-Ejemplo: taller de bicicletas. Objetos: cámara parchada, tabla de tallas, llave Allen, cadena, letrero de "se arreglan ponchaduras". Mecánica: la cadena. Resultado: una cadena SVG que recorre la página y avanza con el scroll, engranando en cada servicio.
-
-## Catálogo
-
-| Dirección | Se ve como | Letra (títulos / texto) | Color dominante + acento | Estructura |
+| Lenguaje | Úsalo cuando | Primera pantalla | Letra sugerida | Fondo |
 |---|---|---|---|---|
-| Rótulo popular | Barda pintada a mano, letra con sombra dura | Shrikhand, Chango, Bowlby One / Barlow Condensed | Amarillo lámina + bermellón | Letreros de distinto tamaño, listas con precio |
-| Editorial de revista | Reportaje con foto a sangre y capitulares | Fraunces, Gloock, Young Serif / Newsreader, Literata | Un color de portada, no crema + negro | Columnas desiguales, citas que invaden el margen |
-| Brutalista | Concreto, avisos de obra, formularios | Archivo Black, Anton, Dela Gothic One / Work Sans | Un primario puro a pantalla completa + negro | Bloques duros, bordes gruesos, texto enorme cortado |
-| Retro-futurista | Folleto de aerolínea o consola de los 70 | Righteous, Monoton, Michroma / Outfit | Naranja quemado + turquesa | Franjas curvas, círculos concéntricos |
-| Orgánica artesanal | Barro, papel hecho a mano, sellos | Caprasimo, Gluten, Yeseva One / Karla | Índigo o verde olivo + mostaza | Formas irregulares, objetos regados |
-| Lujo sobrio | Etiqueta de perfume, invitación grabada | Cormorant, Italiana, Bodoni Moda / Jost | Un oscuro con matiz (vino, petróleo) + metal | Mucho aire, una pieza por pantalla |
-| Videojuego | Pantalla de selección, inventario | Pixelify Sans, Silkscreen, Bungee / Nunito Sans | Paleta corta de consola | Mapa, niveles, inventario navegable |
-| Kit para armar | Marco de piezas de plástico, instructivo | Saira Stencil One, Big Shoulders / Schibsted Grotesk | Un solo color de plástico + naranja | Piezas numeradas, vista explotada |
-| Fanzine de dos tintas | Impresión risográfica, trama de puntos | Dela Gothic One, Rubik Mono One / Atkinson Hyperlegible | Azul + rosa fluorescente que se mezclan | Recortes encimados, tintas desfasadas |
-| Transporte público | Señalética del metro, boletos, mapas | Overpass, Barlow / Barlow | Un color de línea + blanco | Recorrido con estaciones y transbordos |
-| Cartel de lucha o baile | Póster tipográfico de dos tintas en papel | Anton, Alfa Slab One, Ultra / Archivo Narrow | Degradado de rodillo + negro | Texto justificado a lo ancho, tamaños extremos |
-| Expediente o archivo | Fólder manila, sellos, fichas | Special Elite, Courier Prime / Libre Franklin | Manila + rojo sello | Pestañas, documentos superpuestos |
-| Enciclopedia ilustrada | Lámina científica con llamadas numeradas | Playfair Display SC, IM Fell English / Crimson Pro | Verde azulado + sepia | Ilustración central con anotaciones |
-| Suizo expresivo | Póster tipográfico girado | Familjen Grotesk, Schibsted Grotesk / la misma en otro peso | Rojo o azul pleno | Retícula visible que se rompe en un punto |
+| **Producto en escenario** (Apple, Aarke) | Hay un objeto que vale la pena ver | El objeto grande, solo, con el fondo de su propia foto | Hanken Grotesk, Instrument Sans, Onest | El tono exacto de la orilla de la foto |
+| **Cine a sangre** (Teenage Engineering, Rivian, Figure) | Hay una foto con mucha luz y sombra | La foto completa y poco texto en una esquina | Archivo (ancho 100 a 125), Host Grotesk, Familjen Grotesk | Negro con el matiz de la foto |
+| **Editorial sereno** (Aman, noma) | Se vende un lugar, un oficio o una experiencia | Foto a sangre, título de 30 a 40 px, enlace subrayado | Newsreader, Source Serif 4, Literata, Spectral | Blanco apenas teñido |
+| **Precisión técnica** (Linear, Nothing) | El producto es digital o se explica con datos | El producto funcionando, con contenido creíble | Geist, Schibsted Grotesk, Funnel Sans | Blanco, gris frío o casi negro |
+| **Índice** (Polestar, archivos de estudio) | Hay muchas piezas: proyectos, servicios, fechas | Una lista grande a todo el ancho que ya es la navegación | Host Grotesk, Geist, Albert Sans | Gris claro o blanco |
+| **Carta directa** (Recurse Center, Contramar) | La confianza importa más que el brillo | Una frase que dice qué es, y enseguida lo concreto | Source Serif 4, Literata, Figtree | Blanco o un color pleno |
 
-Confirma en Google Fonts que la fuente existe y que tiene acentos y ñ antes de usarla.
+Confirma en Google Fonts que la fuente existe y que tiene acentos y ñ antes de usarla. Una letra discreta bien ajustada se ve más cara que una llamativa.
 
-## Mezclar sin perderse
+## Darle personalidad sin disfrazarla
 
-Una dirección manda. Si combinas dos, una pone la **letra y el color** y la otra la **mecánica**; nunca mitad y mitad por secciones.
+La personalidad está en decisiones que el negocio podría defender:
+
+- **Qué se enseña primero.** Una taquería puede abrir con el cuchillo entrando al trompo y no con el plato terminado.
+- **Qué tan cerca.** Un acercamiento extremo del material dice más que tres fotos completas.
+- **Qué se cuenta con precisión.** Gramos, grados, minutos, versión que falló. Lo que solo sabe quien lo hace.
+- **Cómo se ordena.** Por hora de la noche, por peso, por año, por lo que se acaba primero.
+- **Qué falta a propósito.** Sin menú, sin eslogan, sin color.
+
+No es personalidad: vestir la página de letrero, boleto, periódico, consola, kit o pizarrón. Eso es disfraz, y se nota.
+
+## Combinar referencias
+
+Toma la composición de una, el tratamiento del texto de otra y el detalle de una tercera. Si más de dos decisiones vienen de la misma página, es copia. Si las tres referencias son del mismo giro, sale lo mismo que la competencia.

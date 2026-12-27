@@ -1,35 +1,41 @@
 # Checklist de entrega
 
-Mira las capturas de celular y escritorio y contesta con evidencia ("el trompo tapa la mitad derecha"), no con "sí". Lo que falle se corrige antes de entregar.
+Mira las capturas de celular y escritorio junto a las de tus referencias y contesta con evidencia ("la foto ocupa todo el alto y el botón queda en 780 px"), no con "sí". Lo que falle se corrige antes de entregar.
 
-## Idea
-- [ ] Las 3 líneas de dirección se reconocen en la primera pantalla.
-- [ ] Pasa la prueba del cambio de giro.
-- [ ] El recurso distintivo hace algo y aparece en más de un momento.
-- [ ] Se distingue de otras páginas del proyecto en color, letra **y** estructura.
+## Imagen
+- [ ] La primera pantalla muestra el protagonista real, grande y bien encuadrado.
+- [ ] Las fotos comparten luz y tono; ninguna trae marca de otros.
+- [ ] El encuadre funciona también en celular: no se corta lo importante.
+- [ ] Cero dibujos SVG de comida, personas u objetos.
+- [ ] Ninguna imagen rota; todas con medidas, `alt` y crédito si son de banco.
 
-## Anti-genérico
-- [ ] Nada de la tabla "Prohibido por defecto".
-- [ ] Nada de "El genérico nuevo" y como máximo uno de "Los trucos de siempre".
-- [ ] Si hay otras páginas en el proyecto, no comparten forma de botón, corte entre secciones ni cierre.
+## Oficio
+- [ ] Una o dos familias, de 5 a 9 tamaños, máximo 3 pesos.
+- [ ] El acento aparece solo en la acción principal.
+- [ ] Todo se alinea a las mismas 2 o 3 líneas verticales.
+- [ ] Ninguna sombra ni caja que se pueda quitar sin perder nada.
 - [ ] No hay dos secciones seguidas con la misma composición.
+- [ ] Precios y medidas alineados, con números tabulares.
+- [ ] El pie de página está tan cuidado como la portada.
 
-## Composición
-- [ ] Un elemento rompe la cuadrícula en escritorio y otro (o el mismo) en celular.
-- [ ] Se ve intencional: ningún texto tapado, cortado a medias o encimado sin poder leerse.
-- [ ] El título más largo no se desborda ni deja una palabra sola a 360 px.
-- [ ] El botón principal se ve completo en la primera pantalla de escritorio y de celular.
-- [ ] No hay huecos muertos de media pantalla.
+## Nada delata
+- [ ] Nada de las tres listas de `anti-generico.md`.
+- [ ] La firma hace un trabajo y no es un adorno.
+- [ ] Pasa las pruebas de quitar, cambio de giro y misma carpeta.
+- [ ] Se distingue de otras páginas del proyecto en lenguaje, letra y fondo.
 
 ## Textos
 - [ ] La primera pantalla dice qué es, para quién y qué hacer.
 - [ ] Una sola acción principal, repetida con el mismo nombre.
 - [ ] Cero testimonios, cifras o clientes inventados; los datos de muestra están marcados `CAMBIAR`.
 - [ ] Ortografía, acentos y signos de apertura (¿ ¡) correctos.
+- [ ] El título más largo no se desborda ni deja una palabra sola a 360 px.
 
 ## Accesible y ligera
 - [ ] El revisor sale sin errores y los avisos están atendidos o explicados.
+- [ ] El botón principal se ve completo en la primera pantalla de escritorio y de celular.
+- [ ] El texto sobre foto se lee en la zona más clara que toca.
 - [ ] Se puede recorrer con teclado y el foco se ve.
 - [ ] Con movimiento reducido se entiende todo y nada queda invisible.
-- [ ] Los controles tienen nombre accesible y miden al menos 44 px de alto en celular.
+- [ ] Los controles miden al menos 44 px de alto en celular.
 - [ ] Menos de 300 KB sin contar fotos.

@@ -1,258 +1,171 @@
 <!DOCTYPE html>
-<!--
-DIRECCIÓN: Barda de rotulista regio
-SE VE COMO: lámina amarilla con guardapolvo azul, letra bermellón pintada a mano y sombra dura
-SE RECUERDA POR: el trompo que gira y se va acabando mientras lees el menú
--->
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Última Vuelta · Tacos de trompo en Monterrey</title>
-<meta name="description" content="Tacos de trompo, piratas y gringas en Mitras Centro, Monterrey. Abrimos a las 7 de la noche y cerramos cuando se acaba el trompo.">
-<meta name="theme-color" content="#ffc21a">
+<title>La Última Vuelta, tacos de trompo en Monterrey</title>
+<meta name="description" content="Taquería de trompo en Mitras Centro, Monterrey. Un trompo por noche, de martes a domingo desde las 7 pm.">
+<meta name="theme-color" content="#110c09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23110c09'/%3E%3Cpath d='M9 6h14l-5 20h-4z' fill='%23e2572b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&display=swap">
 <style>
+/* Página de muestra de la skill web-unica. Negocio ficticio. */
 :root {
-  --lamina: #ffc21a; --bermellon: #b3140a; --tinta: #22100a; --cal: #fff4d6; --azul: #0b4a6f; --noche: #0a2233;
-  --titulo: "Shrikhand", serif; --texto: "Barlow Condensed", sans-serif;
-  --e1: .25rem; --e2: .5rem; --e3: 1rem; --e4: 1.75rem; --e5: 3rem; --e6: 5rem; --e7: 8rem;
-  --lado: clamp(1.1rem, 5vw, 5rem);
-  --salida: cubic-bezier(.16, 1, .3, 1);
+  --fondo: #110c09; --tinta: #f4ece4; --gris: #a99b8f; --linea: #f4ece426; --acento: #e2572b;
+  --t-1: .875rem; --t-2: 1.0625rem; --t-3: clamp(1.25rem, 1.1rem + .6vw, 1.6rem);
+  --t-4: clamp(1.9rem, 1.4rem + 2vw, 3.1rem); --t-5: clamp(2.7rem, 1.6rem + 4.4vw, 5.6rem);
+  --e1: .5rem; --e2: 1rem; --e3: 1.75rem; --e4: 3rem; --e5: 5rem; --e6: clamp(6rem, 13vw, 12rem);
+  --orilla: clamp(1.25rem, 4vw, 4rem);
 }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; }
-body { background: var(--lamina); color: var(--tinta); font: 500 clamp(1.2rem, 1.1rem + .4vw, 1.45rem)/1.4 var(--texto); overflow-x: clip; }
-h1, h2, h3 { font-family: var(--titulo); font-weight: 400; line-height: .92; text-wrap: balance; }
-a { color: inherit; }
-:focus-visible { outline: 4px solid var(--azul); outline-offset: 4px; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--fondo); color: var(--tinta); font: 400 var(--t-2)/1.5 Archivo, sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { color: inherit; text-underline-offset: .28em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 4px; }
+::selection { background: var(--acento); color: #110c09; }
+h1, h2 { font-weight: 500; font-stretch: 112%; letter-spacing: -.03em; line-height: 1.04; text-wrap: balance; }
+h2 { font-size: var(--t-4); }
+.gris { color: var(--gris); }
 
-.boton { display: inline-block; padding: .7em 1.1em .75em; background: var(--bermellon); color: var(--cal); font-weight: 700; font-size: 1.15em; line-height: 1.1; text-decoration: none; box-shadow: 6px 6px 0 var(--tinta); transition: transform .16s, box-shadow .16s; }
-.boton:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--tinta); }
-@media (hover: hover) { .boton:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--tinta); } }
+.barra { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: .75rem var(--orilla); }
+.barra a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.barra a:hover { text-decoration: underline; }
+.marca { font-weight: 600; font-stretch: 112%; letter-spacing: -.01em; }
+.barra nav { display: flex; gap: var(--e3); }
+.barra nav a:first-child { display: none; }
 
-/* El turno: portada y menú comparten el mismo trompo */
-.turno { position: relative; }
-.riel { position: absolute; inset: 0 -5.5rem 0 auto; width: 17rem; pointer-events: none; }
-.trompo { position: sticky; top: 0; height: 100svh; display: block; width: 100%; }
-.trompo svg { width: 100%; height: 100%; overflow: visible; }
+.boton { display: inline-flex; align-items: center; min-height: 50px; padding: 0 1.5rem; background: var(--acento); color: #110c09; font-weight: 600; text-decoration: none; border-radius: 2px; transition: background .15s; }
+@media (hover: hover) { .boton:hover { background: #f4ece4; } }
 
-.portada { position: relative; min-height: 100svh; padding: var(--e4) var(--lado) var(--e5); display: flex; flex-direction: column; justify-content: space-between; gap: var(--e4); }
-.portada .dato { font-weight: 700; line-height: 1.15; }
-h1 { font-size: clamp(5.2rem, min(25vw, 28svh), 17.5rem); color: var(--bermellon); line-height: .8; transform: rotate(-5deg); transform-origin: 0 50%; margin-left: -.04em; }
-h1 span { display: block; -webkit-text-stroke: .09em var(--lamina); paint-order: stroke fill; }
-h1 span:nth-child(2) { margin-left: .02em; }
-h1 .chica { font-size: .5em; color: var(--azul); margin-bottom: .3em; }
-.portada p.gancho { max-width: 10.6em; font-size: 1.12em; line-height: 1.25; margin-bottom: var(--e4); }
+.portada { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; }
+.portada figure { position: absolute; inset: 0 0 36%; overflow: hidden; }
+.portada figure img { object-position: 24% 30%; }
+.portada figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#110c09b3, #110c0900 22%, #110c0900 62%, #110c09); }
+.portada-texto { position: relative; padding: 0 var(--orilla) var(--e3); }
+.portada h1 { font-size: var(--t-5); }
+.portada p { margin: var(--e2) 0 var(--e3); max-width: 34ch; color: #d5c9be; }
 
-.menu { position: relative; padding: var(--e5) 9.5rem var(--e7) var(--lado); }
-.menu h2 { font-size: clamp(2.6rem, 10vw, 7.5rem); color: var(--azul); margin-bottom: var(--e3); }
-.cuenta { font-weight: 700; }
-.cuenta output { color: var(--bermellon); }
-.menu h3 { font-size: 2rem; color: var(--bermellon); margin: var(--e5) 0 var(--e3); }
-.menu ul { list-style: none; padding: 0; }
-.menu li { padding: .7rem 0; border-top: 4px solid var(--tinta); }
-.menu li strong { display: block; font-size: 1.45em; line-height: 1; }
-.menu li p { line-height: 1.2; margin: .3em 0; }
-.menu li b { font: 400 1.7em/1 var(--titulo); color: var(--bermellon); }
+.menu { padding: var(--e6) var(--orilla); }
+.menu-cabeza { max-width: 34rem; padding-top: var(--e3); }
+.menu-cabeza p { margin-top: var(--e2); max-width: 44ch; }
+.menu-foto { mix-blend-mode: lighten; /* funde el negro de la foto con el fondo */ margin: 0 calc(-1 * var(--orilla)); height: 70vw; }
+.menu-foto img { object-position: 50% 46%; }
+table { width: 100%; border-collapse: collapse; margin-top: var(--e4); font-variant-numeric: tabular-nums; }
+th, td { padding: 1.15rem 0; text-align: left; vertical-align: baseline; font-weight: 400; border-top: 1px solid var(--linea); }
+thead th { border: 0; padding: 0 0 .7rem; font-size: var(--t-1); color: var(--gris); }
+tbody th { padding-right: 1rem; }
+tbody th b { display: block; font-size: var(--t-3); font-weight: 500; letter-spacing: -.015em; line-height: 1.25; }
+tbody th span { display: block; margin-top: .2rem; font-size: var(--t-1); color: var(--gris); max-width: 34ch; }
+td, thead th:not(:first-child) { text-align: right; white-space: nowrap; }
+td:nth-child(2) { color: var(--gris); padding-right: 1.25rem; }
+thead th:nth-child(2) { padding-right: 1.25rem; }
 
-/* Palabras para pedir: letreros de lámina colgados chuecos sobre el guardapolvo */
-.pedir { background: var(--azul); color: var(--cal); padding: var(--e6) var(--lado) var(--e7); border-top: 1.4rem solid var(--bermellon); position: relative; z-index: 1; }
-.pedir h2 { font-size: clamp(2.9rem, 9vw, 7rem); color: var(--lamina); max-width: 9em; }
-.pedir > p { max-width: 32em; margin: var(--e3) 0 var(--e5); }
-.letreros { display: grid; gap: var(--e4); align-items: start; }
-.letrero { background: var(--cal); color: var(--tinta); padding: 1.8rem 1.4rem 1.4rem; position: relative; rotate: var(--g); box-shadow: 8px 8px 0 var(--noche); transition: rotate .5s var(--salida); transform-origin: 50% 0; }
-.letrero::before, .letrero::after { content: ""; position: absolute; top: .6rem; width: .65rem; height: .65rem; border-radius: 50%; background: var(--azul); }
-.letrero::before { left: .7rem; } .letrero::after { right: .7rem; }
-.letrero dt { font: 400 2.3em/.95 var(--titulo); color: var(--bermellon); }
-.letrero dd { margin: .5rem 0 0; line-height: 1.25; }
-.letrero.sol { background: var(--lamina); } .letrero.rojo { background: var(--bermellon); color: var(--cal); } .letrero.rojo dt { color: var(--lamina); }
-@media (hover: hover) { .letrero:hover { rotate: calc(var(--g) * -1.4); } }
+.sangre { position: relative; height: 78svh; }
+.sangre img { object-position: 62% 60%; }
 
-/* Salsas */
-.salsas { background: var(--bermellon); color: var(--cal); padding: var(--e7) var(--lado) var(--e6); clip-path: polygon(0 4rem, 100% 0, 100% 100%, 0 100%); margin-top: -4rem; position: relative; z-index: 2; }
-.salsas h2 { font-size: clamp(2.7rem, 8vw, 6rem); margin-bottom: var(--e5); }
-.salsas ol { list-style: none; padding: 0; display: grid; gap: var(--e4); }
-.salsas li { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; align-items: center; }
-.salsas svg { width: var(--ancho); height: auto; }
-.salsas h3 { font-size: 1.75rem; color: var(--lamina); }
-.salsas li p { line-height: 1.25; }
+.trompo { padding: var(--e6) var(--orilla); }
+.trompo p { font-size: var(--t-4); font-weight: 500; font-stretch: 112%; letter-spacing: -.03em; line-height: 1.12; max-width: 21em; text-wrap: pretty; }
 
-/* Dónde */
-.donde { background: var(--noche); color: var(--cal); position: relative; padding: var(--e6) var(--lado) 0; overflow: clip; }
-.donde h2 { font-size: clamp(3.4rem, 15vw, 12rem); color: var(--lamina); }
-.donde .datos { display: grid; gap: var(--e4); margin: var(--e4) 0 var(--e4); position: relative; z-index: 1; }
-.donde table { border-collapse: collapse; font-size: 1.15em; }
-.donde th { text-align: left; padding: .2em 1.4em .2em 0; font-weight: 700; color: var(--lamina); }
-.donde td { padding: .2em 0; }
-.donde address { font-style: normal; }
-.cerro { display: block; width: calc(100% + 2 * var(--lado)); margin: 0 calc(-1 * var(--lado)); height: auto; min-height: 11rem; }
-footer { background: var(--azul); color: var(--cal); padding: 0 var(--lado) var(--e4); }
-footer p + p { margin-top: var(--e2); }
-footer .fin { font: 400 1.9rem/1.05 var(--titulo); color: var(--lamina); }
+.visita { display: grid; }
+.visita figure { height: 78vw; }
+.visita-datos { padding: var(--e5) var(--orilla); }
+dl { margin: var(--e4) 0; }
+dl div { display: flex; justify-content: space-between; gap: 1.5rem; padding: .95rem 0; border-top: 1px solid var(--linea); }
+dt { color: var(--gris); }
+dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 
-@media (min-width: 800px) {
-  .riel { right: 4vw; width: min(36vw, 34rem); }
-  .portada { padding-top: var(--e5); }
-  .portada p.gancho { max-width: 21em; }
-  .menu { padding-right: 46vw; }
-  .menu li { display: grid; grid-template-columns: 1fr auto; column-gap: 1.5rem; align-items: baseline; }
-  .menu li p { grid-column: 1; }
-  .menu li b { grid-area: 1 / 2; }
-  .menu h3 { font-size: 3rem; }
-  .letreros { grid-template-columns: repeat(12, 1fr); gap: 2.5rem 2rem; }
-  .letrero:nth-child(1) { grid-column: 1 / 6; } .letrero:nth-child(2) { grid-column: 6 / 9; margin-top: 4rem; } .letrero:nth-child(3) { grid-column: 9 / 13; margin-top: -7rem; }
-  .letrero:nth-child(3) dt { font-size: 2.55em; }
-  .letrero:nth-child(4) { grid-column: 2 / 5; } .letrero:nth-child(5) { grid-column: 5 / 13; margin-top: -2rem; }
-  .letrero:nth-child(1) dt, .letrero:nth-child(5) dt { font-size: 4.2em; }
-  .salsas ol { grid-template-columns: repeat(4, 1fr); align-items: end; gap: 2rem; }
-  .salsas li { grid-template-columns: 1fr; align-content: end; }
-  .salsas li p { min-height: 5em; }
-  .salsas svg { width: calc(var(--ancho) * 1.9); }
-  .donde .datos { grid-template-columns: auto auto 1fr; gap: 5rem; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e2) var(--e4); padding: var(--e3) var(--orilla); border-top: 1px solid var(--linea); font-size: var(--t-1); color: var(--gris); }
+
+@media (min-width: 860px) {
+  .barra nav a:first-child { display: inline-flex; }
+  .portada { justify-content: center; }
+  .portada figure { inset: 0 0 0 30%; }
+  .portada figure img { object-position: 0 28%; }
+  .portada figure::after { background: linear-gradient(90deg, #110c09, #110c0900 26%), linear-gradient(#110c0999, #110c0900 18%); }
+  .portada-texto { align-self: stretch; margin-top: auto; padding-bottom: var(--e4); }
+  .portada h1 { max-width: 8.2em; }
+  .menu { display: grid; grid-template-columns: 5fr 7fr; gap: 0 6vw; padding-left: 0; }
+  .menu-cabeza { padding-top: 0; }
+  .menu-foto { grid-row: 1 / 3; margin: 0; height: min(86svh, 60vw); position: sticky; top: 7svh; }
+  .visita { grid-template-columns: 7fr 5fr; }
+  .visita figure { height: auto; min-height: 88svh; }
+  .visita-datos { align-self: end; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  h1 span { animation: brochazo .9s var(--salida) both; animation-delay: calc(var(--i) * 170ms + 100ms); }
-  @keyframes brochazo { from { clip-path: inset(-20% 100% -20% -5%); } to { clip-path: inset(-20% -20% -20% -5%); } }
-  .entra { animation: sube .7s var(--salida) both .75s; }
-  @keyframes sube { from { transform: translateY(1.5rem); opacity: 0; } }
-  .vuelta { animation: gira 5s linear infinite; }
-  @keyframes gira { to { transform: translateX(-300px); } }
+  .portada figure img { animation: asentar 1.8s cubic-bezier(.16, 1, .3, 1) both; }
+  @keyframes asentar { from { transform: scale(1.05); } }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .boton, .letrero { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<main>
-  <div class="turno" id="turno">
-    <div class="riel" aria-hidden="true"><div class="trompo">
-      <svg viewBox="0 0 300 640" preserveAspectRatio="xMidYMid meet">
-        <defs><clipPath id="carne"></clipPath></defs>
-        <path d="M150 -900V622" stroke="#22100a" stroke-width="12"/><path d="M147 -900V622" stroke="#d9cdb4" stroke-width="4"/>
-        <g id="lonjas" stroke="#22100a" stroke-width="4" stroke-linejoin="round"></g>
-        <g clip-path="url(#carne)"><g class="vuelta" id="tatemado"></g></g>
-        <g id="cebolla" stroke="#22100a" stroke-width="4"><path d="M92 74C92 28 128 12 150 6c22 6 58 22 58 68Z" fill="#fff4d6"/><path d="M122 74c0-34 14-54 28-68 14 14 28 34 28 68" fill="none"/></g>
-        <path d="M70 588h160l-22 34H92Z" fill="#0b4a6f" stroke="#22100a" stroke-width="5" stroke-linejoin="round"/>
-      </svg>
-    </div></div>
+<header class="barra">
+  <a class="marca" href="#inicio">La Última Vuelta</a>
+  <nav aria-label="Principal"><a href="#menu">Menú</a><a href="#visita">Cómo llegar</a></nav>
+</header>
 
-    <header class="portada">
-      <p class="dato entra">Mitras Centro, Monterrey.<br>Martes a domingo desde las 7&nbsp;pm.</p>
-      <h1><span class="chica" style="--i:0">La</span><span style="--i:1">Última</span> <span style="--i:2">Vuelta</span></h1>
-      <div class="entra">
-        <p class="gancho">Tacos de trompo cortados al momento. Montamos uno cada noche y cerramos cuando el fierro queda pelón.</p>
-        <!-- CAMBIAR: número de WhatsApp de muestra -->
-        <a class="boton" href="https://wa.me/528155550134?text=Quiero%20pedir%20tacos">Pedir por WhatsApp</a>
-      </div>
-    </header>
-
-    <section class="menu" aria-labelledby="t-menu">
-      <h2 id="t-menu">Pídele al trompo</h2>
-      <p class="cuenta">Le quedan como <output id="quedan">240</output> tacos.</p>
-      <!-- CAMBIAR: precios de muestra -->
-      <h3>Del trompo</h3>
-      <ul>
-        <li><strong>Taco de trompo</strong><p>Puerco adobado, cebolla y cilantro en tortilla de maíz.</p><b>$19</b></li>
-        <li><strong>Gringa</strong><p>Trompo y queso entre dos tortillas de harina.</p><b>$68</b></li>
-        <li><strong>Papa del turno</strong><p>Papa asada, mantequilla, queso y un puño de trompo.</p><b>$115</b></li>
-      </ul>
-      <h3>De la plancha</h3>
-      <ul>
-        <li><strong>Pirata</strong><p>Bistec, queso y aguacate en tortilla de harina grande.</p><b>$74</b></li>
-        <li><strong>Taco de bistec</strong><p>Picado chico, con la orilla dorada.</p><b>$24</b></li>
-        <li><strong>Campechana</strong><p>Bistec y trompo, para el que no se decide.</p><b>$78</b></li>
-      </ul>
-      <h3>Para bajarlo</h3>
-      <ul>
-        <li><strong>Frijoles charros</strong><p>Con tocino y chorizo. Hay vaso y hay plato.</p><b>$38</b></li>
-        <li><strong>Agua de jamaica</strong><p>Medio litro, con poca azúcar.</p><b>$32</b></li>
-        <li><strong>Refresco de vidrio</strong><p>El envase se queda.</p><b>$28</b></li>
-      </ul>
-    </section>
-  </div>
-
-  <section class="pedir" aria-labelledby="t-pedir">
-    <h2 id="t-pedir">Si es tu primera vez, se pide así</h2>
-    <p>El taquero va rápido. Con estas cinco palabras te atiende como si vinieras cada jueves.</p>
-    <dl class="letreros">
-      <div class="letrero" style="--g:-2deg"><dt>“Con todo”</dt><dd>Cebolla y cilantro. El limón y la salsa los pones tú en la barra.</dd></div>
-      <div class="letrero sol" style="--g:2.5deg"><dt>“Con piña”</dt><dd>Hay que pedirla. Aquí no va incluida y ya no queremos discutirlo.</dd></div>
-      <div class="letrero rojo" style="--g:-3deg"><dt>“Doradito”</dt><dd>De la orilla del trompo.</dd></div>
-      <div class="letrero sol" style="--g:3deg"><dt>“De harina”</dt><dd>Cambio de tortilla: $4 más.</dd></div>
-      <div class="letrero" style="--g:-1.2deg"><dt>“La última vuelta”</dt><dd>Lo que queda del trompo a la hora de cerrar, en un solo plato y para quien siga en la barra. No está en el menú y no se aparta.</dd></div>
-    </dl>
-  </section>
-
-  <section class="salsas" aria-labelledby="t-salsas">
-    <h2 id="t-salsas">Cuatro salsas, de menos a más</h2>
-    <ol>
-      <li style="--ancho:4.6rem"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M4 14h92c0 26-18 42-46 42S4 40 4 14Z" fill="#fff4d6" stroke="#22100a" stroke-width="4"/><ellipse cx="50" cy="14" rx="46" ry="11" fill="#8ab13c" stroke="#22100a" stroke-width="4"/></svg><div><h3>Aguacate</h3><p>Para niños y para quien trae junta mañana.</p></div></li>
-      <li style="--ancho:5.6rem"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M4 14h92c0 26-18 42-46 42S4 40 4 14Z" fill="#fff4d6" stroke="#22100a" stroke-width="4"/><ellipse cx="50" cy="14" rx="46" ry="11" fill="#e5501d" stroke="#22100a" stroke-width="4"/></svg><div><h3>Tomate asado</h3><p>Jitomate, ajo y serrano pasados por la plancha.</p></div></li>
-      <li style="--ancho:6.6rem"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M4 14h92c0 26-18 42-46 42S4 40 4 14Z" fill="#fff4d6" stroke="#22100a" stroke-width="4"/><ellipse cx="50" cy="14" rx="46" ry="11" fill="#6d1a10" stroke="#22100a" stroke-width="4"/></svg><div><h3>Chile de árbol</h3><p>Con cacahuate. Tarda tres segundos en avisar.</p></div></li>
-      <li style="--ancho:8rem"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M4 14h92c0 26-18 42-46 42S4 40 4 14Z" fill="#fff4d6" stroke="#22100a" stroke-width="4"/><ellipse cx="50" cy="14" rx="46" ry="11" fill="#ffc21a" stroke="#22100a" stroke-width="4"/></svg><div><h3>Piquín del monte</h3><p>Una gota. Luego platicamos.</p></div></li>
-    </ol>
-  </section>
-
-  <section class="donde" aria-labelledby="t-donde">
-    <h2 id="t-donde">Aquí mero</h2>
-    <!-- CAMBIAR: dirección, teléfono y horario de muestra -->
-    <div class="datos">
-      <address>Barda amarilla, esquina con la tintorería<br>Col. Mitras Centro, Monterrey, N. L.<br><a href="tel:+528155550134">81 5555 0134</a></address>
-      <table><caption hidden>Horario</caption>
-        <tr><th scope="row">Lunes</th><td>Descansa el trompero</td></tr>
-        <tr><th scope="row">Mar a jue</th><td>7 pm a 1 am</td></tr>
-        <tr><th scope="row">Vie y sáb</th><td>7 pm a 3 am</td></tr>
-        <tr><th scope="row">Domingo</th><td>6 pm a 12 am</td></tr>
-      </table>
-      <p><a class="boton" href="https://wa.me/528155550134?text=Quiero%20pedir%20tacos">Pedir por WhatsApp</a></p>
+<main id="inicio">
+  <section class="portada">
+    <!-- CAMBIAR: foto propia -->
+    <figure><img src="https://images.unsplash.com/photo-1596995804697-27d11d43652e?auto=format&fit=crop&w=1600&q=78" srcset="https://images.unsplash.com/photo-1596995804697-27d11d43652e?auto=format&fit=crop&w=900&q=72 900w, https://images.unsplash.com/photo-1596995804697-27d11d43652e?auto=format&fit=crop&w=1600&q=78 1600w, https://images.unsplash.com/photo-1596995804697-27d11d43652e?auto=format&fit=crop&w=2400&q=78 2400w" sizes="(min-width: 860px) 70vw, 110vw" width="1600" height="1260" fetchpriority="high" alt="Taquero rebanando un trompo dorado con un cuchillo largo, iluminado por el fuego"></figure>
+    <div class="portada-texto">
+      <h1>Un trompo por noche.</h1>
+      <p>Tacos cortados al momento en Mitras Centro, Monterrey. De martes a domingo, desde las 7 pm.</p>
+      <a class="boton" href="https://wa.me/528100000000">Pedir por WhatsApp</a><!-- CAMBIAR: teléfono -->
     </div>
-    <svg class="cerro" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <circle cx="1130" cy="70" r="44" fill="#ffc21a"/>
-      <path d="M0 300V232l130-34 120 20 150-70 90-66 46 14 40-46 36-10 26 34 30 44 34 12 40-30 28-52 34-34 26 8 34 50 60 60 110 60 130 14 150-24 186 60v58Z" fill="#0b4a6f"/>
-    </svg>
+  </section>
+
+  <section class="menu" id="menu" aria-labelledby="t-menu">
+    <!-- CAMBIAR: foto propia -->
+    <figure class="menu-foto"><img loading="lazy" src="https://images.unsplash.com/photo-1545093149-618ce3bcf49d?auto=format&fit=crop&w=1200&q=75" width="1200" height="1800" alt="Mano sosteniendo un taco sobre fondo negro"></figure>
+    <div class="menu-cabeza">
+      <h2 id="t-menu">El menú, en el orden en que se acaba.</h2>
+      <p class="gris">La hora es un cálculo de fin de semana. Entre semana todo dura un poco más.</p>
+    </div>
+    <!-- CAMBIAR: platillos, gramos, horas y precios -->
+    <table>
+      <thead><tr><th scope="col">Platillo</th><th scope="col">Se acaba</th><th scope="col">Precio</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><b>Costra de trompo</b><span>Queso gouda a la plancha, 90 g de carne</span></th><td>10:15</td><td>$72</td></tr>
+        <tr><th scope="row"><b>Dorados con queso</b><span>Orden de tres, salsa de chile de árbol</span></th><td>10:40</td><td>$95</td></tr>
+        <tr><th scope="row"><b>Gringa</b><span>Tortilla de harina de Allende, 120 g</span></th><td>11:00</td><td>$78</td></tr>
+        <tr><th scope="row"><b>Papa con trompo</b><span>Papa asada en carbón, mantequilla, 100 g</span></th><td>11:20</td><td>$118</td></tr>
+        <tr><th scope="row"><b>Taco de trompo</b><span>Tortilla de maíz, cebolla y cilantro, 35 g</span></th><td>12:30</td><td>$21</td></tr>
+        <tr><th scope="row"><b>Frijoles charros</b><span>Vaso de 250 ml</span></th><td>1:00</td><td>$38</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- CAMBIAR: foto propia -->
+  <figure class="sangre"><img loading="lazy" src="https://images.unsplash.com/photo-1783451730116-7e9c994850a4?auto=format&fit=crop&w=2200&q=76" width="2200" height="1467" alt="Tres tacos dorados con cilantro junto a un plato de salsa, sobre una barra oscura"></figure>
+
+  <section class="trompo" aria-label="Cómo trabajamos">
+    <p>La carne se adoba un día antes y se monta a las seis. <span class="gris">Son cuarenta kilos. No guardamos para mañana ni montamos otro: cuando el cuchillo toca el fierro, bajamos la cortina.</span></p>
+  </section>
+
+  <section class="visita" id="visita" aria-labelledby="t-visita">
+    <!-- CAMBIAR: foto propia -->
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1687918154068-618fc795f62b?auto=format&fit=crop&w=1600&q=75" width="1600" height="1030" alt="Interior de un local con luz cálida, mesas con sillas claras y refrigeradores de refresco encendidos"></figure>
+    <div class="visita-datos">
+      <h2 id="t-visita">Mitras Centro, a dos cuadras del metro.</h2>
+      <!-- CAMBIAR: dirección, horario y formas de pago -->
+      <dl>
+        <div><dt>Dirección</dt><dd>Calle de muestra 210</dd></div>
+        <div><dt>Martes a jueves</dt><dd>7:00 pm a 12:00 am</dd></div>
+        <div><dt>Viernes a domingo</dt><dd>7:00 pm a 1:00 am</dd></div>
+        <div><dt>Pago</dt><dd>Efectivo y tarjeta</dd></div>
+      </dl>
+      <a class="boton" href="https://wa.me/528100000000">Pedir por WhatsApp</a>
+    </div>
   </section>
 </main>
+
 <footer>
-  <p class="fin">Se acabó el trompo. Mañana montamos otro.</p>
-  <p>Página de ejemplo hecha con web-unica. La taquería es ficticia.</p>
+  <span>La Última Vuelta. Negocio ficticio, página de muestra.</span>
+  <span>Fotos en Unsplash: <a href="https://unsplash.com/@francis_ledger">francis_ledger</a>, <a href="https://unsplash.com/@thisisnando">thisisnando</a>, <a href="https://unsplash.com/@angelicahasbon">angelicahasbon</a>, <a href="https://unsplash.com/@adriccihc">adriccihc</a></span>
 </footer>
-<script>
-// Trompo: lonjas apiladas que se van rebajando según cuánto menú llevas leído.
-const turno = document.getElementById('turno'), lonjas = document.getElementById('lonjas'), carne = document.getElementById('carne');
-const quedan = document.getElementById('quedan'), calma = matchMedia('(prefers-reduced-motion: reduce)');
-const NS = 'http://www.w3.org/2000/svg', N = 23;
-const azar = i => { const x = Math.sin(i * 91.7) * 43758.5; return x - Math.floor(x); };
-const color = ['#b3200e', '#d1451b', '#9c1a0b', '#c4331a', '#e0602a'];
-const piezas = Array.from({ length: N }, (_, i) => {
-  const p = lonjas.appendChild(document.createElementNS(NS, 'path'));
-  p.id = 'l' + i; p.setAttribute('fill', color[Math.floor(azar(i) * color.length)]);
-  carne.appendChild(document.createElementNS(NS, 'use')).setAttribute('href', '#l' + i);
-  const t = i / (N - 1);
-  return { p, y: 78 + t * 484, w: 128 - 78 * t + 14 * Math.sin(t * 5) + (azar(i + 40) - .5) * 20, d: azar(i + 9) };
-});
-let manchas = '';
-for (let i = 0; i < 46; i++) {
-  const x = azar(i + 200) * 300, y = 90 + azar(i + 300) * 480, w = 14 + azar(i + 400) * 34;
-  for (const dx of [0, 300]) manchas += `<path d="M${x + dx} ${y}q${w / 2} ${7 + azar(i) * 6} ${w} 0" fill="none" stroke="${i % 3 ? '#4a1007' : '#ffb35c'}" stroke-width="${i % 3 ? 6 : 4}" stroke-linecap="round"/>`;
-}
-document.getElementById('tatemado').innerHTML = manchas;
-let pendiente = false;
-function cortar() {
-  pendiente = false;
-  const r = turno.getBoundingClientRect();
-  const p = calma.matches ? 0 : Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
-  for (const { p: el, y, w, d } of piezas) {
-    const corte = Math.min(1, Math.max(0, p * 1.35 - d * .35));
-    const m = Math.max(9, w * (1 - .9 * corte)), h = 13;
-    el.setAttribute('d', `M${150 - m} ${y - h + 4}Q${150 - m - 7} ${y} ${150 - m + 3} ${y + h}Q150 ${y + h + 9} ${150 + m - 3} ${y + h - 1}Q${150 + m + 7} ${y} ${150 + m} ${y - h + 3}Q150 ${y - h + 8} ${150 - m} ${y - h + 4}Z`);
-  }
-  quedan.textContent = Math.round(240 * (1 - p) / 5) * 5 || 'cero';
-}
-addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(cortar); } }, { passive: true });
-addEventListener('resize', cortar);
-cortar();
-</script>
 </body>
 </html>
