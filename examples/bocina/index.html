@@ -39,11 +39,12 @@ h1 { font-size: var(--t-5); line-height: .85; margin-left: -.05em; letter-spacin
 .nombre p { font-size: var(--t-3); line-height: 1.35; letter-spacing: -.01em; margin: var(--e3) 0; max-width: 21em; }
 .compra { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
 
-.atras { background: var(--claro); }
-.atras figure { height: 125vw; }
-.atras div { padding: var(--e4) var(--orilla) var(--e5); }
-.atras p { margin-top: var(--e3); max-width: 36ch; }
-.perilla { position: relative; height: 100svh; min-height: 560px; max-height: 130vw; }
+/* Sin animación: las dos caras lado a lado, cada una con su texto */
+.giro { background: var(--claro); }
+.vuelta { display: grid; grid-template-columns: 1fr 1fr; height: 62vw; }
+.textos { display: grid; gap: var(--e4); padding: var(--e4) var(--orilla) var(--e5); }
+.textos p { margin-top: var(--e2); max-width: 36ch; }
+.perilla { height: 100svh; min-height: 560px; max-height: 130vw; overflow: hidden; }
 
 .pila { background: var(--tela); color: #fff; padding: var(--e6) var(--orilla); }
 .pila label { display: block; margin-top: var(--e4); }
@@ -66,9 +67,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
   .lado { display: flex; flex-direction: column; justify-content: space-between; order: 0; }
   .nombre { padding-bottom: var(--e4); }
   .nombre p { margin-top: var(--e4); }
-  .atras { display: grid; grid-template-columns: 7fr 5fr; }
-  .atras figure { height: 100svh; min-height: 640px; }
-  .atras div { align-self: end; padding-left: var(--e4); }
+  .textos { grid-template-columns: 1fr 1fr; }
   .pila { display: grid; grid-template-columns: 5fr 7fr; }
   .pila label { margin-top: 0; }
   .ficha { display: grid; grid-template-columns: 5fr 7fr; }
@@ -80,6 +79,29 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
   .portada img { animation: asentar 1.6s cubic-bezier(.16, 1, .3, 1) both; }
   .portada figure { overflow: hidden; }
   @keyframes asentar { from { transform: scale(1.05); } }
+
+  /* Con scroll: la escena se fija y cada pieza avanza con la barra, no con un reloj */
+  @supports (animation-timeline: view()) {
+    .giro { height: 340svh; view-timeline: --giro block; }
+    .escena { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: 60svh 1fr; overflow: hidden; }
+    .vuelta { position: relative; display: block; height: 100%; }
+    .vuelta img { position: absolute; inset: 0; }
+    .textos { padding: var(--e3) var(--orilla); }
+    .textos > div { grid-area: 1 / 1; }
+    .dorso, .uno, .dos { animation: linear both; animation-timeline: --giro; }
+    .dorso { animation-name: descubrir; animation-range: contain 28% contain 68%; }
+    .uno { animation-name: salir; animation-range: contain 36% contain 46%; }
+    .dos { animation-name: entrar; animation-range: contain 48% contain 58%; }
+    .perilla img { animation: acercar linear both; animation-timeline: view(); transform-origin: 48% 48%; }
+    @keyframes descubrir { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+    @keyframes salir { to { opacity: 0; transform: translateY(-24px); } }
+    @keyframes entrar { from { opacity: 0; transform: translateY(24px); } }
+    @keyframes acercar { to { transform: scale(1.35); } }
+    @media (min-width: 860px) {
+      .escena { grid-template: 1fr / 7fr 5fr; }
+      .textos { grid-template-columns: 1fr; align-items: end; padding: var(--e4) var(--orilla) var(--e4) var(--e4); }
+    }
+  }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -100,11 +122,23 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
     <figure><img src="https://images.unsplash.com/photo-1565209559032-5a73935b73d7?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=.5&amp;fp-y=.42&amp;w=1000&amp;h=1250" srcset="https://images.unsplash.com/photo-1565209559032-5a73935b73d7?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=.5&amp;fp-y=.42&amp;w=600&amp;h=750 600w, https://images.unsplash.com/photo-1565209559032-5a73935b73d7?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=.5&amp;fp-y=.42&amp;w=1000&amp;h=1250 1000w" sizes="(min-width: 860px) 50vw, 100vw" width="1200" height="1500" alt="Bocina gris con frente de tela azul, asa de metal y una sola perilla" fetchpriority="high"></figure>
   </section>
 
-  <section class="atras">
-    <figure><img src="https://images.unsplash.com/photo-1565209559029-9e4094301949?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=.5&amp;fp-y=.5&amp;w=1000&amp;h=1071" srcset="https://images.unsplash.com/photo-1565209559029-9e4094301949?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=.5&amp;fp-y=.5&amp;w=600&amp;h=643 600w, https://images.unsplash.com/photo-1565209559029-9e4094301949?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=.5&amp;fp-y=.5&amp;w=1000&amp;h=1071 1000w" sizes="(min-width: 860px) 58vw, 100vw" width="1400" height="1500" alt="La misma bocina vista por detrás, con cuatro tornillos y la salida de graves" loading="lazy"></figure>
-    <div>
-      <h2>Cuatro tornillos y se abre.</h2>
-      <p>Casi todas las bocinas portátiles se tiran cuando se acaba la batería. Esta se destapa con un desarmador de cruz: la batería sale sin soldar y la vendemos suelta en $420.</p>
+  <!-- El recorrido: se queda fijo mientras bajas y el frente se convierte en la parte de atrás -->
+  <section class="giro">
+    <div class="escena">
+      <figure class="vuelta">
+        <img src="https://images.unsplash.com/photo-1565209559032-5a73935b73d7?auto=format&amp;fit=crop&amp;q=75&amp;rect=0,180,2176,2720&amp;w=1000&amp;h=1250" srcset="https://images.unsplash.com/photo-1565209559032-5a73935b73d7?auto=format&amp;fit=crop&amp;q=75&amp;rect=0,180,2176,2720&amp;w=600&amp;h=750 600w, https://images.unsplash.com/photo-1565209559032-5a73935b73d7?auto=format&amp;fit=crop&amp;q=75&amp;rect=0,180,2176,2720&amp;w=1000&amp;h=1250 1000w" sizes="(min-width: 860px) 58vw, 100vw" width="1200" height="1500" alt="Frente de la bocina, tela azul y una perilla blanca" loading="lazy">
+        <img class="dorso" src="https://images.unsplash.com/photo-1565209559029-9e4094301949?auto=format&amp;fit=crop&amp;q=75&amp;rect=178,636,1876,2345&amp;w=1000&amp;h=1250" srcset="https://images.unsplash.com/photo-1565209559029-9e4094301949?auto=format&amp;fit=crop&amp;q=75&amp;rect=178,636,1876,2345&amp;w=600&amp;h=750 600w, https://images.unsplash.com/photo-1565209559029-9e4094301949?auto=format&amp;fit=crop&amp;q=75&amp;rect=178,636,1876,2345&amp;w=1000&amp;h=1250 1000w" sizes="(min-width: 860px) 58vw, 100vw" width="1200" height="1500" alt="La misma bocina por detrás, con cuatro tornillos y la salida de graves" loading="lazy">
+      </figure>
+      <div class="textos">
+        <div class="uno">
+          <h2>Una perilla y nada más.</h2>
+          <p>Prende, sube y apaga. Si la dejas en el siete, mañana prende en el siete.</p>
+        </div>
+        <div class="dos">
+          <h2>Cuatro tornillos y se abre.</h2>
+          <p>Casi todas las bocinas portátiles se tiran cuando se acaba la batería. En esta sale sin soldar y la vendemos suelta en $420.</p>
+        </div>
+      </div>
     </div>
   </section>
 

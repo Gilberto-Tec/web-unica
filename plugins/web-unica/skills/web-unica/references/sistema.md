@@ -57,23 +57,7 @@ Botones rectos (0 a 4 px) o píldora: uno de los dos, en toda la página. Alto d
 
 ## Movimiento
 
-Uno, y con motivo. Los que funcionan casi siempre:
-
-- La foto principal se asienta al cargar: `scale(1.04)` a `1` en 1.2 a 1.8 s.
-- Una imagen fija (`position: sticky`) mientras el texto avanza a su lado.
-- Al pasar sobre una fila de la lista, aparece su foto.
-- Cambio directo de imagen al elegir variante, sin transición larga.
-
-```css
-@media (prefers-reduced-motion: no-preference) {
-  .portada img { animation: asentar 1.6s cubic-bezier(.16, 1, .3, 1) both; }
-  @keyframes asentar { from { transform: scale(1.04); } }
-}
-```
-
-- Nada empieza invisible esperando al JS. Anima `transform`, `opacity` o `clip-path`.
-- Hover de 120 a 200 ms, con lo mismo en `:focus-visible` y dentro de `@media (hover: hover)`.
-- No secuestres el scroll ni hagas aparecer cada bloque.
+Una escena principal, una o dos discretas y respuesta en todo lo que se toca. Escoge la escena y copia su receta de [movimiento.md](movimiento.md).
 
 ## Detalles que delatan oficio
 

@@ -31,6 +31,13 @@ Mira las capturas de celular y escritorio junto a las de tus referencias y conte
 - [ ] Ortografía, acentos y signos de apertura (¿ ¡) correctos.
 - [ ] El título más largo no se desborda ni deja una palabra sola a 360 px.
 
+## Movimiento
+- [ ] Hay una escena principal y se puede decir qué enseña.
+- [ ] A media escena no hay textos encimados ni pantallas vacías.
+- [ ] Todo lo que se toca responde en menos de 260 ms.
+- [ ] El título, el precio y el botón se leen sin esperar a ninguna animación.
+- [ ] Se ve bien al bajar rápido y al regresar.
+
 ## Accesible y ligera
 - [ ] El revisor sale sin errores y los avisos están atendidos o explicados.
 - [ ] El botón principal se ve completo en la primera pantalla de escritorio y de celular.

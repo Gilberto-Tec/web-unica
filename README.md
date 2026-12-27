@@ -46,25 +46,25 @@ Mismo proceso, ocho resultados distintos. Los negocios son ficticios, las págin
 
 *"Una tienda en línea de bolsas de piel"*
 
-![La tienda en escritorio y celular](docs/tienda.jpg)
+![Las fotos del catálogo cambian de estudio a la calle y una bolsa viaja al carrito](docs/tienda.webp)
 
-Un botón cambia todo el catálogo de **foto de estudio a bolsa puesta en la calle**, para que veas el tamaño real. Están ordenadas por lo que les cabe. El carrito funciona y arma el pedido por WhatsApp, sin pagar ninguna plataforma. [Ver el código](examples/tienda/index.html)
+Un botón cambia todo el catálogo de **foto de estudio a bolsa puesta en la calle**, para que veas el tamaño real. Están ordenadas por lo que les cabe. Lo que agregas viaja al carrito, que funciona y arma el pedido por WhatsApp, sin pagar ninguna plataforma. [Ver el código](examples/tienda/index.html)
 
 ### Cuadre
 
 *"Una página para mi software que revisa depósitos de la terminal"*
 
-![La página del software en escritorio y celular](docs/software.jpg)
+![El programa revisa la semana día por día y muestra cuánto falta](docs/software.webp)
 
-**El programa está funcionando en la portada**: abres un día, ves qué falta y por qué, y el total se actualiza. No hay capturas borrosas ni íconos. [Ver el código](examples/software/index.html)
+**El programa está funcionando en la portada**: revisa la semana al abrir, eliges un día, ves qué falta y por qué, y el total se actualiza. No hay capturas borrosas ni íconos. [Ver el código](examples/software/index.html)
 
 ### Ronda
 
 *"Una página para vender una bocina portátil"*
 
-![La página de la bocina en escritorio y celular](docs/bocina.jpg)
+![Al bajar, el frente de la bocina se convierte en su parte de atrás](docs/bocina.webp)
 
-Enseña el producto por delante y **por detrás, que es donde se abre para repararlo**. Mueves el volumen y te dice cuántas horas dura la batería. [Ver el código](examples/bocina/index.html)
+Bajas y el frente se convierte en **la parte de atrás, que es donde se abre para repararla**. Mueves el volumen y te dice cuántas horas dura la batería. [Ver el código](examples/bocina/index.html)
 
 ### La Última Vuelta
 
@@ -78,9 +78,9 @@ Abre con el cuchillo entrando al trompo. El menú está **ordenado por la hora e
 
 *"Una página de producto tipo Apple para una taza de cerámica"*
 
-![La página de la taza en escritorio y celular](docs/taza.jpg)
+![Al bajar, la taza se acerca hasta que se ven las motas del barro](docs/taza.webp)
 
-El producto solo, con los colores sacados de su propia foto. Cambias entre las dos alturas, ves el barro de cerca y al final está la ficha técnica completa. [Ver el código](examples/taza/index.html)
+El producto solo, con los colores sacados de su propia foto. **Bajas y te acercas hasta ver las motas del barro.** Después eliges la altura y revisas la ficha técnica. [Ver el código](examples/taza/index.html)
 
 ### Renata Ibarra
 
@@ -115,7 +115,8 @@ Para probarlas tú, descarga el repo (botón verde **Code**, luego **Download ZI
 3. **Consigue la imagen**: tus fotos primero; si no hay, fotografía con licencia libre.
 4. **Elige una dirección** y te la escribe en 4 líneas antes de tocar código.
 5. **Construye** la página completa, primero para celular y con textos concretos.
-6. **Se revisa** junto a sus referencias y corrige lo que la delate.
+6. **Le da movimiento** con una escena que enseñe algo del producto.
+7. **Se revisa** junto a sus referencias y corrige lo que la delate.
 
 ### En qué se basa
 
@@ -130,6 +131,12 @@ Se midieron 22 portadas, entre ellas Apple, Leica, Linear, Teenage Engineering, 
 
 El estudio completo está en [referencias.md](plugins/web-unica/skills/web-unica/references/referencias.md).
 
+### Animaciones
+
+Cada una tiene que enseñar algo: la otra cara, la textura, qué falta, dónde quedó lo que agregaste. La skill trae [7 recetas listas](plugins/web-unica/skills/web-unica/references/movimiento.md) y escoge según el negocio.
+
+No usan librerías. Si el navegador no las soporta, o la persona pidió menos movimiento en su equipo, la página se ve completa y quieta.
+
 ### Lo que tiene prohibido
 
 Salvo que tú lo pidas:
@@ -140,6 +147,7 @@ Salvo que tú lo pidas:
 - Degradados morados sobre blanco
 - Título centrado, tres tarjetas, testimonios y pie de página
 - Emojis como íconos
+- Que todo aparezca flotando hacia arriba al bajar
 - "Lleva tu negocio al siguiente nivel"
 - Testimonios, cifras o clientes inventados
 
@@ -185,7 +193,7 @@ Para revisar la tuya, aunque no la haya hecho esta skill:
 node plugins/web-unica/skills/web-unica/scripts/revisar.mjs tu-pagina.html --tramos
 ```
 
-Guarda capturas de celular y escritorio en `capturas/` y busca letras prohibidas, contraste bajo, desbordes, imágenes rotas, dibujos de relleno, frases vacías, emojis, controles sin nombre y animaciones que ignoran `prefers-reduced-motion`. Si no encuentra tu navegador, pon su ruta en la variable `CHROME_PATH`.
+Guarda capturas de celular y escritorio en `capturas/` y busca letras prohibidas, contraste bajo, desbordes, imágenes rotas, dibujos de relleno, animaciones que se traban, textos que nunca se ven, frases vacías, emojis, controles sin nombre y animaciones que ignoran `prefers-reduced-motion`. Si no encuentra tu navegador, pon su ruta en la variable `CHROME_PATH`.
 
 </details>
 

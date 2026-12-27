@@ -60,6 +60,7 @@ h1 { font-size: var(--t-5); max-width: 13em; }
 .panel .total > * { color: var(--tinta); font-weight: 600; }
 .panel[data-debe] .total dd { color: var(--falta); }
 .panel p { max-width: 44ch; }
+#total { display: inline-block; }
 .aclarar { min-height: 44px; margin-top: 1rem; padding: 0 1rem; border: 1px solid var(--linea); border-radius: 8px; font-weight: 500; }
 .aclarar[aria-pressed=true] { background: var(--verde); color: #fff; }
 
@@ -72,6 +73,7 @@ section { padding: var(--e6) var(--orilla); }
 .carta { background: var(--hoja); }
 .carta blockquote { margin: var(--e4) 0 var(--e3); font-size: var(--t-3); line-height: 1.6; max-width: 38em; }
 .carta blockquote p + p { margin-top: 1em; }
+mark { color: inherit; background: #cfe6da; }
 .carta .entrada p { margin-top: var(--e2); color: var(--gris); max-width: 34ch; }
 
 .precio p { margin-top: var(--e2); max-width: 42ch; }
@@ -99,6 +101,22 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
   .app li button:hover, .aclarar:not([aria-pressed=true]):hover { background: var(--papel); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .boton { transition: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* Al abrir: la app sube y revisa día por día, que es lo que hace el producto */
+  .app { animation: subir .9s cubic-bezier(.23, 1, .32, 1) both; }
+  .app li { position: relative; }
+  .app li::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #12332c00, #12332c24); transform: scaleX(0); transform-origin: 0 50%; animation: revisar .5s calc(.55s + var(--n) * .22s) cubic-bezier(.77, 0, .175, 1); pointer-events: none; }
+  .dif { animation: aparecer .3s calc(.9s + var(--n) * .22s) cubic-bezier(.23, 1, .32, 1) both; }
+  @keyframes subir { from { transform: translateY(48px); } }
+  @keyframes revisar { 70% { transform: scaleX(1); opacity: 1; } to { transform: scaleX(1); opacity: 0; } }
+  @keyframes aparecer { from { opacity: 0; transform: translateY(6px); } }
+
+  /* Al bajar: se marcan los tres datos que pide el banco */
+  @supports (animation-timeline: view()) {
+    mark { background: linear-gradient(#cfe6da, #cfe6da) 0 / 0 100% no-repeat; animation: marcar linear both; animation-timeline: view(); animation-range: cover 24% cover 40%; }
+    @keyframes marcar { to { background-size: 100% 100%; } }
+  }
+}
 </style>
 </head>
 <body>
@@ -115,11 +133,11 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
       <p class="resumen"><span>Semana del 9 al 13 de marzo</span><strong>Te deben <output id="total">$1,873.37</output></strong></p>
       <div class="cuerpo">
         <ul>
-            <li><button type="button" data-dia="lun" aria-pressed="false"><span class="dia">Lunes 9</span><span class="est">Completo</span><span class="dif">Cuadra</span></button></li>
-            <li class="falta"><button type="button" data-dia="mar" aria-pressed="false"><span class="dia">Martes 10</span><span class="est">Comisión de más</span><span class="dif">$93.06</span></button></li>
-            <li class="falta"><button type="button" data-dia="mie" aria-pressed="true"><span class="dia">Miércoles 11</span><span class="est">Falta una venta</span><span class="dif">$1,140.31</span></button></li>
-            <li><button type="button" data-dia="jue" aria-pressed="false"><span class="dia">Jueves 12</span><span class="est">Completo</span><span class="dif">Cuadra</span></button></li>
-            <li class="falta"><button type="button" data-dia="vie" aria-pressed="false"><span class="dia">Viernes 13</span><span class="est">Devolución repetida</span><span class="dif">$640.00</span></button></li>
+            <li style="--n: 0"><button type="button" data-dia="lun" aria-pressed="false"><span class="dia">Lunes 9</span><span class="est">Completo</span><span class="dif">Cuadra</span></button></li>
+            <li style="--n: 1" class="falta"><button type="button" data-dia="mar" aria-pressed="false"><span class="dia">Martes 10</span><span class="est">Comisión de más</span><span class="dif">$93.06</span></button></li>
+            <li style="--n: 2" class="falta"><button type="button" data-dia="mie" aria-pressed="true"><span class="dia">Miércoles 11</span><span class="est">Falta una venta</span><span class="dif">$1,140.31</span></button></li>
+            <li style="--n: 3"><button type="button" data-dia="jue" aria-pressed="false"><span class="dia">Jueves 12</span><span class="est">Completo</span><span class="dif">Cuadra</span></button></li>
+            <li style="--n: 4" class="falta"><button type="button" data-dia="vie" aria-pressed="false"><span class="dia">Viernes 13</span><span class="est">Devolución repetida</span><span class="dif">$640.00</span></button></li>
         </ul>
         <div aria-live="polite">
           <div class="panel" id="p-lun" hidden>
@@ -201,8 +219,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
     <div>
       <blockquote id="texto">
         <p>Solicito la aclaración de una venta no depositada.</p>
-        <p>El miércoles 11 de marzo a las 2:47 pm cobré $1,180.00 con autorización 048213. La operación aparece aprobada en mi terminal, pero no está incluida en el depósito de ese día.</p>
-        <p>Descontando la comisión de mi contrato, el importe pendiente es de $1,140.31. Anexo el comprobante de la venta y mi estado de cuenta.</p>
+        <p>El <mark>miércoles 11 de marzo a las 2:47 pm</mark> cobré $1,180.00 con <mark>autorización 048213</mark>. La operación aparece aprobada en mi terminal, pero no está incluida en el depósito de ese día.</p>
+        <p>Descontando la comisión de mi contrato, el importe pendiente es de <mark>$1,140.31</mark>. Anexo el comprobante de la venta y mi estado de cuenta.</p>
       </blockquote>
       <button type="button" class="boton lleno" id="copiar">Copiar el texto</button>
     </div>
@@ -224,17 +242,23 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
 </main>
 <footer><span>Cuadre es un producto ficticio, página de muestra.</span><span>Los datos de la semana son un ejemplo.</span></footer>
 <script>
+const mueve = matchMedia('(prefers-reduced-motion: no-preference)');
 const dias = document.querySelectorAll('[data-dia]');
 const panelDe = b => document.getElementById('p-' + b.dataset.dia);
 const pesos = n => n.toLocaleString('es-MX', { style: 'currency', currency: 'MXN' });
 dias.forEach(b => b.addEventListener('click', () => dias.forEach(x => {
   x.setAttribute('aria-pressed', x === b);
-  panelDe(x).hidden = x !== b;
+  const panel = panelDe(x), cambia = panel.hidden && x === b;
+  panel.hidden = x !== b;
+  if (cambia && mueve.matches) panel.querySelectorAll('dl div, p, .aclarar').forEach((e, i) =>
+    e.animate([{ opacity: 0, transform: 'translateY(8px)' }, {}], { duration: 260, delay: i * 30, easing: 'cubic-bezier(.23, 1, .32, 1)', fill: 'backwards' }));
 })));
 document.querySelectorAll('.aclarar').forEach(b => b.addEventListener('click', () => {
   b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
   const debe = [...document.querySelectorAll('.panel[data-debe]')].filter(p => !p.querySelector('.aclarar[aria-pressed=true]'));
-  document.getElementById('total').textContent = pesos(debe.reduce((s, p) => s + Number(p.dataset.debe), 0));
+  const total = document.getElementById('total');
+  total.textContent = pesos(debe.reduce((s, p) => s + Number(p.dataset.debe), 0));
+  if (mueve.matches) total.animate([{ opacity: 0, transform: 'translateY(8px)' }, {}], { duration: 240, easing: 'cubic-bezier(.23, 1, .32, 1)' });
 }));
 document.getElementById('copiar').addEventListener('click', async e => {
   try {

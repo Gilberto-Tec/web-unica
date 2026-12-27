@@ -1,6 +1,6 @@
 ---
 name: web-unica
-description: Úsala siempre que alguien pida crear, diseñar o rediseñar una página web, landing page, portafolio, sitio, página de negocio, de evento, de producto o de comunidad, aunque solo diga "hazme una página", "necesito un sitio", "una web para mi negocio", "mi página se ve genérica", "que se vea premium", "tipo Apple" o "que no parezca hecha con IA". Also use for website, landing page, portfolio or homepage requests in English. No es para dashboards, paneles internos ni para corregir bugs de una app existente.
+description: Úsala siempre que alguien pida crear, diseñar o rediseñar una página web, landing page, portafolio, sitio, página de negocio, de evento, de producto o de comunidad, aunque solo diga "hazme una página", "necesito un sitio", "una web para mi negocio", "mi página se ve genérica", "que se vea premium", "tipo Apple", "con animaciones" o "que no parezca hecha con IA". Also use for website, landing page, portfolio or homepage requests in English. No es para dashboards, paneles internos ni para corregir bugs de una app existente.
 ---
 
 # Web Única
@@ -46,6 +46,7 @@ PROTAGONISTA: <la foto, pieza o contenido exacto que llena la primera pantalla>
 LENGUAJE: <una de las 6 direcciones, y qué le cambias para este negocio>
 TOMO DE: <referencia 1: decisión> / <referencia 2: decisión> / <referencia 3: decisión>
 FIRMA: <el único detalle propio, y qué trabajo hace>
+MOVIMIENTO: <qué se mueve, y qué se alcanza a ver gracias a eso>
 ```
 
 La firma es una decisión de composición, encuadre, orden o interacción que solo tiene sentido aquí: el menú con el corte visto de cerca junto a cada nombre, la ficha técnica a tamaño real, la conversación completa como portada. Si es un adorno, bórrala y busca otra.
@@ -62,7 +63,7 @@ Lee [references/sistema.md](references/sistema.md). Todo vive en variables CSS e
 | Color | Fondo, tinta y gris sacados de la foto principal; 1 acento reservado a la acción |
 | Espacio | Una escala de 6 a 8 pasos; mucho aire entre temas, poco dentro de cada tema |
 | Forma | Un solo criterio de esquinas; sin sombras salvo que algo flote de verdad |
-| Movimiento | Un momento bien hecho en toda la página, o ninguno |
+| Movimiento | 1 escena principal que enseñe algo, 1 o 2 discretas y respuesta en lo que se toca |
 
 ## 6. Construir
 
@@ -70,7 +71,7 @@ Lee [references/anti-generico.md](references/anti-generico.md) antes de escribir
 
 **Stack.** Por defecto, un solo `index.html` con CSS y JS adentro. Si piden varias páginas, blog, CMS o app, lee [references/proyectos-grandes.md](references/proyectos-grandes.md).
 
-**Orden.** Textos, después imágenes encuadradas, después estructura, después estilo y al final movimiento.
+**Orden.** Textos, después imágenes encuadradas, después estructura, después estilo y al final movimiento: lee [references/movimiento.md](references/movimiento.md), escoge la escena que le toca a este negocio y móntala sobre la página ya terminada.
 
 - **Textos cortos y concretos.** El título dice un hecho o nombra el producto. Los botones dicen qué pasa: "Pedir por WhatsApp", no "Saber más".
 - **Nunca inventes pruebas**: ni testimonios, ni clientes, ni premios, ni cifras de resultados. Los datos que falten (teléfono, dirección, precios) van con un valor de muestra y una marca `<!-- CAMBIAR: ... -->`. Lo mismo con cualquier política o promesa que hayas redactado tú (garantías, tiempos, formas de trabajar). Al entregar los listas todos, con los precios primero: en pantalla parecen reales.

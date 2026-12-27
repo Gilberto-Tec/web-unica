@@ -38,6 +38,11 @@ export function revisarHtml(html) {
     const v = usos(p);
     if (v.length >= 5 && new Set(v).size === 1) avisos.push(`El mismo ${p} se repite ${v.length} veces: ${v[0]}`);
   }
+  const cuadros = [...css.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)/g)];
+  const trabados = cuadros.filter(([, , c]) => /(?:^|[;{\s])(?:width|height|top|left|right|bottom|margin[\w-]*|padding[\w-]*)\s*:/i.test(c)).map(c => c[1]);
+  if (trabados.length) avisos.push(`Animaciones que se traban en celular (${trabados.join(', ')}): usa transform, opacity o clip-path`);
+  if (/transition(?:-property)?:\s*all\b/i.test(css)) avisos.push('Hay transition: all: nombra solo lo que cambia');
+  if ((cuadros.length || /\.animate\(/.test(html)) && !/prefers-reduced-motion/.test(html)) errores.push('Hay animaciones y nada las apaga con prefers-reduced-motion');
   if (html.length > 300_000) avisos.push(`El HTML pesa ${Math.round(html.length / 1024)} KB`);
   return { errores, avisos };
 }
@@ -144,6 +149,19 @@ function revisarEnPagina(ancho) {
     if (bajos.length) avisos.push(`Controles de menos de 44px de alto: ${resumen(bajos.map(e => `${nombre(e)} ${Math.round(e.getBoundingClientRect().height)}px`))}`);
   }
   return { errores, avisos, fuentes, sinCargar: fuentes.filter(f => !cargadas.has(f)), alto: document.documentElement.scrollHeight };
+}
+
+/** Corre en cada tramo del scroll: apunta qué textos ya se alcanzaron a leer. Al final devuelve los que nunca. */
+function textosVistos(final) {
+  const vistos = window.__vistos ??= new Set();
+  const textos = [...document.querySelectorAll('main :is(h1,h2,h3,p,li,dt,dd,a,button)')].filter(e => e.textContent.trim() && !e.closest('[aria-hidden=true],dialog,details:not([open])') && e.checkVisibility());
+  for (const e of textos) {
+    const r = e.getBoundingClientRect();
+    if (vistos.has(e) || r.bottom < 0 || r.top > innerHeight) continue;
+    let o = 1; for (let n = e; n; n = n.parentElement) o *= getComputedStyle(n).opacity;
+    if (o > .6 && getComputedStyle(e).visibility === 'visible') vistos.add(e);
+  }
+  if (final) return textos.filter(e => !vistos.has(e)).slice(0, 6).map(e => `${e.tagName.toLowerCase()} "${e.textContent.trim().slice(0, 30)}"`);
 }
 
 /** Corre dentro de una página de referencia. Esconde los avisos de cookies solo en la captura; no acepta nada. */
@@ -355,9 +373,11 @@ async function principal() {
       for (let y = 0, n = 1; y < alto; y += height, n++) {   // recorre la página para disparar lo ligado al scroll
         await evalua(`scrollTo({ top: ${y}, behavior: 'instant' })`);
         await espera(tramos ? 900 : 250);
+        await evalua(`(${textosVistos})()`);
         if (tramos && vista !== 'angosto') { pantallas.push(join(salida, `${vista}-${String(n).padStart(2, '0')}.png`)); await foto(`${vista}-${String(n).padStart(2, '0')}.png`); }
       }
       await espera(700);
+      agrega(avisos, vista, (await evalua(`(${textosVistos})(true)`)).map(t => `Nunca se alcanza a leer al bajar: ${t}`));
       const r = await evalua(`(${revisarEnPagina})(${width})`);
       agrega(errores, vista, r.errores); agrega(avisos, vista, r.avisos);
       agrega(errores, 'Tipografía', r.fuentes.filter(f => FUENTES.test(f)).map(f => `${f} está en la lista prohibida`));

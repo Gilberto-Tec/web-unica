@@ -44,15 +44,20 @@ fieldset label:has(:focus-visible) { outline: 2px solid var(--tinta); outline-of
 
 .catalogo { display: grid; gap: var(--e4) var(--orilla); padding: 0 var(--orilla); }
 .foto { position: relative; aspect-ratio: 4 / 5; background: #ececec; overflow: hidden; }
-.foto img { position: absolute; inset: 0; transition: opacity .35s; }
-.calle { opacity: 0; }
-body:has(#v-calle:checked) .calle { opacity: 1; }
+.foto img { position: absolute; inset: 0; }
+.calle { clip-path: inset(0 0 100%); transition: clip-path .7s cubic-bezier(.77, 0, .175, 1); }   /* se descubre de arriba abajo */
+body:has(#v-calle:checked) .calle { clip-path: inset(0); }
+.catalogo li:nth-child(3n + 2) .calle { transition-delay: 70ms; }
+.catalogo li:nth-child(3n) .calle { transition-delay: 140ms; }
 .dato { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; padding-top: .8rem; }
 .dato h2, .precio { font-size: var(--t-3); font-weight: 500; }
 .precio { text-align: right; font-variant-numeric: tabular-nums; }
 .dato > p:not(.precio) { grid-column: 1; }
 .medida { color: var(--gris); font-size: var(--t-1); }
-.dato button { grid-column: 2; grid-row: 2 / 4; align-self: end; min-height: 44px; padding: 0 1.15rem; border: 1px solid var(--tinta); font-weight: 500; transition: background .15s, color .15s; }
+.dato button:active, .pedir:active { transform: scale(.97); }
+.dato button { grid-column: 2; grid-row: 2 / 4; align-self: end; min-height: 44px; padding: 0 1.15rem; border: 1px solid var(--tinta); font-weight: 500; transition: background .15s, color .15s, transform .15s; }
+#cuenta { display: inline-block; }
+.vuelo { position: fixed; z-index: 3; margin: 0; pointer-events: none; }
 
 .grande { margin-top: var(--e6); background: var(--verde); color: #fff; }
 .grande div { padding: var(--e4) var(--orilla) var(--e5); }
@@ -68,6 +73,10 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
 /* Carrito */
 dialog { width: min(27rem, 100vw); height: 100dvh; max-width: none; max-height: none; margin: 0 0 0 auto; border: 0; padding: 0; background: var(--blanco); color: var(--tinta); }
 dialog::backdrop { background: #17191873; }
+dialog, dialog::backdrop { transition: transform .4s cubic-bezier(.32, .72, 0, 1), opacity .3s, overlay .4s allow-discrete, display .4s allow-discrete; }
+dialog:not([open]) { transform: translateX(100%); }
+dialog:not([open])::backdrop { opacity: 0; }
+@starting-style { dialog[open] { transform: translateX(100%); } dialog[open]::backdrop { opacity: 0; } }
 .caja { display: flex; flex-direction: column; min-height: 100%; padding: 0 1.5rem 1.5rem; }
 .caja > div:first-child { display: flex; justify-content: space-between; align-items: center; min-height: 60px; }
 .caja h2 { font-size: var(--t-3); }
@@ -99,11 +108,21 @@ dialog::backdrop { background: #17191873; }
   .dato button:hover { background: var(--tinta); color: #fff; }
   .pedir:hover { background: #12363a; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .c5:first-child .foto, .c7:nth-child(2) .foto { animation: descubrir 1s cubic-bezier(.23, 1, .32, 1) both; }
+  .c7:nth-child(2) .foto { animation-delay: .12s; }
+  @keyframes descubrir { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+  @supports (animation-timeline: view()) {
+    .grande figure { overflow: hidden; }
+    .grande img { animation: acercar linear both; animation-timeline: view(); }
+    @keyframes acercar { from { transform: scale(1.25); } to { transform: none; } }
+  }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
-<header><b>Aldana</b><button type="button" id="abrir">Carrito (<span id="cuenta">0</span>)</button></header>
+<header><b>Aldana</b><button type="button" id="abrir">Carrito (<span id="cuenta" aria-live="polite">0</span>)</button></header>
 <main>
   <div class="entrada">
     <h1>Bolsas de piel hechas en León. <span>De la que lleva las llaves a la que lleva el fin de semana.</span></h1>
@@ -270,7 +289,25 @@ function pintar() {
   $('pedir').href = `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent('Hola, quiero pedir:\n' + ids.map(id => `${carrito[id]} × ${catalogo[id].nombre}`).join('\n') + `\nTotal: ${pesos(total)}`);
 }
 
-botones.forEach(b => b.addEventListener('click', () => { cambiar(b.dataset.id, 1); $('carrito').showModal(); }));
+// La foto que se está viendo viaja al carrito: enseña dónde quedó sin tapar la página
+function volar(boton) {
+  const fotos = boton.closest('li').querySelectorAll('.foto img'), foto = fotos[$('v-calle').checked ? 1 : 0];
+  const a = foto.getBoundingClientRect(), b = $('abrir').getBoundingClientRect(), copia = foto.cloneNode();
+  copia.className = 'vuelo'; copia.alt = ''; copia.loading = 'eager'; copia.decoding = 'sync';
+  Object.assign(copia.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
+  document.body.append(copia);
+  const x = b.left + b.width / 2 - a.left - a.width / 2, y = b.top + b.height / 2 - a.top - a.height / 2;
+  copia.animate([{ transform: 'none', opacity: 1 }, { opacity: 1, offset: .75 }, { transform: `translate(${x}px, ${y}px) scale(${40 / a.width})`, opacity: 0 }], { duration: 650, easing: 'cubic-bezier(.77, 0, .175, 1)' })
+    .finished.catch(() => {}).then(() => { copia.remove(); $('cuenta').animate([{ transform: 'translateY(-60%)', opacity: 0 }, {}], { duration: 260, easing: 'cubic-bezier(.23, 1, .32, 1)' }); });
+}
+const relojes = {};
+botones.forEach(b => b.addEventListener('click', () => {
+  cambiar(b.dataset.id, 1);
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) volar(b);
+  b.textContent = 'Agregada';
+  clearTimeout(relojes[b.dataset.id]);
+  relojes[b.dataset.id] = setTimeout(() => b.textContent = 'Agregar', 1800);
+}));
 $('abrir').addEventListener('click', () => $('carrito').showModal());
 $('cerrar').addEventListener('click', () => $('carrito').close());
 $('carrito').addEventListener('click', e => { if (e.target === $('carrito')) $('carrito').close(); });

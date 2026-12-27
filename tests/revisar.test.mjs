@@ -12,3 +12,11 @@ test('no marca una página sana', () => {
   const r = revisarHtml('<html lang="es"><head><title>Tacos</title><meta name="viewport" content="width=device-width"><meta name="description" content="x"><style>a{background:linear-gradient(#ffc21a,#b3140a)}</style></head><p>Trompo desde las 7 → pm ©</p></html>');
   assert.deepEqual(r, { errores: [], avisos: [] });
 });
+
+test('detecta animaciones que se traban o que no se pueden apagar', () => {
+  const pagina = css => { const r = revisarHtml(`<html lang="es"><title>x</title><meta name="viewport" content="x"><style>${css}</style></html>`); return [...r.errores, ...r.avisos].join('\n'); };
+  const mala = pagina('a{transition:all .2s}@keyframes crecer{from{opacity:0}to{width:100%}}');
+  for (const esperado of ['crecer', 'transition: all', 'prefers-reduced-motion']) assert.ok(mala.includes(esperado), esperado);
+  const buena = pagina('@keyframes ok{from{transform:none;background-size:0}to{clip-path:inset(0)}}@media (prefers-reduced-motion:reduce){*{animation:none}}');
+  assert.ok(!/traban|apaga|all/.test(buena), buena);
+});
