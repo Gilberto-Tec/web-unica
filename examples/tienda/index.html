@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aldana, bolsas de piel hechas en León</title>
+<meta name="description" content="Siete bolsas de piel ordenadas por lo que les cabe. Mírala en estudio o puesta en la calle, para que veas el tamaño real.">
+<meta name="theme-color" content="#f6f6f6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231c4a4d'/%3E%3Cpath d='M10 13v-2a6 6 0 0 1 12 0v2M7 13h18v12H7z' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&display=swap">
+<style>
+/* Página de muestra de la skill web-unica. Tienda ficticia. */
+:root {
+  --fondo: #f6f6f6; --blanco: #fff; --tinta: #171918; --gris: #5f6462; --linea: #17191824; --verde: #1c4a4d;
+  --t-1: .875rem; --t-2: 1rem; --t-3: 1.25rem; --t-4: clamp(1.6rem, 1.2rem + 1.7vw, 2.6rem);
+  --e1: .5rem; --e2: 1rem; --e3: 1.5rem; --e4: 2.5rem; --e5: 4rem; --e6: clamp(5rem, 10vw, 9rem);
+  --orilla: clamp(1rem, 2.2vw, 2.25rem);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--fondo); color: var(--tinta); font: 400 var(--t-2)/1.45 "Albert Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+ul { list-style: none; padding: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-underline-offset: .28em; text-decoration-thickness: 1px; }
+h1, h2 { font-weight: 500; letter-spacing: -.02em; line-height: 1.15; }
+:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+
+header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; min-height: 60px; padding: 0 var(--orilla); background: var(--fondo); }
+header b { font-weight: 600; font-size: var(--t-3); letter-spacing: -.02em; }
+#abrir { min-height: 44px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.entrada { display: grid; gap: var(--e3); padding: var(--e3) var(--orilla) var(--e3); }
+h1 { font-size: var(--t-4); letter-spacing: -.03em; line-height: 1.12; max-width: 17em; text-wrap: balance; }
+h1 span { color: var(--gris); }
+
+/* La firma: ver todo el catálogo en estudio o puesto */
+fieldset { display: flex; align-items: center; gap: 1.5rem; border: 0; padding: 0; }
+fieldset label { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--gris); cursor: pointer; }
+fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+fieldset label:has(:checked) { color: var(--tinta); font-weight: 500; text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px; }
+fieldset label:has(:focus-visible) { outline: 2px solid var(--tinta); outline-offset: 3px; }
+
+.catalogo { display: grid; gap: var(--e4) var(--orilla); padding: 0 var(--orilla); }
+.foto { position: relative; aspect-ratio: 4 / 5; background: #ececec; overflow: hidden; }
+.foto img { position: absolute; inset: 0; transition: opacity .35s; }
+.calle { opacity: 0; }
+body:has(#v-calle:checked) .calle { opacity: 1; }
+.dato { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; padding-top: .8rem; }
+.dato h2, .precio { font-size: var(--t-3); font-weight: 500; }
+.precio { text-align: right; font-variant-numeric: tabular-nums; }
+.dato > p:not(.precio) { grid-column: 1; }
+.medida { color: var(--gris); font-size: var(--t-1); }
+.dato button { grid-column: 2; grid-row: 2 / 4; align-self: end; min-height: 44px; padding: 0 1.15rem; border: 1px solid var(--tinta); font-weight: 500; transition: background .15s, color .15s; }
+
+.grande { margin-top: var(--e6); background: var(--verde); color: #fff; }
+.grande div { padding: var(--e4) var(--orilla) var(--e5); }
+.grande figure { height: 118vw; }
+.grande h2, .trato h2 { font-size: var(--t-4); letter-spacing: -.03em; text-wrap: balance; }
+.grande p { margin-top: var(--e2); max-width: 40ch; color: #cfdedd; }
+.trato { padding: var(--e6) var(--orilla); }
+dl { margin-top: var(--e4); }
+dl div { padding: 1rem 0; border-top: 1px solid var(--linea); }
+dt { font-weight: 500; } dd { margin: 0; color: var(--gris); max-width: 56ch; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 3rem; padding: var(--e3) var(--orilla); border-top: 1px solid var(--linea); font-size: var(--t-1); color: var(--gris); }
+
+/* Carrito */
+dialog { width: min(27rem, 100vw); height: 100dvh; max-width: none; max-height: none; margin: 0 0 0 auto; border: 0; padding: 0; background: var(--blanco); color: var(--tinta); }
+dialog::backdrop { background: #17191873; }
+.caja { display: flex; flex-direction: column; min-height: 100%; padding: 0 1.5rem 1.5rem; }
+.caja > div:first-child { display: flex; justify-content: space-between; align-items: center; min-height: 60px; }
+.caja h2 { font-size: var(--t-3); }
+.caja button { min-height: 44px; }
+#cerrar { text-decoration: underline; text-underline-offset: .28em; }
+#lineas { flex: 1; }
+#lineas li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 1rem; padding: .9rem 0; border-top: 1px solid var(--linea); font-variant-numeric: tabular-nums; }
+#lineas b { font-weight: 500; }
+#lineas div { display: flex; align-items: center; gap: .25rem; margin-left: -.9rem; }
+#lineas button { width: 44px; font-size: var(--t-3); }
+#vacio { padding: 1rem 0; color: var(--gris); }
+[hidden] { display: none !important; }
+.suma { display: flex; justify-content: space-between; padding: 1rem 0; border-top: 1px solid var(--tinta); font-weight: 500; font-size: var(--t-3); font-variant-numeric: tabular-nums; }
+.pedir { display: flex; align-items: center; justify-content: center; min-height: 52px; background: var(--verde); color: #fff; font-weight: 500; text-decoration: none; transition: background .15s; }
+
+@media (min-width: 860px) {
+  .entrada { grid-template-columns: 1fr auto; align-items: end; padding-top: var(--e4); }
+  .catalogo { grid-template-columns: repeat(12, 1fr); row-gap: var(--e5); }
+  .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c7 { grid-column: span 7; }
+  .c5 .foto, .c7 .foto { aspect-ratio: auto; height: 46vw; }
+  .grande { display: grid; grid-template-columns: 1fr 1fr; }
+  .grande figure { height: 64vw; max-height: 100svh; min-height: 100%; }
+  .grande div { align-self: end; padding-left: var(--e4); }
+  .trato { display: grid; grid-template-columns: 5fr 7fr; }
+  .trato dl { margin-top: .3rem; }
+  dl div { display: grid; grid-template-columns: 2fr 5fr; gap: 1rem; }
+}
+@media (hover: hover) {
+  .dato button:hover { background: var(--tinta); color: #fff; }
+  .pedir:hover { background: #12363a; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header><b>Aldana</b><button type="button" id="abrir">Carrito (<span id="cuenta">0</span>)</button></header>
+<main>
+  <div class="entrada">
+    <h1>Bolsas de piel hechas en León. <span>De la que lleva las llaves a la que lleva el fin de semana.</span></h1>
+    <fieldset aria-label="Cómo ver las bolsas">
+      <label><input type="radio" name="vista" id="v-estudio" checked>En estudio</label>
+      <label><input type="radio" name="vista" id="v-calle">Puesta en la calle</label>
+    </fieldset>
+  </div>
+  <!-- CAMBIAR: fotos, nombres, medidas y precios. El carrito lee data-nombre y data-precio de cada botón -->
+  <ul class="catalogo">
+    <li class="c5">
+      <div class="foto">
+        <img class="estudio" src="https://images.unsplash.com/photo-1665832102671-74fc84821a3b?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.42&amp;fp-y=0.6&amp;fp-z=1.35&amp;w=1000&amp;h=1108" srcset="https://images.unsplash.com/photo-1665832102671-74fc84821a3b?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.42&amp;fp-y=0.6&amp;fp-z=1.35&amp;w=600&amp;h=665 600w, https://images.unsplash.com/photo-1665832102671-74fc84821a3b?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.42&amp;fp-y=0.6&amp;fp-z=1.35&amp;w=1000&amp;h=1108 1000w" sizes="(min-width: 860px) 42vw, 100vw" width="830" height="920" alt="Bolsa azul con cadena, foto de estudio" fetchpriority="high">
+        <img class="calle" src="https://images.unsplash.com/photo-1665832103610-f9a03b6541a0?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.52&amp;fp-y=0.5&amp;fp-z=1.15&amp;w=1000&amp;h=1108" srcset="https://images.unsplash.com/photo-1665832103610-f9a03b6541a0?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.52&amp;fp-y=0.5&amp;fp-z=1.15&amp;w=600&amp;h=665 600w, https://images.unsplash.com/photo-1665832103610-f9a03b6541a0?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.52&amp;fp-y=0.5&amp;fp-z=1.15&amp;w=1000&amp;h=1108 1000w" sizes="(min-width: 860px) 42vw, 100vw" width="830" height="920" alt="La misma pieza puesta, en la calle" loading="lazy">
+      </div>
+      <div class="dato">
+        <h2>Cena</h2><p class="precio">$1,890</p>
+        <p class="cabe">Celular, llaves y tarjetas</p>
+        <p class="medida">21 × 13 × 6 cm, cadena y correa</p>
+        <button type="button" data-id="cena" data-nombre="Cena" data-precio="1890" aria-label="Agregar Cena al carrito">Agregar</button>
+      </div>
+    </li>
+    <li class="c7">
+      <div class="foto">
+        <img class="estudio" src="https://images.unsplash.com/photo-1665832102316-9fd8e8f77c88?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.47&amp;fp-y=0.6&amp;fp-z=1.25&amp;w=1000&amp;h=793" srcset="https://images.unsplash.com/photo-1665832102316-9fd8e8f77c88?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.47&amp;fp-y=0.6&amp;fp-z=1.25&amp;w=600&amp;h=476 600w, https://images.unsplash.com/photo-1665832102316-9fd8e8f77c88?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.47&amp;fp-y=0.6&amp;fp-z=1.25&amp;w=1000&amp;h=793 1000w" sizes="(min-width: 860px) 58vw, 100vw" width="1160" height="920" alt="Bolsa estructurada color arena, foto de estudio" loading="lazy">
+        <img class="calle" src="https://images.unsplash.com/photo-1665832103834-2c89f220564e?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.45&amp;fp-y=0.66&amp;fp-z=1.2&amp;w=1000&amp;h=793" srcset="https://images.unsplash.com/photo-1665832103834-2c89f220564e?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.45&amp;fp-y=0.66&amp;fp-z=1.2&amp;w=600&amp;h=476 600w, https://images.unsplash.com/photo-1665832103834-2c89f220564e?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.45&amp;fp-y=0.66&amp;fp-z=1.2&amp;w=1000&amp;h=793 1000w" sizes="(min-width: 860px) 58vw, 100vw" width="1160" height="920" alt="La misma pieza puesta, en la calle" loading="lazy">
+      </div>
+      <div class="dato">
+        <h2>Paseo</h2><p class="precio">$2,980</p>
+        <p class="cabe">Lo anterior, un libro y una botella</p>
+        <p class="medida">30 × 24 × 13 cm, asa y correa larga</p>
+        <button type="button" data-id="paseo" data-nombre="Paseo" data-precio="2980" aria-label="Agregar Paseo al carrito">Agregar</button>
+      </div>
+    </li>
+    <li class="c4">
+      <div class="foto">
+        <img class="estudio" src="https://images.unsplash.com/photo-1665832101704-e79aa7af6ba0?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.52&amp;fp-y=0.52&amp;fp-z=1.5&amp;w=1000&amp;h=1250" srcset="https://images.unsplash.com/photo-1665832101704-e79aa7af6ba0?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.52&amp;fp-y=0.52&amp;fp-z=1.5&amp;w=600&amp;h=750 600w, https://images.unsplash.com/photo-1665832101704-e79aa7af6ba0?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.52&amp;fp-y=0.52&amp;fp-z=1.5&amp;w=1000&amp;h=1250 1000w" sizes="(min-width: 860px) 33vw, 100vw" width="760" height="950" alt="Bolsa blanca de un tirante, foto de estudio" loading="lazy">
+        <img class="calle" src="https://images.unsplash.com/photo-1665832103143-fedb937f4e06?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.62&amp;fp-y=0.6&amp;fp-z=1.7&amp;w=1000&amp;h=1250" srcset="https://images.unsplash.com/photo-1665832103143-fedb937f4e06?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.62&amp;fp-y=0.6&amp;fp-z=1.7&amp;w=600&amp;h=750 600w, https://images.unsplash.com/photo-1665832103143-fedb937f4e06?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.62&amp;fp-y=0.6&amp;fp-z=1.7&amp;w=1000&amp;h=1250 1000w" sizes="(min-width: 860px) 33vw, 100vw" width="760" height="950" alt="La misma pieza puesta, en la calle" loading="lazy">
+      </div>
+      <div class="dato">
+        <h2>Café</h2><p class="precio">$2,640</p>
+        <p class="cabe">Un suéter y la cartera grande</p>
+        <p class="medida">34 × 26 × 12 cm, un solo tirante</p>
+        <button type="button" data-id="cafe" data-nombre="Café" data-precio="2640" aria-label="Agregar Café al carrito">Agregar</button>
+      </div>
+    </li>
+    <li class="c4">
+      <div class="foto">
+        <img class="estudio" src="https://images.unsplash.com/photo-1665832102353-3ddfdab722a0?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.52&amp;fp-y=0.62&amp;fp-z=1.2&amp;w=1000&amp;h=1250" srcset="https://images.unsplash.com/photo-1665832102353-3ddfdab722a0?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.52&amp;fp-y=0.62&amp;fp-z=1.2&amp;w=600&amp;h=750 600w, https://images.unsplash.com/photo-1665832102353-3ddfdab722a0?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.52&amp;fp-y=0.62&amp;fp-z=1.2&amp;w=1000&amp;h=1250 1000w" sizes="(min-width: 860px) 33vw, 100vw" width="760" height="950" alt="Mochila color ocre, foto de estudio" loading="lazy">
+        <img class="calle" src="https://images.unsplash.com/photo-1665832104055-80bdbf6e3dfe?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.62&amp;fp-y=0.62&amp;fp-z=1.8&amp;w=1000&amp;h=1250" srcset="https://images.unsplash.com/photo-1665832104055-80bdbf6e3dfe?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.62&amp;fp-y=0.62&amp;fp-z=1.8&amp;w=600&amp;h=750 600w, https://images.unsplash.com/photo-1665832104055-80bdbf6e3dfe?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.62&amp;fp-y=0.62&amp;fp-z=1.8&amp;w=1000&amp;h=1250 1000w" sizes="(min-width: 860px) 33vw, 100vw" width="760" height="950" alt="La misma pieza puesta, en la calle" loading="lazy">
+      </div>
+      <div class="dato">
+        <h2>Escuela</h2><p class="precio">$2,750</p>
+        <p class="cabe">Tableta de 11 pulgadas y cuadernos</p>
+        <p class="medida">26 × 32 × 14 cm, mochila</p>
+        <button type="button" data-id="escuela" data-nombre="Escuela" data-precio="2750" aria-label="Agregar Escuela al carrito">Agregar</button>
+      </div>
+    </li>
+    <li class="c4">
+      <div class="foto">
+        <img class="estudio" src="https://images.unsplash.com/photo-1665832102484-9163e4d51ca9?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.46&amp;fp-y=0.62&amp;fp-z=1.2&amp;w=1000&amp;h=1250" srcset="https://images.unsplash.com/photo-1665832102484-9163e4d51ca9?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.46&amp;fp-y=0.62&amp;fp-z=1.2&amp;w=600&amp;h=750 600w, https://images.unsplash.com/photo-1665832102484-9163e4d51ca9?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.46&amp;fp-y=0.62&amp;fp-z=1.2&amp;w=1000&amp;h=1250 1000w" sizes="(min-width: 860px) 33vw, 100vw" width="760" height="950" alt="Bolsa verde de tirante ancho, foto de estudio" loading="lazy">
+        <img class="calle" src="https://images.unsplash.com/photo-1665832102823-166094d10e27?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.42&amp;fp-y=0.6&amp;fp-z=1.2&amp;w=1000&amp;h=1250" srcset="https://images.unsplash.com/photo-1665832102823-166094d10e27?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.42&amp;fp-y=0.6&amp;fp-z=1.2&amp;w=600&amp;h=750 600w, https://images.unsplash.com/photo-1665832102823-166094d10e27?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.42&amp;fp-y=0.6&amp;fp-z=1.2&amp;w=1000&amp;h=1250 1000w" sizes="(min-width: 860px) 33vw, 100vw" width="760" height="950" alt="La misma pieza puesta, en la calle" loading="lazy">
+      </div>
+      <div class="dato">
+        <h2>Mercado</h2><p class="precio">$3,150</p>
+        <p class="cabe">Laptop de 13 pulgadas y las compras</p>
+        <p class="medida">38 × 34 × 16 cm, tirante ancho</p>
+        <button type="button" data-id="mercado" data-nombre="Mercado" data-precio="3150" aria-label="Agregar Mercado al carrito">Agregar</button>
+      </div>
+    </li>
+    <li class="c7">
+      <div class="foto">
+        <img class="estudio" src="https://images.unsplash.com/photo-1665832102556-ba212924f541?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.42&amp;fp-y=0.55&amp;fp-z=1.1&amp;w=1000&amp;h=793" srcset="https://images.unsplash.com/photo-1665832102556-ba212924f541?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.42&amp;fp-y=0.55&amp;fp-z=1.1&amp;w=600&amp;h=476 600w, https://images.unsplash.com/photo-1665832102556-ba212924f541?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.42&amp;fp-y=0.55&amp;fp-z=1.1&amp;w=1000&amp;h=793 1000w" sizes="(min-width: 860px) 58vw, 100vw" width="1160" height="920" alt="Mochila azul marino de piel grabada, foto de estudio" loading="lazy">
+        <img class="calle" src="https://images.unsplash.com/photo-1665832102899-2b3f12cf991e?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.42&amp;fp-y=0.46&amp;fp-z=1.15&amp;w=1000&amp;h=793" srcset="https://images.unsplash.com/photo-1665832102899-2b3f12cf991e?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.42&amp;fp-y=0.46&amp;fp-z=1.15&amp;w=600&amp;h=476 600w, https://images.unsplash.com/photo-1665832102899-2b3f12cf991e?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.42&amp;fp-y=0.46&amp;fp-z=1.15&amp;w=1000&amp;h=793 1000w" sizes="(min-width: 860px) 58vw, 100vw" width="1160" height="920" alt="La misma pieza puesta, en la calle" loading="lazy">
+      </div>
+      <div class="dato">
+        <h2>Oficina</h2><p class="precio">$4,390</p>
+        <p class="cabe">Laptop de 15 pulgadas, cargador y paraguas</p>
+        <p class="medida">30 × 43 × 16 cm, mochila de piel grabada</p>
+        <button type="button" data-id="oficina" data-nombre="Oficina" data-precio="4390" aria-label="Agregar Oficina al carrito">Agregar</button>
+      </div>
+    </li>
+    <li class="c5">
+      <div class="foto">
+        <img class="estudio" src="https://images.unsplash.com/photo-1665832102183-b232574131ff?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.49&amp;fp-y=0.5&amp;fp-z=1.4&amp;w=1000&amp;h=1108" srcset="https://images.unsplash.com/photo-1665832102183-b232574131ff?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.49&amp;fp-y=0.5&amp;fp-z=1.4&amp;w=600&amp;h=665 600w, https://images.unsplash.com/photo-1665832102183-b232574131ff?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.49&amp;fp-y=0.5&amp;fp-z=1.4&amp;w=1000&amp;h=1108 1000w" sizes="(min-width: 860px) 42vw, 100vw" width="830" height="920" alt="Maleta negra de mano, foto de estudio" loading="lazy">
+        <img class="calle" src="https://images.unsplash.com/photo-1665832103026-462c445cad5b?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.52&amp;fp-y=0.6&amp;fp-z=1.25&amp;w=1000&amp;h=1108" srcset="https://images.unsplash.com/photo-1665832103026-462c445cad5b?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.52&amp;fp-y=0.6&amp;fp-z=1.25&amp;w=600&amp;h=665 600w, https://images.unsplash.com/photo-1665832103026-462c445cad5b?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.52&amp;fp-y=0.6&amp;fp-z=1.25&amp;w=1000&amp;h=1108 1000w" sizes="(min-width: 860px) 42vw, 100vw" width="830" height="920" alt="La misma pieza puesta, en la calle" loading="lazy">
+      </div>
+      <div class="dato">
+        <h2>Fin de semana</h2><p class="precio">$4,980</p>
+        <p class="cabe">Dos cambios de ropa y zapatos</p>
+        <p class="medida">48 × 30 × 22 cm, asa y correa</p>
+        <button type="button" data-id="finde" data-nombre="Fin de semana" data-precio="4980" aria-label="Agregar Fin de semana al carrito">Agregar</button>
+      </div>
+    </li>
+  </ul>
+
+  <section class="grande">
+    <figure><img src="https://images.unsplash.com/photo-1665832102823-166094d10e27?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=.45&amp;fp-y=.62&amp;fp-z=1.5&amp;w=1000&amp;h=1273" srcset="https://images.unsplash.com/photo-1665832102823-166094d10e27?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=.45&amp;fp-y=.62&amp;fp-z=1.5&amp;w=600&amp;h=764 600w, https://images.unsplash.com/photo-1665832102823-166094d10e27?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=.45&amp;fp-y=.62&amp;fp-z=1.5&amp;w=1000&amp;h=1273 1000w" sizes="(min-width: 860px) 50vw, 100vw" width="1100" height="1400" alt="Mujer de espaldas con la bolsa Mercado al hombro" loading="lazy"></figure>
+    <div>
+      <h2>La piel se va a marcar. Así debe ser.</h2>
+      <p>No lleva la capa de plástico que mantiene igual a una bolsa durante años. Con el uso se oscurece el tirante, se suaviza la base y la tuya deja de parecerse a las demás.</p>
+    </div>
+  </section>
+
+  <section class="trato">
+    <h2>Antes de comprar</h2>
+    <!-- CAMBIAR: confirma cada condición -->
+    <dl>
+      <div><dt>Envío</dt><dd>Incluido a todo México. Sale en dos días hábiles y te mandamos la guía por WhatsApp.</dd></div>
+      <div><dt>Cambios</dt><dd>Tienes 15 días si no te gustó el tamaño. Que venga sin usar y con su bolsa de tela.</dd></div>
+      <div><dt>Reparación</dt><dd>Costuras y herrajes, sin costo el primer año. Después te cobramos solo el material.</dd></div>
+      <div><dt>Cuidado</dt><dd>Paño seco. Si se moja, déjala secar a la sombra y rellena con papel. Crema para piel dos veces al año.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer><span>Aldana es una tienda ficticia, página de muestra.</span><span>Fotos: <a href="https://unsplash.com/@visualkamikaze">visualkamikaze</a>, en Unsplash.</span></footer>
+
+<dialog id="carrito" aria-labelledby="t-carrito">
+  <div class="caja">
+    <div><h2 id="t-carrito">Tu carrito</h2><button type="button" id="cerrar">Cerrar</button></div>
+    <p id="vacio">Todavía no agregas nada.</p>
+    <ul id="lineas"></ul>
+    <p class="suma"><span>Total con envío</span><output id="suma"></output></p>
+    <a class="pedir" id="pedir" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+  </div>
+</dialog>
+<script>
+const WHATSAPP = '520000000000'; // CAMBIAR: tu número con 52 y sin espacios
+const $ = id => document.getElementById(id);
+const pesos = n => '$' + n.toLocaleString('es-MX');
+const botones = [...document.querySelectorAll('[data-id]')];
+const catalogo = Object.fromEntries(botones.map(b => [b.dataset.id, { nombre: b.dataset.nombre, precio: Number(b.dataset.precio) }]));
+
+let carrito = {};
+try {
+  const guardado = JSON.parse(localStorage.getItem('carrito')) || {};
+  for (const id in guardado) if (catalogo[id] && guardado[id] > 0) carrito[id] = Math.floor(guardado[id]);
+} catch {}
+
+function cambiar(id, n) {
+  carrito[id] = (carrito[id] || 0) + n;
+  if (carrito[id] < 1) delete carrito[id];
+  try { localStorage.setItem('carrito', JSON.stringify(carrito)); } catch {}
+  pintar();
+}
+
+function pintar() {
+  const ids = Object.keys(carrito);
+  const total = ids.reduce((s, id) => s + catalogo[id].precio * carrito[id], 0);
+  $('cuenta').textContent = ids.reduce((s, id) => s + carrito[id], 0);
+  $('lineas').replaceChildren(...ids.map(id => {
+    const { nombre, precio } = catalogo[id], li = document.createElement('li');
+    li.innerHTML = `<b>${nombre}</b><span>${pesos(precio * carrito[id])}</span>
+      <div><button type="button" data-n="-1" aria-label="Quitar una ${nombre}">−</button><span>${carrito[id]}</span><button type="button" data-n="1" aria-label="Agregar otra ${nombre}">+</button></div>`;
+    li.querySelectorAll('button').forEach(b => b.onclick = () => {
+      cambiar(id, Number(b.dataset.n));
+      ($('lineas').querySelector(`[aria-label="${b.getAttribute('aria-label')}"]`) || $('cerrar')).focus();
+    });
+    return li;
+  }));
+  $('vacio').hidden = ids.length > 0;
+  $('pedir').hidden = document.querySelector('.suma').hidden = !ids.length;
+  $('suma').textContent = pesos(total);
+  $('pedir').href = `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent('Hola, quiero pedir:\n' + ids.map(id => `${carrito[id]} × ${catalogo[id].nombre}`).join('\n') + `\nTotal: ${pesos(total)}`);
+}
+
+botones.forEach(b => b.addEventListener('click', () => { cambiar(b.dataset.id, 1); $('carrito').showModal(); }));
+$('abrir').addEventListener('click', () => $('carrito').showModal());
+$('cerrar').addEventListener('click', () => $('carrito').close());
+$('carrito').addEventListener('click', e => { if (e.target === $('carrito')) $('carrito').close(); });
+pintar();
+</script>
+</body>
+</html>

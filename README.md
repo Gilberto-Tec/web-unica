@@ -1,4 +1,4 @@
-![Cuatro páginas hechas con Web Única: una taquería, una taza de cerámica, un portafolio de robótica y una comunidad](docs/portada.jpg)
+![Seis páginas hechas con Web Única: una tienda de bolsas, un software, una taquería, una bocina, una taza y un portafolio](docs/portada.jpg)
 
 # Web Única
 
@@ -40,7 +40,31 @@ Entre más le cuentes de tu negocio, mejor queda: qué vendes, quién te compra,
 
 ## Páginas hechas con la skill
 
-Mismo proceso, cinco resultados distintos. Los negocios son ficticios, las páginas son reales y las fotos son de Unsplash.
+Mismo proceso, ocho resultados distintos. Los negocios son ficticios, las páginas son reales y las fotos son de Unsplash.
+
+### Aldana
+
+*"Una tienda en línea de bolsas de piel"*
+
+![La tienda en escritorio y celular](docs/tienda.jpg)
+
+Un botón cambia todo el catálogo de **foto de estudio a bolsa puesta en la calle**, para que veas el tamaño real. Están ordenadas por lo que les cabe. El carrito funciona y arma el pedido por WhatsApp, sin pagar ninguna plataforma. [Ver el código](examples/tienda/index.html)
+
+### Cuadre
+
+*"Una página para mi software que revisa depósitos de la terminal"*
+
+![La página del software en escritorio y celular](docs/software.jpg)
+
+**El programa está funcionando en la portada**: abres un día, ves qué falta y por qué, y el total se actualiza. No hay capturas borrosas ni íconos. [Ver el código](examples/software/index.html)
+
+### Ronda
+
+*"Una página para vender una bocina portátil"*
+
+![La página de la bocina en escritorio y celular](docs/bocina.jpg)
+
+Enseña el producto por delante y **por detrás, que es donde se abre para repararlo**. Mueves el volumen y te dice cuántas horas dura la batería. [Ver el código](examples/bocina/index.html)
 
 ### La Última Vuelta
 
@@ -187,7 +211,7 @@ plugins/web-unica/
     SKILL.md                         el flujo de trabajo
     references/                      guías que se cargan solo cuando hacen falta
     scripts/revisar.mjs              capturas y revisión automática
-examples/                            las 5 páginas de muestra
+examples/                            las 8 páginas de muestra
 tests/                               pruebas del revisor: node --test
 ```
 

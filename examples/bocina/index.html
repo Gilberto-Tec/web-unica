@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ronda, una bocina con una sola perilla</title>
+<meta name="description" content="Ronda es una bocina portátil con una perilla, un asa y tapa que se abre con cuatro tornillos. $3,490 con envío.">
+<meta name="theme-color" content="#d9dde1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2334506f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23e4e7ea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap">
+<style>
+/* Página de muestra de la skill web-unica. Producto ficticio. */
+:root {
+  --bruma: #d9dde1; --tinta: #1a2129; --gris: #4d5863; --tela: #2f4a69; --claro: #eef1f3; --linea: #1a21292e;
+  --t-1: .875rem; --t-2: 1.0625rem; --t-3: clamp(1.2rem, 1.05rem + .7vw, 1.6rem); --t-4: clamp(2rem, 1.4rem + 2.6vw, 3.75rem); --t-5: clamp(4.25rem, 2rem + 10vw, 11rem);
+  --e2: 1rem; --e3: 1.75rem; --e4: 3rem; --e5: 5rem; --e6: clamp(6.5rem, 13vw, 12rem); --orilla: clamp(1.25rem, 4vw, 4rem);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--bruma); color: var(--tinta); font: 400 var(--t-2)/1.5 "Onest", sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { color: inherit; text-underline-offset: .28em; text-decoration-thickness: 1px; }
+h1, h2 { font-weight: 500; letter-spacing: -.045em; line-height: 1.02; text-wrap: balance; }
+h2 { font-size: var(--t-4); }
+p { text-wrap: pretty; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.boton { display: inline-flex; align-items: center; min-height: 50px; padding: 0 1.6rem; border-radius: 99px; background: var(--tela); color: #fff; font-weight: 500; text-decoration: none; transition: background .15s; }
+
+.portada { display: flex; flex-direction: column; min-height: 100svh; }
+.portada figure { height: 56svh; }
+.lado { display: contents; }
+.marca { display: flex; justify-content: space-between; align-items: center; min-height: 60px; padding: 0 var(--orilla); }
+.marca a { display: inline-flex; align-items: center; min-height: 44px; }
+.portada figure { order: 1; }
+.nombre { order: 2; padding: var(--e3) var(--orilla) var(--e3); }
+h1 { font-size: var(--t-5); line-height: .85; margin-left: -.05em; letter-spacing: -.065em; }
+.nombre p { font-size: var(--t-3); line-height: 1.35; letter-spacing: -.01em; margin: var(--e3) 0; max-width: 21em; }
+.compra { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+
+.atras { background: var(--claro); }
+.atras figure { height: 125vw; }
+.atras div { padding: var(--e4) var(--orilla) var(--e5); }
+.atras p { margin-top: var(--e3); max-width: 36ch; }
+.perilla { position: relative; height: 100svh; min-height: 560px; max-height: 130vw; }
+
+.pila { background: var(--tela); color: #fff; padding: var(--e6) var(--orilla); }
+.pila label { display: block; margin-top: var(--e4); }
+.pila output { display: block; font-size: var(--t-5); letter-spacing: -.06em; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; }
+.pila .nota { margin-top: var(--e2); color: #c9d5e1; max-width: 40ch; }
+input[type=range] { appearance: none; width: 100%; height: 48px; margin: .5rem 0 0; background: linear-gradient(#ffffff80, #ffffff80) center / 100% 1px no-repeat; cursor: pointer; }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 40px; height: 40px; border-radius: 50%; background: var(--claro); }
+input[type=range]::-moz-range-thumb { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--claro); }
+
+.ficha { padding: var(--e6) var(--orilla); }
+dl { margin-top: var(--e4); }
+dl div { display: grid; grid-template-columns: 2fr 3fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--linea); }
+dt { color: var(--gris); } dd { margin: 0; }
+.fin { margin-top: var(--e4); }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 3rem; padding: var(--e3) var(--orilla); border-top: 1px solid var(--linea); font-size: var(--t-1); color: var(--gris); }
+
+@media (min-width: 860px) {
+  .portada { display: grid; grid-template-columns: 1fr 1fr; height: 100svh; min-height: 620px; }
+  .portada figure { height: 100%; min-height: 0; }
+  .lado { display: flex; flex-direction: column; justify-content: space-between; order: 0; }
+  .nombre { padding-bottom: var(--e4); }
+  .nombre p { margin-top: var(--e4); }
+  .atras { display: grid; grid-template-columns: 7fr 5fr; }
+  .atras figure { height: 100svh; min-height: 640px; }
+  .atras div { align-self: end; padding-left: var(--e4); }
+  .pila { display: grid; grid-template-columns: 5fr 7fr; }
+  .pila label { margin-top: 0; }
+  .ficha { display: grid; grid-template-columns: 5fr 7fr; }
+  .ficha dl { margin-top: .5rem; }
+  .fin { grid-column: 2; }
+}
+@media (hover: hover) { .boton:hover { background: #21374f; } }
+@media (prefers-reduced-motion: no-preference) {
+  .portada img { animation: asentar 1.6s cubic-bezier(.16, 1, .3, 1) both; }
+  .portada figure { overflow: hidden; }
+  @keyframes asentar { from { transform: scale(1.05); } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="portada">
+    <div class="lado">
+      <div class="marca"><span>Taller Nueve</span><a href="#ficha">Ficha técnica</a></div>
+      <div class="nombre">
+        <h1>Ronda</h1>
+        <p>Una bocina con una perilla. La giras y prende, la giras más y sube.</p>
+        <!-- CAMBIAR: precio y enlace de compra -->
+        <div class="compra"><a class="boton" href="mailto:hola@ejemplo.com?subject=Quiero%20una%20Ronda">Comprar</a><span>$3,490, envío incluido</span></div>
+      </div>
+    </div>
+    <!-- CAMBIAR: fotos propias del producto -->
+    <figure><img src="https://images.unsplash.com/photo-1565209559032-5a73935b73d7?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=.5&amp;fp-y=.42&amp;w=1000&amp;h=1250" srcset="https://images.unsplash.com/photo-1565209559032-5a73935b73d7?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=.5&amp;fp-y=.42&amp;w=600&amp;h=750 600w, https://images.unsplash.com/photo-1565209559032-5a73935b73d7?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=.5&amp;fp-y=.42&amp;w=1000&amp;h=1250 1000w" sizes="(min-width: 860px) 50vw, 100vw" width="1200" height="1500" alt="Bocina gris con frente de tela azul, asa de metal y una sola perilla" fetchpriority="high"></figure>
+  </section>
+
+  <section class="atras">
+    <figure><img src="https://images.unsplash.com/photo-1565209559029-9e4094301949?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=.5&amp;fp-y=.5&amp;w=1000&amp;h=1071" srcset="https://images.unsplash.com/photo-1565209559029-9e4094301949?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=.5&amp;fp-y=.5&amp;w=600&amp;h=643 600w, https://images.unsplash.com/photo-1565209559029-9e4094301949?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=.5&amp;fp-y=.5&amp;w=1000&amp;h=1071 1000w" sizes="(min-width: 860px) 58vw, 100vw" width="1400" height="1500" alt="La misma bocina vista por detrás, con cuatro tornillos y la salida de graves" loading="lazy"></figure>
+    <div>
+      <h2>Cuatro tornillos y se abre.</h2>
+      <p>Casi todas las bocinas portátiles se tiran cuando se acaba la batería. Esta se destapa con un desarmador de cruz: la batería sale sin soldar y la vendemos suelta en $420.</p>
+    </div>
+  </section>
+
+  <figure class="perilla"><img src="https://images.unsplash.com/photo-1565209559032-5a73935b73d7?auto=format&amp;fit=crop&amp;q=75&amp;rect=960,790,1216,760&amp;w=1600&amp;h=1000" srcset="https://images.unsplash.com/photo-1565209559032-5a73935b73d7?auto=format&amp;fit=crop&amp;q=75&amp;rect=960,790,1216,760&amp;w=600&amp;h=375 600w, https://images.unsplash.com/photo-1565209559032-5a73935b73d7?auto=format&amp;fit=crop&amp;q=75&amp;rect=960,790,1216,760&amp;w=1000&amp;h=625 1000w, https://images.unsplash.com/photo-1565209559032-5a73935b73d7?auto=format&amp;fit=crop&amp;q=75&amp;rect=960,790,1216,760&amp;w=1600&amp;h=1000 1600w" sizes="100vw" width="2000" height="1250" alt="Acercamiento a la perilla blanca sobre la trama de la tela" loading="lazy"></figure>
+
+  <section class="pila">
+    <h2>¿A qué volumen la usas?</h2>
+    <div>
+      <label for="volumen">Volumen <span id="nivel">5</span> de 10</label>
+      <input type="range" id="volumen" min="1" max="10" value="5" aria-describedby="horas">
+      <output id="horas" for="volumen">24 horas</output>
+      <p class="nota" id="uso">Una comida larga y todavía alcanza para mañana.</p>
+    </div>
+  </section>
+
+  <section class="ficha" id="ficha">
+    <h2>Ficha técnica</h2>
+    <!-- CAMBIAR: datos reales del producto -->
+    <dl>
+      <div><dt>Medidas</dt><dd>28 × 29 × 11 cm, sin contar el asa</dd></div>
+      <div><dt>Peso</dt><dd>2.6 kg con batería</dd></div>
+      <div><dt>Sonido</dt><dd>Un altavoz de 10 cm y uno de 2 cm, 20 W</dd></div>
+      <div><dt>Conexión</dt><dd>Bluetooth 5.3 y entrada de 3.5 mm</dd></div>
+      <div><dt>Carga</dt><dd>USB-C, tres horas</dd></div>
+      <div><dt>Agua</dt><dd>Aguanta salpicaduras. No la metas a la alberca</dd></div>
+      <div><dt>No tiene</dt><dd>Aplicación, micrófono ni luces</dd></div>
+      <div><dt>Refacciones</dt><dd>Batería, tela, perilla y asa, por separado</dd></div>
+    </dl>
+    <p class="fin"><a class="boton" href="mailto:hola@ejemplo.com?subject=Quiero%20una%20Ronda">Comprar por $3,490</a></p>
+  </section>
+</main>
+<footer><span>Ronda es un producto ficticio, página de muestra.</span><span>Fotos: <a href="https://unsplash.com/@seffen99">@seffen99</a>, en Unsplash.</span></footer>
+<script>
+const HORAS = [42, 38, 34, 29, 24, 20, 16, 12, 9, 7]; // CAMBIAR: duración medida en cada nivel
+const usos = [[2, 'De fondo mientras trabajas, casi toda la semana.'], [5, 'Una comida larga y todavía alcanza para mañana.'], [8, 'Una fiesta en el patio, completa.'], [10, 'A todo lo que da. Llévate el cable.']];
+const volumen = document.getElementById('volumen');
+function calcular() {
+  const n = Number(volumen.value);
+  document.getElementById('nivel').textContent = n;
+  document.getElementById('horas').textContent = HORAS[n - 1] + ' horas';
+  document.getElementById('uso').textContent = usos.find(u => n <= u[0])[1];
+}
+volumen.addEventListener('input', calcular);
+calcular();
+</script>
+</body>
+</html>

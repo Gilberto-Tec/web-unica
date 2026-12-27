@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuadre, encuentra lo que la terminal no te depositó</title>
+<meta name="description" content="Cuadre compara tus ventas con tarjeta contra lo que llegó al banco y te dice qué falta, cuánto y por qué.">
+<meta name="theme-color" content="#12332c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312332c'/%3E%3Cpath d='M8 12h16M8 20h9' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+/* Página de muestra de la skill web-unica. Producto ficticio: Cuadre no existe. */
+:root {
+  --verde: #12332c; --hoja: #fff; --papel: #eef2ef; --tinta: #14211d; --gris: #55645e; --claro: #b9cbc3; --linea: #14211d1f; --falta: #a8321f;
+  --t-1: .8125rem; --t-2: 1rem; --t-3: 1.1875rem; --t-4: clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem); --t-5: clamp(2.35rem, 1.5rem + 3.2vw, 4.25rem);
+  --e1: .5rem; --e2: 1rem; --e3: 1.5rem; --e4: 2.5rem; --e5: 4rem; --e6: clamp(5.5rem, 11vw, 10rem);
+  --orilla: clamp(1.25rem, 4vw, 4rem); --r: 10px;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--papel); color: var(--tinta); font: 400 var(--t-2)/1.5 "Geist", sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2 { font-weight: 500; letter-spacing: -.035em; line-height: 1.06; text-wrap: balance; }
+h2 { font-size: var(--t-4); }
+ul { list-style: none; padding: 0; }
+dd { margin: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-underline-offset: .28em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.gris { color: var(--gris); }
+.boton { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.35rem; border-radius: var(--r); background: var(--hoja); color: var(--tinta); font-weight: 500; text-decoration: none; transition: background .15s; }
+.boton.lleno { background: var(--verde); color: #fff; }
+
+.portada { background: var(--verde); color: #fff; padding: 0 var(--orilla); }
+header { display: flex; justify-content: space-between; align-items: center; min-height: 72px; }
+header b { font-weight: 600; font-size: var(--t-3); letter-spacing: -.02em; }
+header a { display: inline-flex; align-items: center; min-height: 44px; }
+.dicho { padding: var(--e4) 0 var(--e4); }
+h1 { font-size: var(--t-5); max-width: 13em; }
+.dicho p { margin: var(--e2) 0 var(--e3); font-size: var(--t-3); color: var(--claro); max-width: 36em; text-wrap: pretty; }
+
+/* La app */
+.app { background: var(--hoja); color: var(--tinta); border-radius: var(--r) var(--r) 0 0; font-variant-numeric: tabular-nums; }
+.resumen { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding: 1.1rem 1.25rem; border-bottom: 1px solid var(--linea); }
+.resumen strong { font-weight: 600; }
+.app li + li { border-top: 1px solid var(--linea); }
+.app li button { display: grid; grid-template-columns: 1fr auto; width: 100%; min-height: 64px; padding: .7rem 1.25rem; text-align: left; align-content: center; }
+.app li button[aria-pressed=true] { background: var(--papel); }
+.dia { font-weight: 500; }
+.est { grid-row: 2; color: var(--gris); font-size: var(--t-1); }
+.dif { grid-row: 1 / 3; grid-column: 2; align-self: center; }
+.falta .dif { color: var(--falta); font-weight: 500; }
+.panel { padding: 1.5rem 1.25rem 2rem; border-top: 1px solid var(--linea); }
+.panel h2 { font-size: var(--t-3); font-weight: 600; letter-spacing: -.02em; }
+.panel dl { margin: 1rem 0; }
+.panel dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--linea); }
+.panel dt { color: var(--gris); }
+.panel dd { white-space: nowrap; }
+.panel .total > * { color: var(--tinta); font-weight: 600; }
+.panel[data-debe] .total dd { color: var(--falta); }
+.panel p { max-width: 44ch; }
+.aclarar { min-height: 44px; margin-top: 1rem; padding: 0 1rem; border: 1px solid var(--linea); border-radius: 8px; font-weight: 500; }
+.aclarar[aria-pressed=true] { background: var(--verde); color: #fff; }
+
+section { padding: var(--e6) var(--orilla); }
+.casos dl { margin-top: var(--e4); }
+.casos dl div { padding: 1.1rem 0; border-top: 1px solid var(--linea); }
+.casos dt { font-weight: 500; font-size: var(--t-3); letter-spacing: -.015em; }
+.casos dd { color: var(--gris); max-width: 52ch; }
+
+.carta { background: var(--hoja); }
+.carta blockquote { margin: var(--e4) 0 var(--e3); font-size: var(--t-3); line-height: 1.6; max-width: 38em; }
+.carta blockquote p + p { margin-top: 1em; }
+.carta .entrada p { margin-top: var(--e2); color: var(--gris); max-width: 34ch; }
+
+.precio p { margin-top: var(--e2); max-width: 42ch; }
+.precio .boton { margin-top: var(--e3); }
+.necesita { margin-top: var(--e5); }
+.necesita li { padding: 1rem 0; border-top: 1px solid var(--linea); max-width: 60ch; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 3rem; padding: var(--e3) var(--orilla); border-top: 1px solid var(--linea); font-size: var(--t-1); color: var(--gris); }
+
+@media (max-width: 859px) { .est { grid-column: 1; } }
+@media (min-width: 860px) {
+  .dicho { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0 var(--e4); padding: var(--e5) 0 var(--e4); }
+  .dicho h1 { grid-column: 1 / 3; }
+  .dicho p { margin: var(--e3) 0 0; }
+  .cuerpo { display: grid; grid-template-columns: 5fr 7fr; }
+  .panel { border-top: 0; border-left: 1px solid var(--linea); padding: 1.6rem 2rem 2.25rem; height: 100%; }
+  .resumen, .app li button { padding-inline: 1.6rem; }
+  .app li button { min-height: 72px; }
+  .casos dl div { display: grid; grid-template-columns: 5fr 7fr; align-items: baseline; }
+  .carta, .precio { display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--e4); }
+  .carta blockquote { margin-top: .3rem; }
+  .necesita { margin-top: .3rem; }
+}
+@media (hover: hover) {
+  .boton:hover { background: #dfe8e3; } .boton.lleno:hover { background: #1d4a40; }
+  .app li button:hover, .aclarar:not([aria-pressed=true]):hover { background: var(--papel); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .boton { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="portada">
+    <header><b>Cuadre</b><a href="#precio">Precio</a></header>
+    <div class="dicho">
+      <h1>Vendiste con tarjeta. ¿Te llegó todo al banco?</h1>
+      <p>Cuadre compara cada venta de tu terminal con tu estado de cuenta y te dice qué falta, cuánto y por qué.</p>
+      <!-- CAMBIAR: correo o enlace de registro, en los dos botones -->
+      <a class="boton" href="mailto:hola@ejemplo.com?subject=Quiero%20revisar%20un%20mes">Revisar un mes gratis</a>
+    </div>
+    <div class="app" role="group" aria-label="Cuadre con una semana de ejemplo">
+      <p class="resumen"><span>Semana del 9 al 13 de marzo</span><strong>Te deben <output id="total">$1,873.37</output></strong></p>
+      <div class="cuerpo">
+        <ul>
+            <li><button type="button" data-dia="lun" aria-pressed="false"><span class="dia">Lunes 9</span><span class="est">Completo</span><span class="dif">Cuadra</span></button></li>
+            <li class="falta"><button type="button" data-dia="mar" aria-pressed="false"><span class="dia">Martes 10</span><span class="est">Comisión de más</span><span class="dif">$93.06</span></button></li>
+            <li class="falta"><button type="button" data-dia="mie" aria-pressed="true"><span class="dia">Miércoles 11</span><span class="est">Falta una venta</span><span class="dif">$1,140.31</span></button></li>
+            <li><button type="button" data-dia="jue" aria-pressed="false"><span class="dia">Jueves 12</span><span class="est">Completo</span><span class="dif">Cuadra</span></button></li>
+            <li class="falta"><button type="button" data-dia="vie" aria-pressed="false"><span class="dia">Viernes 13</span><span class="est">Devolución repetida</span><span class="dif">$640.00</span></button></li>
+        </ul>
+        <div aria-live="polite">
+          <div class="panel" id="p-lun" hidden>
+            <h2>Lunes 9 de marzo</h2>
+            <dl>
+              <div><dt>Vendiste con tarjeta</dt><dd>$14,820.00</dd></div>
+              <div><dt>Comisión de tu contrato, 2.9% más IVA</dt><dd>−$498.54</dd></div>
+              <div><dt>Debía llegar</dt><dd>$14,321.46</dd></div>
+              <div><dt>Llegó al banco</dt><dd>$14,321.46</dd></div>
+              <div class="total"><dt>Diferencia</dt><dd>$0.00</dd></div>
+            </dl>
+            <p>Llegó lo que tenía que llegar. No hay nada que hacer.</p>
+          </div>
+          <div class="panel" id="p-mar" hidden data-debe="93.06">
+            <h2>Martes 10 de marzo</h2>
+            <dl>
+              <div><dt>Vendiste con tarjeta</dt><dd>$11,460.00</dd></div>
+              <div><dt>Comisión de tu contrato, 2.9% más IVA</dt><dd>−$385.51</dd></div>
+              <div><dt>Debía llegar</dt><dd>$11,074.49</dd></div>
+              <div><dt>Llegó al banco</dt><dd>$10,981.43</dd></div>
+              <div class="total"><dt>Te deben</dt><dd>$93.06</dd></div>
+            </dl>
+            <p>Te cobraron 3.6% de comisión. Tu contrato dice 2.9%.</p><button type="button" class="aclarar" aria-pressed="false">Ya me lo pagaron</button>
+          </div>
+          <div class="panel" id="p-mie" data-debe="1140.31">
+            <h2>Miércoles 11 de marzo</h2>
+            <dl>
+              <div><dt>Vendiste con tarjeta</dt><dd>$13,275.00</dd></div>
+              <div><dt>Comisión de tu contrato, 2.9% más IVA</dt><dd>−$446.57</dd></div>
+              <div><dt>Debía llegar</dt><dd>$12,828.43</dd></div>
+              <div><dt>Llegó al banco</dt><dd>$11,688.12</dd></div>
+              <div class="total"><dt>Te deben</dt><dd>$1,140.31</dd></div>
+            </dl>
+            <p>La venta de $1,180.00 de las 2:47 pm, autorización 048213, se cobró al cliente y nunca se depositó.</p><button type="button" class="aclarar" aria-pressed="false">Ya me lo pagaron</button>
+          </div>
+          <div class="panel" id="p-jue" hidden>
+            <h2>Jueves 12 de marzo</h2>
+            <dl>
+              <div><dt>Vendiste con tarjeta</dt><dd>$16,940.00</dd></div>
+              <div><dt>Comisión de tu contrato, 2.9% más IVA</dt><dd>−$569.86</dd></div>
+              <div><dt>Debía llegar</dt><dd>$16,370.14</dd></div>
+              <div><dt>Llegó al banco</dt><dd>$16,370.14</dd></div>
+              <div class="total"><dt>Diferencia</dt><dd>$0.00</dd></div>
+            </dl>
+            <p>Llegó lo que tenía que llegar. No hay nada que hacer.</p>
+          </div>
+          <div class="panel" id="p-vie" hidden data-debe="640.0">
+            <h2>Viernes 13 de marzo</h2>
+            <dl>
+              <div><dt>Vendiste con tarjeta</dt><dd>$22,318.00</dd></div>
+              <div><dt>Comisión de tu contrato, 2.9% más IVA</dt><dd>−$750.78</dd></div>
+              <div><dt>Debía llegar</dt><dd>$21,567.22</dd></div>
+              <div><dt>Llegó al banco</dt><dd>$20,927.22</dd></div>
+              <div class="total"><dt>Te deben</dt><dd>$640.00</dd></div>
+            </dl>
+            <p>La devolución de $640.00 ya te la habían descontado la semana pasada y el viernes te la volvieron a quitar.</p><button type="button" class="aclarar" aria-pressed="false">Ya me lo pagaron</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="casos">
+    <h2>Lo que casi nadie revisa <span class="gris">porque hay que hacerlo venta por venta.</span></h2>
+    <dl>
+      <div><dt>Ventas que no se depositaron</dt><dd>El cliente vio el cargo en su tarjeta y a ti no te llegó. Pasa cuando la terminal pierde señal a medio cobro.</dd></div>
+      <div><dt>Comisión distinta a tu contrato</dt><dd>Unas décimas por venta. Se nota hasta que sumas el año.</dd></div>
+      <div><dt>Devoluciones descontadas dos veces</dt><dd>Una el día que la hiciste y otra cuando el banco la procesa.</dd></div>
+      <div><dt>Meses sin intereses a tu cargo</dt><dd>Una promoción que se quedó activa y sigues pagando tú.</dd></div>
+      <div><dt>Depósitos que solo van tarde</dt><dd>También te lo dice, para que no reclames algo que llega mañana.</dd></div>
+    </dl>
+  </section>
+
+  <section class="carta">
+    <div class="entrada">
+      <h2>La aclaración ya sale escrita</h2>
+      <p>Con fecha, hora y autorización, que es lo que siempre te piden. La copias y la mandas.</p>
+    </div>
+    <div>
+      <blockquote id="texto">
+        <p>Solicito la aclaración de una venta no depositada.</p>
+        <p>El miércoles 11 de marzo a las 2:47 pm cobré $1,180.00 con autorización 048213. La operación aparece aprobada en mi terminal, pero no está incluida en el depósito de ese día.</p>
+        <p>Descontando la comisión de mi contrato, el importe pendiente es de $1,140.31. Anexo el comprobante de la venta y mi estado de cuenta.</p>
+      </blockquote>
+      <button type="button" class="boton lleno" id="copiar">Copiar el texto</button>
+    </div>
+  </section>
+
+  <section class="precio" id="precio">
+    <div>
+      <!-- CAMBIAR: precio y condiciones -->
+      <h2>$290 al mes por sucursal</h2>
+      <p>El primer mes que revisas es gratis y no pide tarjeta. Si no encuentra nada, ya sabes que todo está bien.</p>
+      <a class="boton lleno" href="mailto:hola@ejemplo.com?subject=Quiero%20revisar%20un%20mes">Revisar un mes gratis</a>
+    </div>
+    <ul class="necesita">
+      <li>Necesita dos archivos: el reporte de ventas de tu terminal y tu estado de cuenta en PDF o Excel.</li>
+      <li>No te pide la contraseña del banco ni mueve dinero.</li>
+      <li>No factura y no lleva tu contabilidad. Hace una sola cosa.</li>
+    </ul>
+  </section>
+</main>
+<footer><span>Cuadre es un producto ficticio, página de muestra.</span><span>Los datos de la semana son un ejemplo.</span></footer>
+<script>
+const dias = document.querySelectorAll('[data-dia]');
+const panelDe = b => document.getElementById('p-' + b.dataset.dia);
+const pesos = n => n.toLocaleString('es-MX', { style: 'currency', currency: 'MXN' });
+dias.forEach(b => b.addEventListener('click', () => dias.forEach(x => {
+  x.setAttribute('aria-pressed', x === b);
+  panelDe(x).hidden = x !== b;
+})));
+document.querySelectorAll('.aclarar').forEach(b => b.addEventListener('click', () => {
+  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+  const debe = [...document.querySelectorAll('.panel[data-debe]')].filter(p => !p.querySelector('.aclarar[aria-pressed=true]'));
+  document.getElementById('total').textContent = pesos(debe.reduce((s, p) => s + Number(p.dataset.debe), 0));
+}));
+document.getElementById('copiar').addEventListener('click', async e => {
+  try {
+    await navigator.clipboard.writeText([...document.querySelectorAll('#texto p')].map(p => p.textContent).join('\n\n'));
+    e.target.textContent = 'Copiado';
+  } catch {
+    getSelection().selectAllChildren(document.getElementById('texto'));
+    e.target.textContent = 'Seleccionado, cópialo';
+  }
+});
+</script>
+</body>
+</html>
