@@ -41,12 +41,16 @@ h2 { font-size: var(--t-4); }
 .portada { padding: clamp(2.5rem, 9svh, 6rem) var(--orilla) var(--e4); }
 .portada h1 { font-size: var(--t-5); max-width: 13.5em; }
 .portada p { margin: var(--e3) 0; font-size: var(--t-3); line-height: 1.42; max-width: 29em; }
+.portada .precio { margin: var(--e2) 0 0; font: 400 var(--t-1)/1.5 var(--sans); color: var(--gris); }
 .mesa { height: 62vw; }
+td a { display: inline-flex; align-items: center; min-height: 44px; }
 
 .charla { padding: var(--e6) var(--orilla); }
 .charla-cabeza p { margin-top: var(--e2); max-width: 40em; }
 .turnos { list-style: none; padding: 0; margin-top: var(--e5); display: grid; gap: var(--e4); }
 .turno { display: grid; gap: .9rem; }
+.segunda { padding-bottom: 0; }
+mark { color: inherit; background: #ffe0bd; }
 .quien { font: 500 var(--t-1)/1.4 var(--sans); }
 .dicho { font-size: var(--t-3); line-height: 1.42; max-width: 30em; }
 .respuesta { font: 400 1.0625rem/1.6 var(--sans); background: var(--bruma); padding: 1.35rem 1.5rem; border-radius: 4px; max-width: 40rem; }
@@ -91,6 +95,26 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
   .dudas { grid-template-columns: 1fr 1fr; }
   .dudas figure { height: auto; min-height: 90svh; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .mesa { overflow: hidden; }
+  .mesa img { animation: sentarse 1.8s cubic-bezier(.16, 1, .3, 1) both; }
+  @keyframes sentarse { from { transform: scale(1.06); } }
+  details::details-content { height: 0; overflow: clip; transition: height .3s cubic-bezier(.23, 1, .32, 1), content-visibility .3s allow-discrete; }
+  details[open]::details-content { height: auto; }
+  :root { interpolate-size: allow-keywords; }
+  @supports (animation-timeline: view()) {
+    mark { background: linear-gradient(#ffe0bd, #ffe0bd) 0 / 0 100% no-repeat; animation: marcar linear both; animation-timeline: view(); animation-range: cover 22% cover 38%; }
+    @keyframes marcar { to { background-size: 100% 100%; } }
+    /* La segunda pregunta pasa por encima de la primera, que se queda atrás */
+    @media (min-width: 900px) and (min-height: 760px) {
+      .rondas { timeline-scope: --segunda; margin: var(--e5) calc(-1 * var(--orilla)) 0; }
+      .rondas .turnos { margin: 0; padding: 0 var(--orilla); min-height: 100svh; align-content: center; background: var(--fondo); }
+      .primera { position: sticky; top: 0; animation: atras linear both; animation-timeline: --segunda; animation-range: entry 0% entry 100%; }
+      .segunda { position: relative; view-timeline: --segunda block; border-top: 1px solid var(--linea); }
+      @keyframes atras { to { transform: scale(.94); opacity: .25; } }
+    }
+  }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -101,7 +125,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
   <section class="portada">
     <h1>Aprende a usar la IA con el trabajo que ya tienes pendiente.</h1>
     <p>Los martes nos sentamos en línea dos horas. Cada quien trae algo suyo por resolver y se va con eso resuelto. <span class="gris">No hace falta saber programar.</span></p>
-    <a class="boton" href="https://wa.me/525500000000">Apartar mi lugar</a><!-- CAMBIAR: enlace de registro -->
+    <a class="boton" href="https://wa.me/525500000000?text=Hola%2C%20quiero%20apartar%20mi%20lugar.">Apartar mi lugar</a><!-- CAMBIAR: enlace de registro -->
+    <p class="precio">Tu primer martes es gratis. Después, $350 al mes.</p><!-- CAMBIAR: precio -->
   </section>
 
   <!-- CAMBIAR: foto propia -->
@@ -112,7 +137,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
       <h2 id="t-charla">Casi todo se decide en la segunda pregunta.</h2>
       <p>Este es un ejercicio como los de la mesa, completo. Una contadora quiere avisar a sus clientes que sube sus precios.</p>
     </div>
-    <ol class="turnos">
+    <div class="rondas">
+    <ol class="turnos primera">
       <li class="turno">
         <span class="quien">Primera pregunta</span>
         <p class="dicho">Escribe un correo para avisar que voy a subir mis precios.</p>
@@ -123,9 +149,11 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
         <div class="respuesta"><p>Estimado cliente: por medio de la presente le informamos que, debido a diversos factores, nuestras tarifas tendrán un ajuste. Agradecemos su comprensión y preferencia.</p></div>
         <p class="nota">Correcto y olvidable. Le serviría igual a un gimnasio.</p>
       </li>
+    </ol>
+    <ol class="turnos segunda" start="3">
       <li class="turno">
         <span class="quien">Segunda pregunta</span>
-        <p class="dicho">Son 14 clientes que llevan años conmigo. Subo de $1,800 a $2,100 en marzo porque ahora incluyo la revisión de facturas. Temo que dos se vayan. Antes de escribir, dime qué te falta saber.</p>
+        <p class="dicho">Son <mark>14 clientes que llevan años conmigo</mark>. Subo de <mark>$1,800 a $2,100</mark> en marzo porque ahora incluyo la revisión de facturas. <mark>Temo que dos se vayan</mark>. Antes de escribir, <mark>dime qué te falta saber</mark>.</p>
         <p class="nota">Da contexto, dice qué le preocupa y pide que le pregunten.</p>
       </li>
       <li class="turno">
@@ -134,6 +162,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
         <p class="nota">Con eso escribió dos correos distintos, no uno.</p>
       </li>
     </ol>
+    </div>
   </section>
 
   <section class="noche" aria-labelledby="t-noche">
@@ -151,10 +180,10 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
     <!-- CAMBIAR: fechas y temas -->
     <table>
       <tbody>
-        <tr><th scope="row">12 de enero</th><td>Correos difíciles: cobrar, negar, avisar</td><td>Para empezar</td></tr>
-        <tr><th scope="row">19 de enero</th><td>Ordenar una hoja de cálculo heredada</td><td>Para empezar</td></tr>
-        <tr><th scope="row">26 de enero</th><td>Leer un contrato y saber qué preguntar</td><td>Trae un documento</td></tr>
-        <tr><th scope="row">2 de febrero</th><td>Revisar si la IA se está equivocando</td><td>Para todos</td></tr>
+        <tr><th scope="row">12 de enero</th><td>Correos difíciles: cobrar, negar, avisar<br><a href="https://wa.me/525500000000?text=Hola%2C%20quiero%20apartar%20mi%20lugar%20para%20el%20martes%2012%20de%20enero.">Apartar</a></td><td>Para empezar</td></tr>
+        <tr><th scope="row">19 de enero</th><td>Ordenar una hoja de cálculo heredada<br><a href="https://wa.me/525500000000?text=Hola%2C%20quiero%20apartar%20mi%20lugar%20para%20el%20martes%2019%20de%20enero.">Apartar</a></td><td>Para empezar</td></tr>
+        <tr><th scope="row">26 de enero</th><td>Leer un contrato y saber qué preguntar<br><a href="https://wa.me/525500000000?text=Hola%2C%20quiero%20apartar%20mi%20lugar%20para%20el%20martes%2026%20de%20enero.">Apartar</a></td><td>Trae un documento</td></tr>
+        <tr><th scope="row">2 de febrero</th><td>Revisar si la IA se está equivocando<br><a href="https://wa.me/525500000000?text=Hola%2C%20quiero%20apartar%20mi%20lugar%20para%20el%20martes%202%20de%20febrero.">Apartar</a></td><td>Para todos</td></tr>
       </tbody>
     </table>
   </section>
@@ -173,7 +202,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
   <section class="entrar" aria-labelledby="t-entrar">
     <h2 id="t-entrar">¿Qué traes pendiente?</h2>
     <p>Mándanos una línea por WhatsApp. Te decimos qué martes te conviene.</p>
-    <a class="boton" href="https://wa.me/525500000000">Apartar mi lugar</a>
+    <a class="boton" href="https://wa.me/525500000000?text=Hola%2C%20quiero%20apartar%20mi%20lugar.">Apartar mi lugar</a>
   </section>
 </main>
 <footer>

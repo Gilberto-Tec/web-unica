@@ -70,7 +70,11 @@ dl { margin: var(--e4) 0; font-variant-numeric: tabular-nums; }
 dl div { display: grid; grid-template-columns: 2fr 3fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--linea); }
 dt { color: var(--gris); } dd { margin: 0; }
 
+/* La compra acompaña desde que termina la portada hasta el cierre */
+.fija { position: sticky; z-index: 3; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem var(--orilla) calc(.6rem + env(safe-area-inset-bottom)); background: var(--mantel); border-top: 1px solid var(--linea); }
+
 .cierre { display: grid; }
+.cierre .trato { margin: var(--e2) 0 0; font-size: var(--t-1); color: var(--gris); }
 .cierre figure { height: 110vw; }
 .cierre div { padding: var(--e4) var(--orilla) var(--e5); }
 .cierre p { margin: var(--e2) 0 var(--e3); max-width: 36ch; }
@@ -136,6 +140,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
   </div>
   </section>
 
+  <div class="cuerpo">
   <section class="frase">
     <h2>El pie es angosto para que levantes la taza sin tocar lo caliente. <span class="gris">Lo demás se quedó como sale del torno.</span></h2>
   </section>
@@ -169,12 +174,16 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
     </dl>
   </section>
 
+  <div class="fija"><span>Canto, $680 con envío</span><a class="boton oscuro" href="#comprar">Comprar</a></div>
+  </div>
+
   <section class="cierre" id="comprar" aria-labelledby="t-comprar">
     <figure><img loading="lazy" src="https://images.unsplash.com/photo-1659355101722-ce4fd4e01739?auto=format&fit=crop&w=1400&q=78" width="1400" height="2100" alt="Café cayendo desde una jarra de vidrio a la taza"></figure>
     <div>
       <h2 id="t-comprar">Horneamos el primer lunes de cada mes.</h2>
       <p>Aparta la tuya y sale en la siguiente hornada. Te escribimos el día que entra al horno y el día que sale.</p>
-      <a class="boton oscuro" href="https://wa.me/523300000000">Comprar por $680</a><!-- CAMBIAR: teléfono o tienda -->
+      <a class="boton oscuro" href="https://wa.me/523300000000?text=Hola%2C%20quiero%20una%20Canto.">Comprar por $680</a><!-- CAMBIAR: teléfono o tienda -->
+      <p class="trato">Si llega con un golpe te mandamos otra. Si no te gustó, tienes 30 días para regresarla.</p><!-- CAMBIAR: confirma la política -->
     </div>
   </section>
 </main>

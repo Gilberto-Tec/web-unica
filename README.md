@@ -76,9 +76,9 @@ Bajas y el frente se convierte en **la parte de atrás, que es donde se abre par
 
 *"Una página para una taquería en Monterrey"*
 
-[![La página de la taquería en escritorio y celular](docs/taqueria.jpg)](https://gilberto-tec.github.io/web-unica/examples/taqueria/)
+[![Se arma un pedido y, al mover la hora de llegada, se tacha lo que ya se acabó](docs/taqueria.webp)](https://gilberto-tec.github.io/web-unica/examples/taqueria/)
 
-Abre con el cuchillo entrando al trompo. El menú está **ordenado por la hora en que se acaba cada platillo**, que es lo que de verdad quieres saber a las 11 de la noche.
+Abre con el cuchillo entrando al trompo. El menú está **ordenado por la hora en que se acaba cada platillo**, que es lo que de verdad quieres saber a las 11 de la noche. Dices a qué hora llegas, se tacha lo que ya no habrá y **tu pedido sale escrito y sumado por WhatsApp**.
 
 **[Abrir la página](https://gilberto-tec.github.io/web-unica/examples/taqueria/)** · [Ver el código](examples/taqueria/index.html)
 
@@ -96,9 +96,9 @@ El producto solo, con los colores sacados de su propia foto. **Bajas y te acerca
 
 *"Un portafolio para una estudiante de robótica"*
 
-[![El portafolio en escritorio y celular](docs/robotica.jpg)](https://gilberto-tec.github.io/web-unica/examples/robotica/)
+[![La pinza robótica se cierra y se detiene; al bajar se ven los proyectos](docs/robotica.webp)](https://gilberto-tec.github.io/web-unica/examples/robotica/)
 
-Los proyectos son un índice a todo lo ancho. Cada uno trae sus datos y un renglón que casi nadie pone: **lo que falló**.
+**La pinza de la foto se cierra y se detiene antes de tocar**, que es justo lo que promete el título. Los proyectos son un índice a todo lo ancho. Cada uno trae sus datos y un renglón que casi nadie pone: **lo que falló**.
 
 **[Abrir la página](https://gilberto-tec.github.io/web-unica/examples/robotica/)** · [Ver el código](examples/robotica/index.html)
 
@@ -106,9 +106,9 @@ Los proyectos son un índice a todo lo ancho. Cada uno trae sus datos y un rengl
 
 *"Una landing para una comunidad que enseña a usar IA"*
 
-[![La página de la comunidad en escritorio y celular](docs/comunidad-ia.jpg)](https://gilberto-tec.github.io/web-unica/examples/comunidad-ia/)
+[![La segunda pregunta pasa por encima de la primera y se marcan los datos que la mejoran](docs/comunidad-ia.webp)](https://gilberto-tec.github.io/web-unica/examples/comunidad-ia/)
 
-En vez de prometer, **enseña un ejercicio completo**: la primera pregunta, la respuesta floja, la segunda pregunta y por qué cambió todo.
+En vez de prometer, **enseña un ejercicio completo**: la primera pregunta, la respuesta floja, la segunda pregunta y por qué cambió todo. Al bajar, la buena tapa a la floja y se marca lo que la mejoró.
 
 **[Abrir la página](https://gilberto-tec.github.io/web-unica/examples/comunidad-ia/)** · [Ver el código](examples/comunidad-ia/index.html)
 
@@ -116,9 +116,9 @@ En vez de prometer, **enseña un ejercicio completo**: la primera pregunta, la r
 
 *"Hazme una página para mi taller de bicicletas en Guadalajara, arreglo y restauro bicis viejas. Hazlo tú, no me preguntes nada"*
 
-[![La página del taller en escritorio y celular](docs/bicicletas.jpg)](https://gilberto-tec.github.io/web-unica/examples/bicicletas/)
+[![La cámara recorre una bici oxidada y se detiene en el manubrio, el asiento, el cuadro y las ruedas](docs/bicicletas.webp)](https://gilberto-tec.github.io/web-unica/examples/bicicletas/)
 
-Esta fue la prueba de fuego: ese único mensaje, en una sesión limpia que no conocía las otras páginas. Toma una bici oxidada y dice, pieza por pieza, **qué se conserva, qué se arregla y qué se cambia**.
+Esta fue la prueba de fuego: ese único mensaje, en una sesión limpia que no conocía las otras páginas. Toma una bici oxidada y dice, pieza por pieza, **qué se conserva, qué se arregla y qué se cambia**. Después le sumamos el recorrido de cámara y el botón que te acompaña.
 
 **[Abrir la página](https://gilberto-tec.github.io/web-unica/examples/bicicletas/)** · [Ver el código](examples/bicicletas/index.html)
 
@@ -126,10 +126,10 @@ Esta fue la prueba de fuego: ese único mensaje, en una sesión limpia que no co
 
 ## Cómo trabaja
 
-1. **Entiende** para quién es, qué debe lograr y qué se puede mostrar. Te hace 3 preguntas como máximo.
+1. **Entiende** para quién es, qué debe lograr y qué se puede mostrar, y contesta lo que frena a quien compra. Te hace 3 preguntas como máximo.
 2. **Estudia páginas reales.** Abre 3 referencias para tu caso, las mide y las captura. Toma decisiones de cada una, no las copia.
 3. **Consigue la imagen**: tus fotos primero; si no hay, fotografía con licencia libre.
-4. **Elige una dirección** y te la escribe en 4 líneas antes de tocar código.
+4. **Elige una dirección** y te la escribe en pocas líneas antes de tocar código.
 5. **Construye** la página completa, primero para celular y con textos concretos.
 6. **Le da movimiento** con una escena que enseñe algo del producto.
 7. **Se revisa** junto a sus referencias y corrige lo que la delate.
@@ -147,9 +147,20 @@ Se midieron 22 portadas, entre ellas Apple, Leica, Linear, Teenage Engineering, 
 
 El estudio completo está en [referencias.md](plugins/web-unica/skills/web-unica/references/referencias.md).
 
+### Para que venda
+
+Una página bonita que no dice cuánto cuesta pierde la venta. La skill contesta seis preguntas antes de diseñar: qué es, cuánto cuesta en total, si es como creo, si puedo confiar, qué pasa si sale mal y qué pasa al tocar el botón.
+
+- **El precio completo, desde arriba.** El costo extra es la razón más común para dejar un carrito: [40% de quienes lo dejaron al pagar](https://baymard.com/lists/cart-abandonment-rate).
+- **Envío y devolución junto al botón.** 64% busca el envío ahí y [43% de los sitios no lo pone](https://baymard.com/learn/ux-statistics).
+- **WhatsApp con el mensaje ya escrito**, y el botón siempre a la mano.
+- **Nada de trucos**: ni reseñas inventadas, ni "quedan 2", ni descuentos falsos.
+
+Sale de estudios publicados y de revisar otras 25 páginas que venden en línea. Las fuentes están en [vender.md](plugins/web-unica/skills/web-unica/references/vender.md). Orientan, no garantizan un porcentaje de ventas.
+
 ### Animaciones
 
-Cada una tiene que enseñar algo: la otra cara, la textura, qué falta, dónde quedó lo que agregaste. La skill trae [7 recetas listas](plugins/web-unica/skills/web-unica/references/movimiento.md) y escoge según el negocio.
+Cada una tiene que enseñar algo: la otra cara, la textura, qué falta, dónde quedó lo que agregaste. La skill trae [9 recetas listas](plugins/web-unica/skills/web-unica/references/movimiento.md) y escoge según el negocio.
 
 No usan librerías. Si el navegador no las soporta, o la persona pidió menos movimiento en su equipo, la página se ve completa y quieta.
 
@@ -209,7 +220,7 @@ Para revisar la tuya, aunque no la haya hecho esta skill:
 node plugins/web-unica/skills/web-unica/scripts/revisar.mjs tu-pagina.html --tramos
 ```
 
-Guarda capturas de celular y escritorio en `capturas/` y busca letras prohibidas, contraste bajo, desbordes, imágenes rotas, dibujos de relleno, animaciones que se traban, textos que nunca se ven, frases vacías, emojis, controles sin nombre y animaciones que ignoran `prefers-reduced-motion`. Si no encuentra tu navegador, pon su ruta en la variable `CHROME_PATH`.
+Guarda capturas de celular y escritorio en `capturas/` y busca letras prohibidas, contraste bajo, desbordes, imágenes rotas, dibujos de relleno, animaciones que se traban, textos que nunca se ven, tramos largos sin botón, enlaces de WhatsApp sin mensaje, frases vacías, emojis, controles sin nombre y animaciones que ignoran `prefers-reduced-motion`. Si no encuentra tu navegador, pon su ruta en la variable `CHROME_PATH`.
 
 </details>
 

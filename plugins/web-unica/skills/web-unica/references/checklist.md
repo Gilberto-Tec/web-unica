@@ -31,6 +31,13 @@ Mira las capturas de celular y escritorio junto a las de tus referencias y conte
 - [ ] Ortografía, acentos y signos de apertura (¿ ¡) correctos.
 - [ ] El título más largo no se desborda ni deja una palabra sola a 360 px.
 
+## Venta
+- [ ] Las seis preguntas de `vender.md` tienen respuesta, cada una donde surge la duda.
+- [ ] El precio total aparece antes de pedir cualquier dato; si hay envío, se dice cuánto.
+- [ ] Cada enlace de WhatsApp lleva el mensaje ya escrito.
+- [ ] En celular nunca pasan más de 4 pantallas sin poder actuar.
+- [ ] Nada de urgencia, descuentos o pruebas que no sean ciertas.
+
 ## Movimiento
 - [ ] Hay una escena principal y se puede decir qué enseña.
 - [ ] A media escena no hay textos encimados ni pantallas vacías.

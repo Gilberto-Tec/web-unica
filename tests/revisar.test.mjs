@@ -20,3 +20,9 @@ test('detecta animaciones que se traban o que no se pueden apagar', () => {
   const buena = pagina('@keyframes ok{from{transform:none;background-size:0}to{clip-path:inset(0)}}@media (prefers-reduced-motion:reduce){*{animation:none}}');
   assert.ok(!/traban|apaga|all/.test(buena), buena);
 });
+
+test('pide que WhatsApp lleve el mensaje escrito', () => {
+  const avisa = url => revisarHtml(`<html lang="es"><title>x</title><meta name="viewport" content="x"><a href="${url}">Pedir</a></html>`).avisos.some(a => a.includes('WhatsApp'));
+  assert.ok(avisa('https://wa.me/5210000'));
+  assert.ok(!avisa('https://wa.me/5210000?text=Hola'));
+});

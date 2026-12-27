@@ -1,6 +1,6 @@
 ---
 name: web-unica
-description: Úsala siempre que alguien pida crear, diseñar o rediseñar una página web, landing page, portafolio, sitio, página de negocio, de evento, de producto o de comunidad, aunque solo diga "hazme una página", "necesito un sitio", "una web para mi negocio", "mi página se ve genérica", "que se vea premium", "tipo Apple", "con animaciones" o "que no parezca hecha con IA". Also use for website, landing page, portfolio or homepage requests in English. No es para dashboards, paneles internos ni para corregir bugs de una app existente.
+description: Úsala siempre que alguien pida crear, diseñar o rediseñar una página web, landing page, portafolio, sitio, página de negocio, de evento, de producto o de comunidad, aunque solo diga "hazme una página", "necesito un sitio", "una web para mi negocio", "mi página se ve genérica", "que se vea premium", "tipo Apple", "con animaciones", "que venda más" o "que no parezca hecha con IA". Also use for website, landing page, portfolio or homepage requests in English. No es para dashboards, paneles internos ni para corregir bugs de una app existente.
 ---
 
 # Web Única
@@ -17,11 +17,13 @@ Necesitas saber tres cosas:
 - **Qué debe lograr**: una sola acción principal (pedir, agendar, escribir, inscribirse).
 - **Qué se puede mostrar**: fotos propias, producto, interfaz, trabajo hecho, datos reales.
 
+Lee [references/vender.md](references/vender.md) y contesta sus seis preguntas para este negocio (precio total, tamaño, confianza, devolución, qué pasa al tocar el botón). Esas respuestas son el contenido de la página.
+
 Si falta algo que cambiaría el diseño, haz **máximo 3 preguntas, todas en un solo mensaje**. Si ya puedes deducirlo o la persona dijo "hazlo tú", no preguntes: decide y dilo en una línea.
 
 ## 2. Estudiar páginas reales
 
-No diseñes de memoria: de memoria sale el promedio, y el promedio es lo que se ve hecho con IA. Lee [references/referencias.md](references/referencias.md), que trae lo medido en 22 páginas de marcas como Apple, Leica, Linear, noma y Polestar.
+No diseñes de memoria: de memoria sale el promedio, y el promedio es lo que se ve hecho con IA. Lee [references/referencias.md](references/referencias.md), que trae lo medido en páginas de marcas como Apple, Leica, Linear, noma y Polestar, y lo que hacen las que venden en línea.
 
 Después elige **3 páginas para este encargo**: una del mismo giro que sea muy buena, una marca premium de otro giro y una que resuelva el mismo problema (mostrar un menú, un portafolio, un producto). Encuéntralas buscando en internet, no de memoria: muchas direcciones recordadas ya no existen. Mídelas y míralas:
 
@@ -47,6 +49,7 @@ LENGUAJE: <una de las 6 direcciones, y qué le cambias para este negocio>
 TOMO DE: <referencia 1: decisión> / <referencia 2: decisión> / <referencia 3: decisión>
 FIRMA: <el único detalle propio, y qué trabajo hace>
 MOVIMIENTO: <qué se mueve, y qué se alcanza a ver gracias a eso>
+VENTA: <la duda que más frena a quien compra aquí, y dónde la contesta la página>
 ```
 
 La firma es una decisión de composición, encuadre, orden o interacción que solo tiene sentido aquí: el menú con el corte visto de cerca junto a cada nombre, la ficha técnica a tamaño real, la conversación completa como portada. Si es un adorno, bórrala y busca otra.

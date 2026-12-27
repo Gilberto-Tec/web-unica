@@ -41,6 +41,7 @@ export function revisarHtml(html) {
   const cuadros = [...css.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)/g)];
   const trabados = cuadros.filter(([, , c]) => /(?:^|[;{\s])(?:width|height|top|left|right|bottom|margin[\w-]*|padding[\w-]*)\s*:/i.test(c)).map(c => c[1]);
   if (trabados.length) avisos.push(`Animaciones que se traban en celular (${trabados.join(', ')}): usa transform, opacity o clip-path`);
+  if (/href=["']https:\/\/(?:wa\.me|api\.whatsapp\.com)\/(?![^"']*[?&]text=)/i.test(html)) avisos.push('Hay enlaces de WhatsApp sin mensaje: agrega ?text= con lo que la persona quiere');
   if (/transition(?:-property)?:\s*all\b/i.test(css)) avisos.push('Hay transition: all: nombra solo lo que cambia');
   if ((cuadros.length || /\.animate\(/.test(html)) && !/prefers-reduced-motion/.test(html)) errores.push('Hay animaciones y nada las apaga con prefers-reduced-motion');
   if (html.length > 300_000) avisos.push(`El HTML pesa ${Math.round(html.length / 1024)} KB`);
@@ -151,17 +152,29 @@ function revisarEnPagina(ancho) {
   return { errores, avisos, fuentes, sinCargar: fuentes.filter(f => !cargadas.has(f)), alto: document.documentElement.scrollHeight };
 }
 
-/** Corre en cada tramo del scroll: apunta qué textos ya se alcanzaron a leer. Al final devuelve los que nunca. */
+/** Corre en cada tramo del scroll: apunta qué textos se alcanzaron a leer y cuánto se baja sin un botón a la vista. */
 function textosVistos(final) {
   const vistos = window.__vistos ??= new Set();
-  const textos = [...document.querySelectorAll('main :is(h1,h2,h3,p,li,dt,dd,a,button)')].filter(e => e.textContent.trim() && !e.closest('[aria-hidden=true],dialog,details:not([open])') && e.checkVisibility());
+  const textos = [...document.querySelectorAll('main :is(h1,h2,h3,p,li,dt,dd,a,button)')].filter(e => e.textContent.trim() && !e.closest('[aria-hidden=true],[inert],dialog,details:not([open])') && e.checkVisibility({ visibilityProperty: true }));
   for (const e of textos) {
     const r = e.getBoundingClientRect();
     if (vistos.has(e) || r.bottom < 0 || r.top > innerHeight) continue;
     let o = 1; for (let n = e; n; n = n.parentElement) o *= getComputedStyle(n).opacity;
     if (o > .6 && getComputedStyle(e).visibility === 'visible') vistos.add(e);
   }
-  if (final) return textos.filter(e => !vistos.has(e)).slice(0, 6).map(e => `${e.tagName.toLowerCase()} "${e.textContent.trim().slice(0, 30)}"`);
+  const accion = [...document.querySelectorAll('button,[type=submit],.boton,[class*=btn],a[href^="tel:"],a[href^="mailto:"],a[href*="wa.me/"]')].some(e => {
+    const r = e.getBoundingClientRect();
+    return r.width && r.bottom > 0 && r.top < innerHeight && e.checkVisibility({ opacityProperty: true });
+  });
+  const s = window.__sinAccion ??= { desde: scrollY, mayor: 0 };
+  if (accion) s.desde = scrollY;
+  s.mayor = Math.max(s.mayor, scrollY - s.desde);
+  if (!final) return;
+  const avisos = textos.filter(e => !vistos.has(e)).slice(0, 6).map(e => `Nunca se alcanza a leer al bajar: ${e.tagName.toLowerCase()} "${e.textContent.trim().slice(0, 30)}"`);
+  if (s.mayor > innerHeight * 4) avisos.push(`Se bajan ${Math.round(s.mayor / innerHeight)} pantallas sin ningún botón a la vista: deja la acción a la mano`);
+  const atoradas = document.getAnimations().filter(a => a.timeline?.source && a.timeline.source !== document.scrollingElement && getComputedStyle(a.timeline.source).overflowY === 'hidden').map(a => a.animationName);
+  if (atoradas.length) avisos.push(`Animaciones que no avanzan al bajar (${[...new Set(atoradas)].join(', ')}): cambia overflow: hidden por overflow: clip en su contenedor`);
+  return avisos;
 }
 
 /** Corre dentro de una página de referencia. Esconde los avisos de cookies solo en la captura; no acepta nada. */
@@ -377,7 +390,7 @@ async function principal() {
         if (tramos && vista !== 'angosto') { pantallas.push(join(salida, `${vista}-${String(n).padStart(2, '0')}.png`)); await foto(`${vista}-${String(n).padStart(2, '0')}.png`); }
       }
       await espera(700);
-      agrega(avisos, vista, (await evalua(`(${textosVistos})(true)`)).map(t => `Nunca se alcanza a leer al bajar: ${t}`));
+      agrega(avisos, vista, (await evalua(`(${textosVistos})(true)`)));
       const r = await evalua(`(${revisarEnPagina})(${width})`);
       agrega(errores, vista, r.errores); agrega(avisos, vista, r.avisos);
       agrega(errores, 'Tipografía', r.fuentes.filter(f => FUENTES.test(f)).map(f => `${f} está en la lista prohibida`));

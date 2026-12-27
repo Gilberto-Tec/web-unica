@@ -31,6 +31,20 @@ Medido con `revisar.mjs --estudiar` en diciembre de 2026, en escritorio a 1440 p
 - **Nothing**: letra propia y micro textos técnicos que sí informan.
 - **Recurse Center**: una frase que dice qué es, fotos de su gente y texto largo en columna angosta. Se cree porque no vende.
 
+## Las que venden en línea
+
+Revisadas igual, en otras 25 páginas que se pudieron abrir: Allbirds, Away, Basecamp, Bellroy, Cal.com, Casper, Eight Sleep, Fellow, Glossier, Herman Miller, Kavak, Luuna, Maven, Notion, Oatly, Onyx, Oura, Raycast, Rapha, Shopify, Square, Superhuman, Trainline, Tuft & Needle y Vitsœ.
+
+- **Bellroy**: foto, precio, "envío gratis", materiales y botón caben juntos en la primera pantalla. Enseguida, cuántas tarjetas caben, medidas, garantía y devolución.
+- **Luuna**: cada tarjeta del catálogo trae estrellas con número de reseñas, precio y pago mensual con su botón. Se compra sin abrir la ficha. Sus descuentos permanentes de 47% son lo que **no** hay que copiar.
+- **Casper**: noches de prueba, garantía y envío en una sola franja, justo después de la portada.
+- **Basecamp**: una carta larga firmada por su director, con su correo. La confianza la da una persona.
+- **Cal.com y Trainline**: el producto se usa desde la portada; no hay que imaginarlo.
+- **Herman Miller**: al bajar, una barra delgada conserva el nombre de la silla y "Buy Now".
+- **Maven**: cada curso dice fecha de inicio, duración y quién lo da, con su cara.
+- **Vitsœ**: dice qué es, quién lo diseñó y desde cuándo se fabrica. Tres renglones, cero adjetivos.
+- **Glossier y Rapha**: la primera pantalla es una sola imagen, sin explicar nada. Funciona porque ya son conocidas; un negocio nuevo necesita decir qué vende.
+
 ## Lo que casi todas comparten
 
 1. **Un sujeto por pantalla.** Si hay dos cosas compitiendo, una se va.

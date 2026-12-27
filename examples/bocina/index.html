@@ -44,7 +44,7 @@ h1 { font-size: var(--t-5); line-height: .85; margin-left: -.05em; letter-spacin
 .vuelta { display: grid; grid-template-columns: 1fr 1fr; height: 62vw; }
 .textos { display: grid; gap: var(--e4); padding: var(--e4) var(--orilla) var(--e5); }
 .textos p { margin-top: var(--e2); max-width: 36ch; }
-.perilla { height: 100svh; min-height: 560px; max-height: 130vw; overflow: hidden; }
+.perilla { height: 100svh; min-height: 560px; max-height: 130vw; overflow: clip; }
 
 .pila { background: var(--tela); color: #fff; padding: var(--e6) var(--orilla); }
 .pila label { display: block; margin-top: var(--e4); }
@@ -58,7 +58,10 @@ input[type=range]::-moz-range-thumb { width: 40px; height: 40px; border: 0; bord
 dl { margin-top: var(--e4); }
 dl div { display: grid; grid-template-columns: 2fr 3fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--linea); }
 dt { color: var(--gris); } dd { margin: 0; }
+/* La compra acompaña desde que termina la portada hasta el cierre */
+.fija { position: sticky; z-index: 3; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem var(--orilla) calc(.6rem + env(safe-area-inset-bottom)); background: var(--bruma); border-top: 1px solid var(--linea); }
 .fin { margin-top: var(--e4); }
+.fin .trato { display: block; margin-top: var(--e2); max-width: 44ch; font-size: var(--t-1); }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 3rem; padding: var(--e3) var(--orilla); border-top: 1px solid var(--linea); font-size: var(--t-1); color: var(--gris); }
 
 @media (min-width: 860px) {
@@ -123,6 +126,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
   </section>
 
   <!-- El recorrido: se queda fijo mientras bajas y el frente se convierte en la parte de atrás -->
+  <div class="cuerpo">
   <section class="giro">
     <div class="escena">
       <figure class="vuelta">
@@ -154,6 +158,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
     </div>
   </section>
 
+  <div class="fija"><span>Ronda, $3,490 con envío</span><a class="boton" href="mailto:hola@ejemplo.com?subject=Quiero%20una%20Ronda">Comprar</a></div>
+  </div>
+
   <section class="ficha" id="ficha">
     <h2>Ficha técnica</h2>
     <!-- CAMBIAR: datos reales del producto -->
@@ -167,7 +174,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
       <div><dt>No tiene</dt><dd>Aplicación, micrófono ni luces</dd></div>
       <div><dt>Refacciones</dt><dd>Batería, tela, perilla y asa, por separado</dd></div>
     </dl>
-    <p class="fin"><a class="boton" href="mailto:hola@ejemplo.com?subject=Quiero%20una%20Ronda">Comprar por $3,490</a></p>
+    <p class="fin"><a class="boton" href="mailto:hola@ejemplo.com?subject=Quiero%20una%20Ronda">Comprar por $3,490</a><span class="trato">Dos años de garantía y 30 días para regresarla. No necesitas crear una cuenta.</span></p><!-- CAMBIAR: confirma la política -->
   </section>
 </main>
 <footer><span>Ronda es un producto ficticio, página de muestra.</span><span>Fotos: <a href="https://unsplash.com/@seffen99">@seffen99</a>, en Unsplash.</span></footer>

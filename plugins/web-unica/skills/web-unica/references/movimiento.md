@@ -20,6 +20,8 @@ Antes de animar, completa esta frase: "se mueve para que se vea ___" (la parte d
 | Software, un proceso, datos | La interfaz hace su trabajo una vez al abrir | 3 |
 | Variantes o dos formas de ver el catálogo | La foto nueva descubre a la anterior | 4 |
 | Tienda | Lo agregado viaja al carrito; el carrito entra de lado | 5 |
+| Un objeto con varias partes que explicar | Una foto y la cámara la recorre | 8 |
+| Algo que se abre, gira o cierra | El objeto hace su función | 9 |
 | Un lugar, comida, una sola foto muy buena | La foto se asienta al abrir y nada más | 6 |
 | Un texto con datos clave | Se marcan al pasar | 7 |
 
@@ -65,7 +67,7 @@ Las dos fotos necesitan **el mismo encuadre**: ajusta `&rect=` hasta que el obje
 } }
 ```
 
-`position: sticky` deja de funcionar si algún contenedor de arriba tiene `overflow: hidden`; usa `overflow: clip`. Y `animation-timeline` siempre va **después** de `animation`, porque `animation` lo borra.
+`position: sticky` deja de funcionar si algún contenedor de arriba tiene `overflow: hidden`; usa `overflow: clip`. Con `view()` pasa algo parecido: un contenedor con `overflow: hidden` se vuelve su referencia y **la animación no avanza**; ahí también va `overflow: clip`. Y `animation-timeline` siempre va **después** de `animation`, porque `animation` lo borra.
 
 ### 2. Acercamiento continuo
 
@@ -114,6 +116,20 @@ dialog:not([open]) { transform: translateX(100%); }
 mark { background: linear-gradient(var(--marca), var(--marca)) 0 / 0 100% no-repeat; animation: marcar linear both; animation-timeline: view(); animation-range: cover 24% cover 40%; }
 @keyframes marcar { to { background-size: 100% 100%; } }
 ```
+
+### 8. Una foto, varios acercamientos
+
+Una sola foto grande queda fija y la cámara viaja de una pieza a otra mientras los textos pasan al lado. Sirve para explicar un objeto por partes. El centro de cada parada se calcula con `(x, y)` en fracción de la foto; `--z` es el acercamiento.
+
+```css
+.camara { position: sticky; top: 0; height: 100svh; overflow: hidden; container-type: size; }
+.camara img { width: 100cqw; height: calc(100cqw * var(--alto-entre-ancho)); transform-origin: 0 0; animation: recorrer linear both; animation-timeline: --lista; animation-range: contain; }
+@keyframes recorrer { 0%, 10% { transform: translate(calc(50cqw - var(--z) * 36cqw), calc(50cqh - var(--z) * 43cqw)) scale(var(--z)); } /* una parada por texto */ }
+```
+
+### 9. El objeto hace su función
+
+Si una parte del producto se mueve en la vida real (una pinza, una tapa, una bisagra), recórtala con `clip-path` sobre la misma foto y gírala desde su eje. Necesita fondo liso. Es la escena más memorable y la que menos negocios pueden usar: solo si la foto lo permite.
 
 ## No
 

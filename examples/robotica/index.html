@@ -29,12 +29,19 @@ a { color: inherit; text-underline-offset: .28em; text-decoration-thickness: 1px
 h1, h2, h3 { font-weight: 500; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
 .gris { color: var(--gris); }
 
-.barra { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; justify-content: space-between; padding: .75rem var(--orilla); }
+.barra { position: fixed; z-index: 4; inset: 0 0 auto; display: flex; justify-content: space-between; padding: .75rem var(--orilla); background: var(--fondo); }
 .barra a { display: inline-flex; align-items: center; min-height: 44px; }
 .barra a:first-child { text-decoration: none; font-weight: 500; }
 
 .portada { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--orilla) var(--e3); overflow: hidden; }
-.portada img { filter: grayscale(1) brightness(1.06); mix-blend-mode: multiply; position: absolute; top: 0; right: -6%; width: auto; height: 68svh; }
+/* La misma foto tres veces: el brazo y cada dedo recortado, para que la pinza se mueva */
+.pinza { position: absolute; aspect-ratio: 4 / 5; isolation: isolate; background: var(--fondo); }
+.pinza img { position: absolute; inset: 0; filter: grayscale(1) brightness(1.06); mix-blend-mode: multiply; clip-path: polygon(0 0, 100% 0, 100% 100%, 65% 100%, 65% 54.6%, 57.4% 54.6%, 55.5% 56.6%, 52% 57.6%, 44% 57.6%, 40.5% 56.6%, 38.4% 54.6%, 30% 54.6%, 30% 100%, 0 100%); }
+.pinza .izq { clip-path: polygon(30% 54.6%, 38.4% 54.6%, 40.5% 56.6%, 44% 57.6%, 48.2% 57.6%, 48.2% 78%, 30% 78%); transform-origin: 39.6% 55.5%; }
+.pinza .der { clip-path: polygon(65% 54.6%, 57.4% 54.6%, 55.5% 56.6%, 52% 57.6%, 48.2% 57.6%, 48.2% 78%, 65% 78%); transform-origin: 57% 55.5%; }
+.portada .pinza { top: 0; right: -6%; height: 68svh; }
+.proyecto .cerca { position: relative; overflow: hidden; }
+.cerca .pinza { height: 215%; left: 50%; top: 50%; translate: -48.4% -58.7%; }
 .portada h1 { position: relative; font-size: var(--t-4); max-width: 9.5em; }
 .portada p { position: relative; margin-top: var(--e2); max-width: 40ch; }
 
@@ -67,7 +74,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
 
 @media (min-width: 900px) {
   .portada { padding-bottom: 2.5rem; }
-  .portada img { right: 0; height: 100%; width: 52%; object-position: 100% 30%; }
+  .portada .pinza { right: 0; height: min(100svh, 65vw); }
   .indice { position: relative; }
   .indice a { grid-template-columns: 6fr 5fr auto; transition: padding .18s; }
   .indice span:last-child { grid-column: 2; grid-row: 1; }
@@ -86,19 +93,31 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
   .contacto a:hover { text-decoration: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .portada img { animation: bajar 1.6s cubic-bezier(.16, 1, .3, 1) both; }
-  @keyframes bajar { from { transform: translateY(-4%); } }
+  /* La pinza se cierra y se detiene antes de tocar: es lo que dice el título */
+  .dedo { animation: cerrar-izq 2.4s .3s cubic-bezier(.77, 0, .175, 1) both; }
+  .dedo.der { animation-name: cerrar-der; }
+  @keyframes cerrar-izq { from { transform: rotate(9deg); } to { transform: rotate(-4deg); } }
+  @keyframes cerrar-der { from { transform: rotate(-9deg); } to { transform: rotate(4deg); } }
+  @supports (animation-timeline: view()) {
+    .barra { background: none; animation: tapar linear both; animation-timeline: scroll(); animation-range: 20svh 60svh; }
+    @keyframes tapar { from { background: #f4f4f400; } to { background: var(--fondo); } }
+    .cerca { view-timeline: --cerca block; }
+    .cerca .dedo { animation-duration: auto; animation-delay: 0s; animation-timing-function: linear; animation-timeline: --cerca; animation-range: cover 25% cover 60%; }
+    .proyecto.ancho figure { overflow: clip; }
+    .proyecto.ancho img { animation: abrir linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
+    @keyframes abrir { from { clip-path: inset(18% 24%); transform: scale(1.12); } to { clip-path: inset(0); transform: none; } }
+  }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<header class="barra"><a href="#inicio">Renata Ibarra</a><a href="#contacto">Escribirme</a></header>
+<header class="barra"><a href="#inicio">Renata Ibarra</a><a href="mailto:renata@ejemplo.mx?subject=Pr%C3%A1cticas">Escribirme</a></header>
 
 <main id="inicio">
   <section class="portada">
     <!-- CAMBIAR: fotos propias en toda la página -->
-    <img src="https://images.unsplash.com/photo-1727953825899-321587d7249a?auto=format&fit=crop&w=1500&q=80" srcset="https://images.unsplash.com/photo-1727953825899-321587d7249a?auto=format&fit=crop&w=800&q=75 800w, https://images.unsplash.com/photo-1727953825899-321587d7249a?auto=format&fit=crop&w=1500&q=80 1500w" sizes="(min-width: 900px) 52vw, 100vw" width="1500" height="1875" fetchpriority="high" alt="Pinza robótica de dos dedos colgando de un brazo blanco">
+    <div class="pinza"><img src="https://images.unsplash.com/photo-1727953825899-321587d7249a?auto=format&fit=crop&w=1500&q=80" width="1500" height="1875" fetchpriority="high" alt="Pinza robótica de dos dedos colgando de un brazo blanco"><img class="dedo izq" src="https://images.unsplash.com/photo-1727953825899-321587d7249a?auto=format&fit=crop&w=1500&q=80" width="1500" height="1875" fetchpriority="high" alt=""><img class="dedo der" src="https://images.unsplash.com/photo-1727953825899-321587d7249a?auto=format&fit=crop&w=1500&q=80" width="1500" height="1875" fetchpriority="high" alt=""></div>
     <h1>Hago manos que saben cuándo dejar de apretar.</h1>
     <p>Soy Renata, estudio robótica en Monterrey y busco prácticas para agosto de 2027.</p>
   </section>
@@ -113,7 +132,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
   </nav>
 
   <article class="proyecto" id="pinza">
-    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1727953825899-321587d7249a?auto=format&fit=crop&crop=focalpoint&fp-x=.48&fp-y=.52&fp-z=2.1&w=1600&h=1300&q=80" width="1600" height="1300" style="filter:grayscale(1) brightness(1.06);mix-blend-mode:multiply" alt="Acercamiento a los dedos negros de la pinza"></figure>
+    <figure class="cerca"><div class="pinza"><img src="https://images.unsplash.com/photo-1727953825899-321587d7249a?auto=format&fit=crop&w=1500&q=80" width="1500" height="1875" loading="lazy" alt="Acercamiento a los dedos negros de la pinza"><img class="dedo izq" src="https://images.unsplash.com/photo-1727953825899-321587d7249a?auto=format&fit=crop&w=1500&q=80" width="1500" height="1875" loading="lazy" alt=""><img class="dedo der" src="https://images.unsplash.com/photo-1727953825899-321587d7249a?auto=format&fit=crop&w=1500&q=80" width="1500" height="1875" loading="lazy" alt=""></div></figure>
     <div class="proyecto-texto">
       <h2>Pinza suave</h2>
       <p>Mide la corriente del motor en lugar de usar sensores de fuerza. <span class="gris">Cuando el objeto empieza a resistir, se detiene.</span></p>

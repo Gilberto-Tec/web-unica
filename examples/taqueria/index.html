@@ -60,8 +60,32 @@ tbody th { padding-right: 1rem; }
 tbody th b { display: block; font-size: var(--t-3); font-weight: 500; letter-spacing: -.015em; line-height: 1.25; }
 tbody th span { display: block; margin-top: .2rem; font-size: var(--t-1); color: var(--gris); max-width: 34ch; }
 td, thead th:not(:first-child) { text-align: right; white-space: nowrap; }
-td:nth-child(2) { color: var(--gris); padding-right: 1.25rem; }
-thead th:nth-child(2) { padding-right: 1.25rem; }
+.hora { color: var(--gris); }
+.hora, thead th:nth-child(2) { display: none; padding-right: 1.25rem; }
+tbody tr { transition: color .25s; }
+tbody b { width: fit-content; position: relative; }
+tbody b::after { content: ""; position: absolute; left: 0; right: 0; top: 55%; height: 2px; background: var(--acento); transform: scaleX(0); transform-origin: 0 50%; transition: transform .3s cubic-bezier(.23, 1, .32, 1); }
+.acabado, .acabado .hora { color: #8d8177; }
+.acabado b::after { transform: none; }
+.cuantos { display: flex; justify-content: flex-end; align-items: center; margin: .5rem 0 0; }
+.cuantos button { width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--tinta); font: 500 1.35rem/1 Archivo, sans-serif; cursor: pointer; transition: transform .12s; }
+.cuantos [data-n="1"] { border: 1px solid #f4ece44d; border-radius: 2px; }
+.cuantos button:active { transform: scale(.88); }
+.cuantos output { min-width: 1.2em; text-align: center; font-weight: 600; }
+.cuantos:not(.con) :is(output, [data-n="-1"]) { visibility: hidden; }
+.acabado .cuantos { visibility: hidden; }
+
+.llegada { margin-top: var(--e3); }
+.llegada label { display: flex; justify-content: space-between; align-items: baseline; }
+.llegada output { font-size: var(--t-3); font-weight: 500; font-variant-numeric: tabular-nums; }
+.llegada input { width: 100%; height: 44px; margin: 0; accent-color: var(--acento); cursor: pointer; }
+
+.pedido { position: fixed; z-index: 3; inset: auto 0 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem var(--orilla) calc(.7rem + env(safe-area-inset-bottom)); background: #1d1511; border-top: 1px solid var(--linea); transition: transform .35s cubic-bezier(.32, .72, 0, 1); }
+.pedido[inert] { transform: translateY(101%); }
+.pedido p { line-height: 1.3; font-variant-numeric: tabular-nums; }
+.pedido .boton { flex: none; }
+.pedido b { display: block; font-weight: 600; font-size: var(--t-3); }
+body:has(.pedido:not([inert])) footer { padding-bottom: 7rem; }
 
 .sangre { position: relative; height: 78svh; }
 .sangre img { object-position: 62% 60%; }
@@ -79,6 +103,9 @@ dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e2) var(--e4); padding: var(--e3) var(--orilla); border-top: 1px solid var(--linea); font-size: var(--t-1); color: var(--gris); }
 
+.ancho { display: none; white-space: pre; }
+.boton[hidden] { display: none; }
+@media (min-width: 560px) { .ancho { display: inline; } .hora, thead th:nth-child(2) { display: table-cell; } tbody .hora-movil { display: none; } }
 @media (min-width: 860px) {
   .barra nav a:first-child { display: inline-flex; }
   .portada { justify-content: center; }
@@ -95,8 +122,16 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: va
   .visita-datos { align-self: end; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .portada figure img { animation: asentar 1.8s cubic-bezier(.16, 1, .3, 1) both; }
-  @keyframes asentar { from { transform: scale(1.05); } }
+  /* El corte: la foto se abre en diagonal, siguiendo el cuchillo */
+  .portada figure { animation: cortar 1.1s cubic-bezier(.77, 0, .175, 1) both; }
+  .portada figure img { animation: asentar 2s cubic-bezier(.16, 1, .3, 1) both; }
+  @keyframes cortar { from { clip-path: polygon(0 0, 0 0, -45% 100%, -45% 100%); } to { clip-path: polygon(0 0, 145% 0, 100% 100%, -45% 100%); } }
+  @keyframes asentar { from { transform: scale(1.08); } }
+  @supports (animation-timeline: view()) {
+    .sangre { overflow: clip; }   /* con hidden la animación no avanza */
+    .sangre img { animation: alejar linear both; animation-timeline: view(); }
+    @keyframes alejar { from { transform: scale(1.3); } to { transform: none; } }
+  }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -114,7 +149,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: va
     <div class="portada-texto">
       <h1>Un trompo por noche.</h1>
       <p>Tacos cortados al momento en Mitras Centro, Monterrey. De martes a domingo, desde las 7 pm.</p>
-      <a class="boton" href="https://wa.me/528100000000">Pedir por WhatsApp</a><!-- CAMBIAR: teléfono -->
+      <a class="boton" href="#menu">Armar mi pedido</a>
     </div>
   </section>
 
@@ -124,17 +159,18 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: va
     <div class="menu-cabeza">
       <h2 id="t-menu">El menú, en el orden en que se acaba.</h2>
       <p class="gris">La hora es un cálculo de fin de semana. Entre semana todo dura un poco más.</p>
+      <div class="llegada"><label for="hora">¿A qué hora llegas? <output id="hora-dicha" for="hora">9:00 pm</output></label><input type="range" id="hora" min="1140" max="1485" step="15" value="1260" aria-valuetext="9:00 pm"></div>
     </div>
     <!-- CAMBIAR: platillos, gramos, horas y precios -->
     <table>
       <thead><tr><th scope="col">Platillo</th><th scope="col">Se acaba</th><th scope="col">Precio</th></tr></thead>
       <tbody>
-        <tr><th scope="row"><b>Costra de trompo</b><span>Queso gouda a la plancha, 90 g de carne</span></th><td>10:15</td><td>$72</td></tr>
-        <tr><th scope="row"><b>Dorados con queso</b><span>Orden de tres, salsa de chile de árbol</span></th><td>10:40</td><td>$95</td></tr>
-        <tr><th scope="row"><b>Gringa</b><span>Tortilla de harina de Allende, 120 g</span></th><td>11:00</td><td>$78</td></tr>
-        <tr><th scope="row"><b>Papa con trompo</b><span>Papa asada en carbón, mantequilla, 100 g</span></th><td>11:20</td><td>$118</td></tr>
-        <tr><th scope="row"><b>Taco de trompo</b><span>Tortilla de maíz, cebolla y cilantro, 35 g</span></th><td>12:30</td><td>$21</td></tr>
-        <tr><th scope="row"><b>Frijoles charros</b><span>Vaso de 250 ml</span></th><td>1:00</td><td>$38</td></tr>
+        <tr data-nombre="Costra de trompo" data-precio="72" data-fin="1335"><th scope="row"><b>Costra de trompo</b><span>Queso gouda a la plancha, 90 g de carne</span><span class="hora-movil">Se acaba a las 10:15</span></th><td class="hora">10:15</td><td>$72<div class="cuantos"><button type="button" data-n="-1" aria-label="Quitar Costra de trompo">−</button><output aria-live="polite">0</output><button type="button" data-n="1" aria-label="Agregar Costra de trompo">+</button></div></td></tr>
+        <tr data-nombre="Dorados con queso" data-precio="95" data-fin="1360"><th scope="row"><b>Dorados con queso</b><span>Orden de tres, salsa de chile de árbol</span><span class="hora-movil">Se acaba a las 10:40</span></th><td class="hora">10:40</td><td>$95<div class="cuantos"><button type="button" data-n="-1" aria-label="Quitar Dorados con queso">−</button><output aria-live="polite">0</output><button type="button" data-n="1" aria-label="Agregar Dorados con queso">+</button></div></td></tr>
+        <tr data-nombre="Gringa" data-precio="78" data-fin="1380"><th scope="row"><b>Gringa</b><span>Tortilla de harina de Allende, 120 g</span><span class="hora-movil">Se acaba a las 11:00</span></th><td class="hora">11:00</td><td>$78<div class="cuantos"><button type="button" data-n="-1" aria-label="Quitar Gringa">−</button><output aria-live="polite">0</output><button type="button" data-n="1" aria-label="Agregar Gringa">+</button></div></td></tr>
+        <tr data-nombre="Papa con trompo" data-precio="118" data-fin="1400"><th scope="row"><b>Papa con trompo</b><span>Papa asada en carbón, mantequilla, 100 g</span><span class="hora-movil">Se acaba a las 11:20</span></th><td class="hora">11:20</td><td>$118<div class="cuantos"><button type="button" data-n="-1" aria-label="Quitar Papa con trompo">−</button><output aria-live="polite">0</output><button type="button" data-n="1" aria-label="Agregar Papa con trompo">+</button></div></td></tr>
+        <tr data-nombre="Taco de trompo" data-precio="21" data-fin="1470"><th scope="row"><b>Taco de trompo</b><span>Tortilla de maíz, cebolla y cilantro, 35 g</span><span class="hora-movil">Se acaba a las 12:30</span></th><td class="hora">12:30</td><td>$21<div class="cuantos"><button type="button" data-n="-1" aria-label="Quitar Taco de trompo">−</button><output aria-live="polite">0</output><button type="button" data-n="1" aria-label="Agregar Taco de trompo">+</button></div></td></tr>
+        <tr data-nombre="Frijoles charros" data-precio="38" data-fin="1500"><th scope="row"><b>Frijoles charros</b><span>Vaso de 250 ml</span><span class="hora-movil">Se acaba a las 1:00</span></th><td class="hora">1:00</td><td>$38<div class="cuantos"><button type="button" data-n="-1" aria-label="Quitar Frijoles charros">−</button><output aria-live="polite">0</output><button type="button" data-n="1" aria-label="Agregar Frijoles charros">+</button></div></td></tr>
       </tbody>
     </table>
   </section>
@@ -158,14 +194,53 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: va
         <div><dt>Viernes a domingo</dt><dd>7:00 pm a 1:00 am</dd></div>
         <div><dt>Pago</dt><dd>Efectivo y tarjeta</dd></div>
       </dl>
-      <a class="boton" href="https://wa.me/528100000000">Pedir por WhatsApp</a>
+      <a class="boton" href="#menu">Armar mi pedido</a>
     </div>
   </section>
 </main>
+
+<aside class="pedido" id="pedido" aria-label="Tu pedido" inert>
+  <p><b id="total">$0</b><span class="gris" id="resumen" aria-live="polite"></span></p>
+  <a class="boton" id="pedir" href="https://wa.me/528100000000?text=Hola%2C%20quiero%20pedir.">Pedir<span class="ancho"> por WhatsApp</span></a><!-- CAMBIAR: teléfono -->
+</aside>
 
 <footer>
   <span>La Última Vuelta. Negocio ficticio, página de muestra.</span>
   <span>Fotos en Unsplash: <a href="https://unsplash.com/@francis_ledger">francis_ledger</a>, <a href="https://unsplash.com/@thisisnando">thisisnando</a>, <a href="https://unsplash.com/@angelicahasbon">angelicahasbon</a>, <a href="https://unsplash.com/@adriccihc">adriccihc</a></span>
 </footer>
+<script>
+const $ = id => document.getElementById(id), filas = [...document.querySelectorAll('tbody tr')], lleva = {};
+const reloj = m => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m >= 1440 ? 'am' : 'pm'}`;
+function pintar() {
+  const hora = Number($('hora').value), dicha = reloj(hora);
+  $('hora-dicha').textContent = dicha;
+  $('hora').setAttribute('aria-valuetext', dicha);
+  // Lo que ya se acabó a esa hora se tacha y no entra en el pedido
+  const van = [], tarde = [];
+  for (const f of filas) {
+    const { nombre, precio, fin } = f.dataset, n = lleva[nombre] || 0, hay = hora < Number(fin);
+    f.classList.toggle('acabado', !hay);
+    f.querySelector('.cuantos').classList.toggle('con', n > 0);
+    f.querySelector('output').textContent = n;
+    if (n && !hay) tarde.push(nombre);
+    if (n && hay) van.push({ nombre, n, pesos: n * precio });
+  }
+  const piezas = van.reduce((s, v) => s + v.n, 0), total = van.reduce((s, v) => s + v.pesos, 0);
+  $('pedido').inert = !piezas && !tarde.length;
+  $('pedir').hidden = !piezas;
+  if ($('pedido').inert) return;
+  $('total').textContent = '$' + total.toLocaleString('es-MX');
+  $('resumen').textContent = tarde.length ? `A las ${dicha} ya no hay: ${tarde.join(', ')}` : `${piezas} ${piezas === 1 ? 'cosa' : 'cosas'}, para las ${dicha}`;
+  $('pedir').href = 'https://wa.me/528100000000?text=' + encodeURIComponent(`Hola, quiero pedir para las ${dicha}:\n${van.map(v => `${v.n} ${v.nombre}`).join('\n')}\nTotal: $${total}`);
+}
+$('hora').addEventListener('input', pintar);
+filas.forEach(f => f.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  lleva[f.dataset.nombre] = Math.max(0, (lleva[f.dataset.nombre] || 0) + Number(b.dataset.n));
+  pintar();
+}));
+pintar();
+</script>
 </body>
 </html>
