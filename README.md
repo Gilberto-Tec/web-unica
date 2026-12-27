@@ -40,73 +40,89 @@ Entre más le cuentes de tu negocio, mejor queda: qué vendes, quién te compra,
 
 ## Páginas hechas con la skill
 
-Mismo proceso, ocho resultados distintos. Los negocios son ficticios, las páginas son reales y las fotos son de Unsplash.
+Mismo proceso, ocho resultados distintos. Los negocios son ficticios, las páginas son reales y las fotos son de Unsplash. Toca cualquiera para abrirla y probarla.
 
 ### Aldana
 
 *"Una tienda en línea de bolsas de piel"*
 
-![Las fotos del catálogo cambian de estudio a la calle y una bolsa viaja al carrito](docs/tienda.webp)
+[![Las fotos del catálogo cambian de estudio a la calle y una bolsa viaja al carrito](docs/tienda.webp)](https://gilberto-tec.github.io/web-unica/examples/tienda/)
 
-Un botón cambia todo el catálogo de **foto de estudio a bolsa puesta en la calle**, para que veas el tamaño real. Están ordenadas por lo que les cabe. Lo que agregas viaja al carrito, que funciona y arma el pedido por WhatsApp, sin pagar ninguna plataforma. [Ver el código](examples/tienda/index.html)
+Un botón cambia todo el catálogo de **foto de estudio a bolsa puesta en la calle**, para que veas el tamaño real. Están ordenadas por lo que les cabe. Lo que agregas viaja al carrito, que funciona y arma el pedido por WhatsApp, sin pagar ninguna plataforma.
+
+**[Abrir la página](https://gilberto-tec.github.io/web-unica/examples/tienda/)** · [Ver el código](examples/tienda/index.html)
 
 ### Cuadre
 
 *"Una página para mi software que revisa depósitos de la terminal"*
 
-![El programa revisa la semana día por día y muestra cuánto falta](docs/software.webp)
+[![El programa revisa la semana día por día y muestra cuánto falta](docs/software.webp)](https://gilberto-tec.github.io/web-unica/examples/software/)
 
-**El programa está funcionando en la portada**: revisa la semana al abrir, eliges un día, ves qué falta y por qué, y el total se actualiza. No hay capturas borrosas ni íconos. [Ver el código](examples/software/index.html)
+**El programa está funcionando en la portada**: revisa la semana al abrir, eliges un día, ves qué falta y por qué, y el total se actualiza. No hay capturas borrosas ni íconos.
+
+**[Abrir la página](https://gilberto-tec.github.io/web-unica/examples/software/)** · [Ver el código](examples/software/index.html)
 
 ### Ronda
 
 *"Una página para vender una bocina portátil"*
 
-![Al bajar, el frente de la bocina se convierte en su parte de atrás](docs/bocina.webp)
+[![Al bajar, el frente de la bocina se convierte en su parte de atrás](docs/bocina.webp)](https://gilberto-tec.github.io/web-unica/examples/bocina/)
 
-Bajas y el frente se convierte en **la parte de atrás, que es donde se abre para repararla**. Mueves el volumen y te dice cuántas horas dura la batería. [Ver el código](examples/bocina/index.html)
+Bajas y el frente se convierte en **la parte de atrás, que es donde se abre para repararla**. Mueves el volumen y te dice cuántas horas dura la batería.
+
+**[Abrir la página](https://gilberto-tec.github.io/web-unica/examples/bocina/)** · [Ver el código](examples/bocina/index.html)
 
 ### La Última Vuelta
 
 *"Una página para una taquería en Monterrey"*
 
-![La página de la taquería en escritorio y celular](docs/taqueria.jpg)
+[![La página de la taquería en escritorio y celular](docs/taqueria.jpg)](https://gilberto-tec.github.io/web-unica/examples/taqueria/)
 
-Abre con el cuchillo entrando al trompo. El menú está **ordenado por la hora en que se acaba cada platillo**, que es lo que de verdad quieres saber a las 11 de la noche. [Ver el código](examples/taqueria/index.html)
+Abre con el cuchillo entrando al trompo. El menú está **ordenado por la hora en que se acaba cada platillo**, que es lo que de verdad quieres saber a las 11 de la noche.
+
+**[Abrir la página](https://gilberto-tec.github.io/web-unica/examples/taqueria/)** · [Ver el código](examples/taqueria/index.html)
 
 ### Canto
 
 *"Una página de producto tipo Apple para una taza de cerámica"*
 
-![Al bajar, la taza se acerca hasta que se ven las motas del barro](docs/taza.webp)
+[![Al bajar, la taza se acerca hasta que se ven las motas del barro](docs/taza.webp)](https://gilberto-tec.github.io/web-unica/examples/taza/)
 
-El producto solo, con los colores sacados de su propia foto. **Bajas y te acercas hasta ver las motas del barro.** Después eliges la altura y revisas la ficha técnica. [Ver el código](examples/taza/index.html)
+El producto solo, con los colores sacados de su propia foto. **Bajas y te acercas hasta ver las motas del barro.** Después eliges la altura y revisas la ficha técnica.
+
+**[Abrir la página](https://gilberto-tec.github.io/web-unica/examples/taza/)** · [Ver el código](examples/taza/index.html)
 
 ### Renata Ibarra
 
 *"Un portafolio para una estudiante de robótica"*
 
-![El portafolio en escritorio y celular](docs/robotica.jpg)
+[![El portafolio en escritorio y celular](docs/robotica.jpg)](https://gilberto-tec.github.io/web-unica/examples/robotica/)
 
-Los proyectos son un índice a todo lo ancho. Cada uno trae sus datos y un renglón que casi nadie pone: **lo que falló**. [Ver el código](examples/robotica/index.html)
+Los proyectos son un índice a todo lo ancho. Cada uno trae sus datos y un renglón que casi nadie pone: **lo que falló**.
+
+**[Abrir la página](https://gilberto-tec.github.io/web-unica/examples/robotica/)** · [Ver el código](examples/robotica/index.html)
 
 ### Segunda Pregunta
 
 *"Una landing para una comunidad que enseña a usar IA"*
 
-![La página de la comunidad en escritorio y celular](docs/comunidad-ia.jpg)
+[![La página de la comunidad en escritorio y celular](docs/comunidad-ia.jpg)](https://gilberto-tec.github.io/web-unica/examples/comunidad-ia/)
 
-En vez de prometer, **enseña un ejercicio completo**: la primera pregunta, la respuesta floja, la segunda pregunta y por qué cambió todo. [Ver el código](examples/comunidad-ia/index.html)
+En vez de prometer, **enseña un ejercicio completo**: la primera pregunta, la respuesta floja, la segunda pregunta y por qué cambió todo.
+
+**[Abrir la página](https://gilberto-tec.github.io/web-unica/examples/comunidad-ia/)** · [Ver el código](examples/comunidad-ia/index.html)
 
 ### Taller de bicis
 
 *"Hazme una página para mi taller de bicicletas en Guadalajara, arreglo y restauro bicis viejas. Hazlo tú, no me preguntes nada"*
 
-![La página del taller en escritorio y celular](docs/bicicletas.jpg)
+[![La página del taller en escritorio y celular](docs/bicicletas.jpg)](https://gilberto-tec.github.io/web-unica/examples/bicicletas/)
 
-Esta fue la prueba de fuego: ese único mensaje, en una sesión limpia que no conocía las otras páginas. Toma una bici oxidada y dice, pieza por pieza, **qué se conserva, qué se arregla y qué se cambia**. [Ver el código](examples/bicicletas/index.html)
+Esta fue la prueba de fuego: ese único mensaje, en una sesión limpia que no conocía las otras páginas. Toma una bici oxidada y dice, pieza por pieza, **qué se conserva, qué se arregla y qué se cambia**.
 
-Para probarlas tú, descarga el repo (botón verde **Code**, luego **Download ZIP**) y abre cualquier `index.html` de la carpeta `examples` en tu navegador.
+**[Abrir la página](https://gilberto-tec.github.io/web-unica/examples/bicicletas/)** · [Ver el código](examples/bicicletas/index.html)
+
+Ábrelas también en tu celular. Para usar una de base, descarga el repo (botón verde **Code**, luego **Download ZIP**) y busca su carpeta en `examples`.
 
 ## Cómo trabaja
 
