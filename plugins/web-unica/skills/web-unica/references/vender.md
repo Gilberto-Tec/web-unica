@@ -39,6 +39,7 @@ Si la persona no te dio una respuesta, pregúntala o márcala `CAMBIAR`. No la i
 | Un producto | Comprar por $680 | Precio con envío, escala, ficha y devolución. En celular, compra siempre a la mano |
 | Catálogo | Agregar | Precio sin abrir la ficha, carrito que suma solo, pedido por WhatsApp ya escrito |
 | Comida | Armar mi pedido | Precios visibles, qué queda a esa hora, total antes de escribir |
+| Hospedaje o renta | Apartar mis fechas | Total por noches y personas, anticipo, qué incluye, cancelación y a qué distancia queda |
 | Servicio | Mandar fotos, Agendar | Lista de precios o "desde", tiempos, qué pasa después de escribir |
 | Software | Revisar un mes gratis | El producto funcionando, precio, qué datos pide y cuáles no |
 | Curso o comunidad | Apartar mi lugar | Próxima fecha, quién enseña, una muestra real, precio y primera vez |

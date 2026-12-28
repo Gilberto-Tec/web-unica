@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabañas El Ocotal · Cuatro cabañas con chimenea en Mazamitla, Jalisco</title>
+<meta name="description" content="Cuatro cabañas en el bosque de Mazamitla, para 2, 4, 6 y 10 personas. Todas con chimenea, desde $1,800 la noche. Aceptamos perros. Aparta por WhatsApp.">
+<meta name="theme-color" content="#edf0ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23223026'/%3E%3Cpath d='M7 25V14l9-7 9 7v11' fill='none' stroke='%23f2a73f' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..500&display=swap">
+<style>
+:root {
+  --fondo: #edf0ea; --tinta: #1c241e; --gris: #566057; --linea: #1c241e2e;
+  --pino: #223026; --claro: #eef1ea; --claro-2: #b9c4b9; --lumbre: #150c07;
+  --acento: #f2a73f;
+  --letra: "Literata", Georgia, serif;
+  --t-1: .875rem; --t-2: 1.0625rem; --t-3: 1.375rem;
+  --t-4: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);
+  --t-5: clamp(2.125rem, 1.5rem + 2.3vw, 3.5rem);
+  --e1: .5rem; --e2: 1rem; --e3: 1.5rem; --e4: 2.5rem; --e5: 4rem; --e6: clamp(5.5rem, 10vw, 9.5rem);
+  --orilla: clamp(1.25rem, 4vw, 4rem); --barra: 64px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--barra); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: 400 var(--t-2)/1.55 var(--letra); }
+h1, h2, h3, p, ul, ol, dl, dd, figure, table { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-weight: 400; text-wrap: balance; }
+h1 { font-size: var(--t-5); line-height: 1.1; letter-spacing: -.025em; }
+h2 { font-size: var(--t-4); line-height: 1.15; letter-spacing: -.02em; }
+h3 { font-size: var(--t-3); line-height: 1.3; letter-spacing: -.01em; }
+p { text-wrap: pretty; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.gris { color: var(--gris); }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+::selection { background: var(--acento); color: var(--tinta); }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.oscuro :focus-visible { outline-color: var(--acento); }
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: var(--orilla); top: 1rem; z-index: 9; background: var(--fondo); padding: .75rem 1rem; }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: .5rem 1.5rem; background: var(--acento); color: var(--tinta); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.enlace { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Barra */
+.barra { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 1rem; min-height: var(--barra); padding-inline: var(--orilla); background: var(--fondo); }
+.marca { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; font-size: var(--t-3); letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
+.marca small { display: none; }
+.barra .boton { display: none; min-height: 44px; padding-inline: 1.1rem; }
+.abrir { min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+.barra nav[popover] { position: fixed; inset: var(--barra) 0 auto; width: 100%; margin: 0; border: 0; padding: .5rem var(--orilla) 2rem; background: var(--fondo); color: inherit; }
+.barra nav a { display: flex; align-items: center; min-height: 56px; font-size: var(--t-3); text-decoration: none; border-bottom: 1px solid var(--linea); }
+.barra nav::backdrop { background: rgb(20 28 22 / .5); }
+
+/* Portada */
+.portada figure { height: 38svh; min-height: 230px; overflow: clip; }
+.portada img { object-position: 50% 62%; }
+.portada .dice { padding: var(--e3) var(--orilla) 0; }
+.portada .dice > p { margin-top: var(--e2); }
+.portada .boton { margin-top: var(--e3); width: 100%; }
+.precios { margin-top: var(--e4); border-top: 1px solid var(--linea); }
+.precios a { display: flex; justify-content: space-between; align-items: center; min-height: 54px; border-bottom: 1px solid var(--linea); text-decoration: none; }
+.precios b { font-weight: 500; }
+.portada .nota { font-size: var(--t-1); }
+
+.tema { padding: var(--e6) var(--orilla); }
+.tema > header { max-width: 40rem; margin-bottom: var(--e4); }
+.tema > header p { margin-top: var(--e2); color: var(--gris); }
+
+/* Cabañas: la foto crece con el número de personas */
+.cabanas { padding-bottom: 0; }
+.cabana + .cabana { margin-top: var(--e5); }
+.cabana figure { aspect-ratio: 3 / 2; }
+.cabana:nth-child(1) figure { width: 58%; }
+.cabana:nth-child(2) figure { width: 76%; }
+.cabana:nth-child(3) figure { width: 100%; }
+.cabana:nth-child(4) figure { width: auto; margin-inline: calc(var(--orilla) * -1); aspect-ratio: 1.12; }
+.cabana .texto { padding-top: var(--e2); }
+.cabana .precio { margin-top: .25rem; font-size: var(--t-3); }
+.cabana .texto p + p { margin-top: var(--e1); }
+
+/* Lumbre */
+.lumbre { margin-top: var(--e6); background: var(--lumbre); color: var(--claro); }
+.cuadro { position: relative; display: grid; align-items: end; min-height: 100svh; }
+.cuadro figure { position: absolute; inset: 0; overflow: clip; }
+.cuadro img { object-position: 64% 50%; }
+.cuadro figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #150c07 12%, #150c07d9 36%, #150c0700 62%); }
+.cuadro .dichos { position: relative; display: grid; gap: var(--e3); padding: 0 var(--orilla) calc(var(--e5) + 3rem); max-width: 44rem; }
+.cuadro .dichos p { margin-top: var(--e2); }
+
+/* Qué trae */
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .9rem 0 .9rem .5rem; border-bottom: 1px solid var(--linea); font-weight: 400; text-align: right; }
+th:first-child { padding-left: 0; text-align: left; color: var(--gris); }
+thead th { font-weight: 500; vertical-align: bottom; }
+.corto-no { display: none; }
+.todas { margin-top: var(--e5); display: grid; gap: var(--e3); }
+.todas li { padding: .65rem 0; border-bottom: 1px solid var(--linea); }
+
+/* Perros */
+.perros { display: grid; gap: var(--e4); padding: 0 var(--orilla) var(--e6); }
+.perros figure { aspect-ratio: 4 / 5; margin-inline: calc(var(--orilla) * -1); }
+.perros ul { margin-top: var(--e3); border-top: 1px solid var(--linea); }
+.perros li { padding: .8rem 0; border-bottom: 1px solid var(--linea); }
+.perros h2 + p { margin-top: var(--e2); }
+
+/* Cuenta */
+.cuenta { background: var(--pino); color: var(--claro); }
+.cuenta > header p, .cuenta .gris { color: var(--claro-2); }
+.campos { display: grid; gap: var(--e3); }
+.campos label { display: grid; gap: .4rem; color: var(--claro-2); }
+.campos select, .campos input { width: 100%; min-height: 54px; padding: 0 .9rem; border: 1px solid #8a988c; border-radius: 0; background: #1a261e; color: var(--claro); font: inherit; font-size: var(--t-3); color-scheme: dark; transition: border-color .16s; }
+.campos select:hover, .campos input:hover { border-color: var(--claro); }
+.resultado { margin-top: var(--e4); }
+.resultado dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid #ffffff2b; }
+.resultado dd { text-align: right; }
+.resultado .total { align-items: baseline; }
+.resultado .total dd { font-size: var(--t-5); line-height: 1.1; letter-spacing: -.02em; }
+.resultado .boton { width: 100%; margin-top: var(--e3); }
+.aviso { margin-top: var(--e2); min-height: 3.2em; color: var(--claro-2); }
+
+/* Apartar */
+.pasos { display: grid; gap: var(--e4); }
+.pasos h3 { margin-bottom: var(--e1); }
+.pasos li { padding-top: var(--e2); border-top: 1px solid var(--tinta); }
+.mesa { height: 62vw; }
+.mesa img { object-position: 42% 50%; }
+
+/* Llegar */
+.llegar { display: grid; gap: var(--e4); }
+.llegar figure { aspect-ratio: 4 / 5; }
+.llegar h2 + p { margin-top: var(--e2); }
+.llegar dl { margin-top: var(--e3); border-top: 1px solid var(--linea); }
+.llegar dl div { padding: .8rem 0; border-bottom: 1px solid var(--linea); }
+.llegar dt { color: var(--gris); }
+
+/* Dudas */
+.dudas { padding-top: 0; }
+.dudas details { border-bottom: 1px solid var(--linea); }
+.dudas details:first-child { border-top: 1px solid var(--linea); }
+.dudas summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 64px; padding: .75rem 0; cursor: pointer; list-style: none; font-size: var(--t-3); line-height: 1.3; }
+.dudas summary::-webkit-details-marker { display: none; }
+.dudas summary::after { content: ""; flex: none; width: .6rem; height: .6rem; margin-right: .25rem; border: solid var(--tinta); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .2s cubic-bezier(.23, 1, .32, 1); }
+.dudas details[open] summary::after { transform: rotate(-135deg); }
+.dudas details p { max-width: 60ch; padding-bottom: 1.5rem; color: var(--gris); }
+
+/* Barra fija en celular */
+.fija { position: sticky; bottom: 0; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem var(--orilla) calc(.5rem + env(safe-area-inset-bottom)); background: var(--fondo); border-top: 1px solid var(--linea); }
+.fija span { font-size: var(--t-1); line-height: 1.35; white-space: nowrap; }
+.fija .boton { padding-inline: 1.1rem; }
+
+/* Pie */
+.pie { background: var(--pino); color: var(--claro); padding: var(--e5) var(--orilla) var(--e4); }
+.pie .cierre { padding-bottom: var(--e5); }
+.pie .cierre .boton { margin-top: var(--e3); }
+.columnas { display: grid; gap: var(--e4); padding-top: var(--e4); border-top: 1px solid #ffffff2b; }
+.columnas h2 { font-size: var(--t-2); font-weight: 500; letter-spacing: 0; margin-bottom: var(--e1); }
+.columnas p, .columnas li { color: var(--claro-2); }
+.columnas a { display: inline-flex; align-items: center; min-height: 44px; }
+.creditos { margin-top: var(--e4); font-size: var(--t-1); color: var(--claro-2); }
+.creditos a { padding-block: .75rem; }
+
+@media (hover: hover) {
+  .boton { transition: background-color .16s; }
+  .boton:hover { background: #ffbd61; }
+  .precios a { transition: background-color .16s; }
+  .precios a:hover { background: #1c241e12; }
+  .barra nav a:hover, .marca:hover { text-decoration: underline; }
+}
+.boton:active { background: #dd9029; }
+
+@media (min-width: 640px) { .marca small { display: inline; font-size: var(--t-1); color: var(--gris); letter-spacing: 0; margin-left: .6rem; } .corto-no { display: inline; } }
+
+@media (min-width: 900px) {
+  .abrir, .fija { display: none; }
+  .barra .boton { display: inline-flex; }
+  .barra nav[popover] { position: static; display: flex; gap: clamp(1.1rem, 2vw, 2rem); width: auto; padding: 0; margin-right: .5rem; background: none; }
+  .barra nav a { min-height: 44px; font-size: var(--t-2); border: 0; }
+  .barra nav a[data-aqui] { text-decoration: underline; }
+  .portada { display: grid; grid-template-columns: 5fr 7fr; min-height: calc(100svh - var(--barra)); }
+  .portada figure { order: 2; height: auto; position: relative; }
+  .portada img { position: absolute; inset: 0; object-position: 50% 68%; }
+  .portada .dice { display: flex; flex-direction: column; align-items: flex-start; padding: var(--e4) var(--e4) var(--e4) var(--orilla); }
+  .portada .boton { width: auto; }
+  .precios { align-self: stretch; margin-top: auto; }
+  .portada h1 { max-width: 11em; }
+
+  .cabana { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; align-items: end; }
+  .cabana + .cabana { margin-top: 5.5rem; }
+  .cabana figure { grid-row: 1; grid-column: 1 / span 5; }
+  .cabana:nth-child(n) figure { width: auto; }
+  .cabana:nth-child(2) figure { grid-column-end: span 7; }
+  .cabana:nth-child(3) figure { grid-column-end: span 9; }
+  .cabana:nth-child(4) figure { grid-column: 1 / -1; aspect-ratio: auto; height: min(56vw, 92svh); }
+  .cabana .texto { grid-column: 6 / span 3; padding: 0; }
+  .cabana:nth-child(2) .texto { grid-column: 8 / span 3; }
+  .cabana:nth-child(3) .texto { grid-column: 10 / -1; }
+  .cabana:nth-child(4) .texto { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding-top: var(--e3); align-items: start; }
+  .cabana:nth-child(4) .texto > * { grid-column: span 3; margin: 0; }
+  .cabana:nth-child(4) .texto .cuenta-que { grid-column: 5 / span 5; grid-row: 1 / span 2; }
+  .cabana:nth-child(4) .texto .enlace { grid-column: 10 / -1; min-height: 0; }
+  .cabana:nth-child(4) .texto .precio { grid-column: 1 / span 3; grid-row: 2; }
+
+  .cuadro figure::after { background: linear-gradient(to right, #150c07e6 8%, #150c0799 34%, #150c0700 58%); }
+  .cuadro img { object-position: 50% 50%; }
+  .cuadro { --z: 2.1; }
+  .cuadro .dichos { max-width: 38rem; padding-bottom: var(--e5); }
+
+  .ficha { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; }
+  .ficha > header { grid-column: 1 / span 4; }
+  .ficha .hoja { grid-column: 6 / -1; }
+  th, td { padding: 1rem 0; }
+  .todas ul { columns: 2; column-gap: 1.5rem; }
+  .todas li { break-inside: avoid; }
+
+  .perros { grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; align-items: end; padding-left: 0; }
+  .perros figure { grid-column: 1 / span 7; margin: 0; aspect-ratio: auto; height: min(68vw, calc(100svh - var(--barra))); }
+  .perros > div { grid-column: 9 / -1; }
+
+  .cuenta { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; }
+  .cuenta > header { grid-column: 1 / span 7; }
+  .cuenta form { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+  .campos { grid-column: 1 / span 4; align-content: start; }
+  .resultado { grid-column: 6 / -1; margin: 0; }
+  .resultado .boton { width: auto; }
+  .aviso { min-height: 0; }
+
+  .pasos { grid-template-columns: repeat(3, 1fr); column-gap: 1.5rem; }
+  .mesa { height: 72svh; }
+  .mesa img { object-position: 50% 58%; }
+
+  .llegar { grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; align-items: end; }
+  .llegar > div { grid-column: 1 / span 6; }
+  .llegar figure { grid-column: 9 / -1; aspect-ratio: 3 / 4; }
+  .llegar dl div { display: grid; grid-template-columns: 1fr 2fr; }
+
+  .dudas { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; }
+  .dudas > header { grid-column: 1 / span 4; }
+  .dudas > div { grid-column: 6 / -1; }
+
+  .pie .cierre { display: flex; justify-content: space-between; align-items: end; gap: var(--e4); }
+  .columnas { grid-template-columns: 4fr 3fr 3fr 2fr; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (prefers-reduced-motion: no-preference) {
+  .portada img { animation: asentar 1.4s cubic-bezier(.23, 1, .32, 1) both; }
+  @keyframes asentar { from { transform: scale(1.04); } }
+  @supports (animation-timeline: view()) {
+    .lumbre { height: 300svh; view-timeline: --lumbre block; }
+    .cuadro { position: sticky; top: var(--barra); height: calc(100svh - var(--barra)); min-height: 0; }
+    .cuadro img { transform-origin: 61% 40%; animation: acercar linear both; animation-timeline: --lumbre; animation-range: contain 12% contain 82%; }
+    @keyframes acercar { to { transform: scale(var(--z, 1.5)); } }
+    .cuadro .dichos > div { grid-area: 1 / 1; align-self: end; }
+    .cuadro .uno { animation: salir linear both; animation-timeline: --lumbre; animation-range: contain 34% contain 44%; }
+    .cuadro .dos { animation: entrar linear both; animation-timeline: --lumbre; animation-range: contain 46% contain 56%; }
+    @keyframes salir { to { opacity: 0; transform: translateY(-20px); } }
+    @keyframes entrar { from { opacity: 0; transform: translateY(20px); } }
+  }
+}
+</style>
+</head>
+<body>
+<a class="saltar" href="#cabanas">Ir a las cabañas</a>
+<!-- CAMBIAR: el WhatsApp 52 33 0000 0000 es de muestra. Reemplaza 523300000000 en todo el archivo y "33 0000 0000" en el pie. -->
+<header class="barra">
+  <a class="marca" href="#inicio">El Ocotal<small>Mazamitla, Jalisco</small></a>
+  <nav id="secciones" popover aria-label="Secciones">
+    <a href="#cabanas">Cabañas</a>
+    <a href="#trae">Qué trae</a>
+    <a href="#perros">Perros</a>
+    <a href="#cuenta">Cuánto sale</a>
+    <a href="#llegar">Cómo llegar</a>
+    <a href="#dudas">Dudas</a>
+  </nav>
+  <a class="boton" href="https://wa.me/523300000000?text=Hola%2C%20quiero%20apartar%20una%20caba%C3%B1a%20en%20El%20Ocotal.%20Somos%20__%20personas%20y%20llegamos%20el%20__.">Apartar por WhatsApp</a>
+  <button class="abrir" type="button" popovertarget="secciones">Menú</button>
+</header>
+
+<main id="inicio">
+<section class="portada">
+  <!-- CAMBIAR: foto de una de tus cabañas por fuera, de día, con los pinos arriba. Vertical, mínimo 1600 px de ancho -->
+  <figure><img src="https://images.unsplash.com/photo-1785867428020-309e923cfc17?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-y=.45&amp;w=1200&amp;h=1500&amp;q=74" srcset="https://images.unsplash.com/photo-1785867428020-309e923cfc17?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-y=.45&amp;w=700&amp;h=875&amp;q=74 700w, https://images.unsplash.com/photo-1785867428020-309e923cfc17?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-y=.45&amp;w=1200&amp;h=1500&amp;q=74 1200w, https://images.unsplash.com/photo-1785867428020-309e923cfc17?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-y=.45&amp;w=1800&amp;h=2250&amp;q=74 1800w, https://images.unsplash.com/photo-1785867428020-309e923cfc17?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-y=.45&amp;w=2600&amp;h=3250&amp;q=74 2600w" sizes="(min-width: 900px) 58vw, 100vw" width="1600" height="2000" alt="Cabaña de troncos con chimenea en un claro, rodeada de pinos altos" fetchpriority="high"></figure>
+  <div class="dice">
+    <h1>Cuatro cabañas con chimenea en el bosque de Mazamitla</h1>
+    <p class="gris">Para 2, 4, 6 o 10 personas. Tu perro también viene.</p>
+    <a class="boton" href="https://wa.me/523300000000?text=Hola%2C%20quiero%20apartar%20una%20caba%C3%B1a%20en%20El%20Ocotal.%20Somos%20__%20personas%20y%20llegamos%20el%20__.">Apartar por WhatsApp</a>
+    <ul class="precios num">
+      <li><a href="#para-2"><span>Para 2 personas</span><span><b>$1,800</b> la noche</span></a></li>
+      <li><a href="#para-4"><span>Para 4 personas</span><span><b>$2,600</b> la noche</span></a></li>
+      <li><a href="#para-6"><span>Para 6 personas</span><span><b>$3,400</b> la noche</span></a></li>
+      <li><a href="#para-10"><span>Para 10 personas</span><span><b>$5,200</b> la noche</span></a></li>
+    </ul>
+    <p class="nota gris">Precio por la cabaña completa. En fin de semana, mínimo 2 noches.</p>
+  </div>
+</section>
+
+<div class="cuerpo">
+<section class="tema cabanas" id="cabanas">
+  <header>
+    <h2>Escoge por cuántos van</h2>
+    <p>Pagas la cabaña completa, no por persona. Entre más grande la cabaña, menos le toca a cada quien.</p>
+  </header>
+  <ul>
+    <li class="cabana" id="para-2">
+      <!-- CAMBIAR: foto de la cabaña para 2, que se vea la cama y la chimenea. Horizontal, mínimo 1200 px -->
+      <figure><img src="https://images.unsplash.com/photo-1773423389979-b28b469967f8?auto=format&amp;fit=crop&amp;w=1200&amp;h=800&amp;q=74" srcset="https://images.unsplash.com/photo-1773423389979-b28b469967f8?auto=format&amp;fit=crop&amp;w=700&amp;h=467&amp;q=74 700w, https://images.unsplash.com/photo-1773423389979-b28b469967f8?auto=format&amp;fit=crop&amp;w=1200&amp;h=800&amp;q=74 1200w, https://images.unsplash.com/photo-1773423389979-b28b469967f8?auto=format&amp;fit=crop&amp;w=1800&amp;h=1200&amp;q=74 1800w, https://images.unsplash.com/photo-1773423389979-b28b469967f8?auto=format&amp;fit=crop&amp;w=2600&amp;h=1733&amp;q=74 2600w" sizes="(min-width: 900px) 40vw, 58vw" width="1500" height="1000" alt="Recámara de madera con cama, cobija a cuadros y estufa de leña encendida" loading="lazy"></figure>
+      <div class="texto">
+        <h3>Para 2 personas</h3>
+        <p class="precio num">$1,800 la noche</p>
+        <!-- CAMBIAR: descripción de muestra -->
+        <p class="cuenta-que gris">La más chica. La cama queda frente a la chimenea.</p>
+        <a class="enlace" href="https://wa.me/523300000000?text=Hola%2C%20me%20interesa%20la%20caba%C3%B1a%20para%202%20personas%20%28%241%2C800%20la%20noche%29.%20%C2%BFEst%C3%A1%20libre%20el%20__%3F">Preguntar por la de 2</a>
+      </div>
+    </li>
+    <li class="cabana" id="para-4">
+      <!-- CAMBIAR: foto de la sala de la cabaña para 4, con la chimenea. Horizontal, mínimo 1400 px -->
+      <figure><img src="https://images.unsplash.com/photo-1774612193273-96b6d25a64d7?auto=format&amp;fit=crop&amp;w=1200&amp;h=800&amp;q=74" srcset="https://images.unsplash.com/photo-1774612193273-96b6d25a64d7?auto=format&amp;fit=crop&amp;w=700&amp;h=467&amp;q=74 700w, https://images.unsplash.com/photo-1774612193273-96b6d25a64d7?auto=format&amp;fit=crop&amp;w=1200&amp;h=800&amp;q=74 1200w, https://images.unsplash.com/photo-1774612193273-96b6d25a64d7?auto=format&amp;fit=crop&amp;w=1800&amp;h=1200&amp;q=74 1800w, https://images.unsplash.com/photo-1774612193273-96b6d25a64d7?auto=format&amp;fit=crop&amp;w=2600&amp;h=1733&amp;q=74 2600w" sizes="(min-width: 900px) 56vw, 76vw" width="1500" height="1000" alt="Sala con paredes de madera, sillón gris, cobija y estufa de leña al centro" loading="lazy"></figure>
+      <div class="texto">
+        <h3>Para 4 personas</h3>
+        <p class="precio num">$2,600 la noche</p>
+        <!-- CAMBIAR: descripción de muestra -->
+        <p class="cuenta-que gris">Para una familia o dos parejas. Dos recámaras y una sala junto al fuego.</p>
+        <a class="enlace" href="https://wa.me/523300000000?text=Hola%2C%20me%20interesa%20la%20caba%C3%B1a%20para%204%20personas%20%28%242%2C600%20la%20noche%29.%20%C2%BFEst%C3%A1%20libre%20el%20__%3F">Preguntar por la de 4</a>
+      </div>
+    </li>
+    <li class="cabana" id="para-6">
+      <!-- CAMBIAR: foto de la sala de la cabaña para 6, con la chimenea. Horizontal, mínimo 1800 px -->
+      <figure><img src="https://images.unsplash.com/photo-1727271173705-c9c6fad3acbb?auto=format&amp;fit=crop&amp;w=1200&amp;h=800&amp;q=74" srcset="https://images.unsplash.com/photo-1727271173705-c9c6fad3acbb?auto=format&amp;fit=crop&amp;w=700&amp;h=467&amp;q=74 700w, https://images.unsplash.com/photo-1727271173705-c9c6fad3acbb?auto=format&amp;fit=crop&amp;w=1200&amp;h=800&amp;q=74 1200w, https://images.unsplash.com/photo-1727271173705-c9c6fad3acbb?auto=format&amp;fit=crop&amp;w=1800&amp;h=1200&amp;q=74 1800w, https://images.unsplash.com/photo-1727271173705-c9c6fad3acbb?auto=format&amp;fit=crop&amp;w=2600&amp;h=1733&amp;q=74 2600w" sizes="(min-width: 900px) 72vw, 100vw" width="1500" height="1000" alt="Sala con vigas de madera, dos sillones de piel y una chimenea grande encendida" loading="lazy"></figure>
+      <div class="texto">
+        <h3>Para 6 personas</h3>
+        <p class="precio num">$3,400 la noche</p>
+        <!-- CAMBIAR: descripción de muestra -->
+        <p class="cuenta-que gris">Tres recámaras, para que nadie duerma en la sala.</p>
+        <a class="enlace" href="https://wa.me/523300000000?text=Hola%2C%20me%20interesa%20la%20caba%C3%B1a%20para%206%20personas%20%28%243%2C400%20la%20noche%29.%20%C2%BFEst%C3%A1%20libre%20el%20__%3F">Preguntar por la de 6</a>
+      </div>
+    </li>
+    <li class="cabana" id="para-10">
+      <!-- CAMBIAR: foto de la sala de la cabaña para 10, lo más abierta posible. Horizontal, mínimo 2400 px -->
+      <figure><img src="https://images.unsplash.com/photo-1777895868494-4e01af8487b6?auto=format&amp;fit=crop&amp;w=1200&amp;h=800&amp;q=74" srcset="https://images.unsplash.com/photo-1777895868494-4e01af8487b6?auto=format&amp;fit=crop&amp;w=700&amp;h=467&amp;q=74 700w, https://images.unsplash.com/photo-1777895868494-4e01af8487b6?auto=format&amp;fit=crop&amp;w=1200&amp;h=800&amp;q=74 1200w, https://images.unsplash.com/photo-1777895868494-4e01af8487b6?auto=format&amp;fit=crop&amp;w=1800&amp;h=1200&amp;q=74 1800w, https://images.unsplash.com/photo-1777895868494-4e01af8487b6?auto=format&amp;fit=crop&amp;w=2600&amp;h=1733&amp;q=74 2600w" sizes="100vw" width="1500" height="1000" alt="Sala amplia de madera con chimenea de ladrillo, dos sillones y ventanas al bosque" loading="lazy"></figure>
+      <div class="texto">
+        <h3>Para 10 personas</h3>
+        <p class="precio num">$5,200 la noche</p>
+        <!-- CAMBIAR: descripción de muestra -->
+        <p class="cuenta-que gris">La grande. Cabe la familia completa en la misma sala. Si van los diez, sale en $520 por persona la noche.</p>
+        <a class="enlace" href="https://wa.me/523300000000?text=Hola%2C%20me%20interesa%20la%20caba%C3%B1a%20para%2010%20personas%20%28%245%2C200%20la%20noche%29.%20%C2%BFEst%C3%A1%20libre%20el%20__%3F">Preguntar por la de 10</a>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section class="lumbre oscuro">
+  <div class="cuadro">
+    <!-- CAMBIAR: foto de una de tus chimeneas prendida, de noche. Horizontal, mínimo 2400 px, con el fuego un poco a la derecha -->
+    <figure><img src="https://images.unsplash.com/photo-1712669869857-c9c0c098d024?auto=format&amp;fit=crop&amp;w=1200&amp;h=675&amp;q=70" srcset="https://images.unsplash.com/photo-1712669869857-c9c0c098d024?auto=format&amp;fit=crop&amp;w=1200&amp;h=675&amp;q=70 1200w, https://images.unsplash.com/photo-1712669869857-c9c0c098d024?auto=format&amp;fit=crop&amp;w=2000&amp;h=1125&amp;q=70 2000w, https://images.unsplash.com/photo-1712669869857-c9c0c098d024?auto=format&amp;fit=crop&amp;w=2800&amp;h=1575&amp;q=70 2800w, https://images.unsplash.com/photo-1712669869857-c9c0c098d024?auto=format&amp;fit=crop&amp;w=3800&amp;h=2138&amp;q=70 3800w" sizes="(min-width: 900px) 200vw, 360vw" width="1920" height="1080" alt="Sala de cabaña de noche, iluminada por el fuego de la chimenea" loading="lazy"></figure>
+    <div class="dichos">
+      <div class="uno">
+        <h2>Un ocotal es un bosque de ocotes</h2>
+        <p>El ocote es un pino de estas sierras. Su madera trae tanta resina que con una rajita se prende la lumbre.</p>
+      </div>
+      <div class="dos">
+        <h2>Aquí cada cabaña tiene su chimenea</h2>
+        <!-- CAMBIAR: confirma si la leña va incluida y cuánta -->
+        <p>También la de 2. Al llegar encuentras leña y ocote para la primera noche.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tema ficha" id="trae">
+  <header>
+    <h2>Lo que hay en cada cabaña</h2>
+    <p>Compáralas antes de escribirnos.</p>
+  </header>
+  <div class="hoja">
+    <!-- CAMBIAR: recámaras, camas y baños son de muestra. Capacidad y precio son los reales. -->
+    <table class="num">
+      <thead><tr><th scope="col">Personas</th><th scope="col">2</th><th scope="col">4</th><th scope="col">6</th><th scope="col">10</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">La noche</th><td>$1,800</td><td>$2,600</td><td>$3,400</td><td>$5,200</td></tr>
+        <tr><th scope="row">Por persona<span class="corto-no">, si se llena</span></th><td>$900</td><td>$650</td><td>$567</td><td>$520</td></tr>
+        <tr><th scope="row">Recámaras</th><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+        <tr><th scope="row">Camas</th><td>1</td><td>2</td><td>4</td><td>6</td></tr>
+        <tr><th scope="row">Baños</th><td>1</td><td>1</td><td>2</td><td>3</td></tr>
+        <tr><th scope="row">Chimenea</th><td>Sí</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+      </tbody>
+    </table>
+    <div class="todas">
+      <h3>En las cuatro</h3>
+      <!-- CAMBIAR: lista de muestra, deja solo lo que sí tienen -->
+      <ul>
+        <li>Cocina con estufa, refri y trastes</li>
+        <li>Agua caliente</li>
+        <li>Sábanas, cobijas y toallas</li>
+        <li>Asador afuera</li>
+        <li>Lugar para estacionarte</li>
+        <li>Leña para la primera noche</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="perros" id="perros">
+  <!-- CAMBIAR: foto de un perro en el terreno de las cabañas. Vertical, mínimo 1400 px de ancho -->
+  <figure><img src="https://images.unsplash.com/photo-1763202368582-868a46e0308e?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-y=.62&amp;w=1200&amp;h=1500&amp;q=74" srcset="https://images.unsplash.com/photo-1763202368582-868a46e0308e?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-y=.62&amp;w=700&amp;h=875&amp;q=74 700w, https://images.unsplash.com/photo-1763202368582-868a46e0308e?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-y=.62&amp;w=1200&amp;h=1500&amp;q=74 1200w, https://images.unsplash.com/photo-1763202368582-868a46e0308e?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-y=.62&amp;w=1800&amp;h=2250&amp;q=74 1800w, https://images.unsplash.com/photo-1763202368582-868a46e0308e?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-y=.62&amp;w=2600&amp;h=3250&amp;q=74 2600w" sizes="(min-width: 900px) 58vw, 100vw" width="1600" height="2000" alt="Perro blanco con manchas parado en una vereda del bosque, entre neblina" loading="lazy"></figure>
+  <div>
+    <h2>Trae al perro</h2>
+    <p>Lo aceptamos en las cuatro cabañas. Dinos cuántos vienen y de qué tamaño cuando apartes.</p>
+    <!-- CAMBIAR: reglas de muestra. Confirma si cobras extra por perro -->
+    <ul>
+      <li>No se cobra aparte.</li>
+      <li>Trae su cama o cobija y su plato.</li>
+      <li>Afuera, con correa cuando haya otros huéspedes.</li>
+      <li>No se queda solo dentro de la cabaña.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tema cuenta oscuro" id="cuenta">
+  <header>
+    <h2>Haz la cuenta antes de escribir</h2>
+    <p>Sale el total, cuánto se deposita para apartar y el mensaje ya escrito.</p>
+  </header>
+  <form>
+    <div class="campos">
+      <label>¿Cuántos van?
+        <select name="personas"><option value="1">1 persona</option><option value="2" selected>2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option><option value="6">6 personas</option><option value="7">7 personas</option><option value="8">8 personas</option><option value="9">9 personas</option><option value="10">10 personas</option></select>
+      </label>
+      <label>¿Qué día llegan?<input type="date" name="llegada"></label>
+      <label>¿Cuántas noches?
+        <select name="noches"><option value="1">1 noche</option><option value="2" selected>2 noches</option><option value="3">3 noches</option><option value="4">4 noches</option><option value="5">5 noches</option><option value="6">6 noches</option><option value="7">7 noches</option></select>
+      </label>
+    </div>
+    <div class="resultado num">
+      <dl aria-live="polite">
+        <div><dt class="gris">Cabaña</dt><dd id="r-cabana">Para 2 personas, $1,800 la noche</dd></div>
+        <div class="total"><dt class="gris">Total, <span id="r-noches">2 noches</span></dt><dd id="r-total">$3,600</dd></div>
+        <div><dt class="gris">Para apartar, 50%</dt><dd id="r-mitad">$1,800</dd></div>
+        <!-- CAMBIAR: confirma que el resto se paga al llegar -->
+        <div><dt class="gris">Al llegar</dt><dd id="r-resto">$1,800</dd></div>
+      </dl>
+      <!-- CAMBIAR: se tomó como fin de semana la noche del viernes y la del sábado -->
+      <p class="aviso" id="r-aviso" role="status">En viernes o sábado se renta mínimo 2 noches. Escribir no te compromete a nada.</p>
+      <a class="boton" id="r-enlace" href="https://wa.me/523300000000?text=Hola%2C%20quiero%20apartar%20en%20El%20Ocotal.%20Somos%202%2C%20caba%C3%B1a%20para%202%20personas%2C%202%20noches.%20Total%3A%20%243%2C600.">Mandar por WhatsApp</a>
+    </div>
+  </form>
+</section>
+
+<section class="tema" id="apartar">
+  <header><h2>Se aparta con la mitad</h2></header>
+  <!-- CAMBIAR: tiempos de respuesta, forma de pago y entrega de llaves son de muestra. El WhatsApp y el 50% son los reales. -->
+  <ol class="pasos">
+    <li><h3>Mandas tu fecha</h3><p class="gris">Por WhatsApp, con cuántos van. Te decimos si está libre el mismo día.</p></li>
+    <li><h3>Depositas el 50%</h3><p class="gris">Por transferencia. Te mandamos la confirmación escrita con tus fechas, la cabaña y lo que falta por pagar.</p></li>
+    <li><h3>Llegas y pagas el resto</h3><p class="gris">Un día antes te mandamos la ubicación exacta. Te recibimos y te entregamos la llave en la cabaña.</p></li>
+  </ol>
+</section>
+
+<!-- CAMBIAR: foto de un detalle de adentro: la mesa puesta, el café, las cobijas. Horizontal, mínimo 2000 px -->
+<figure class="mesa"><img src="https://images.unsplash.com/photo-1712669912633-99f7b196497e?auto=format&amp;fit=crop&amp;w=1200&amp;h=675&amp;q=74" srcset="https://images.unsplash.com/photo-1712669912633-99f7b196497e?auto=format&amp;fit=crop&amp;w=700&amp;h=394&amp;q=74 700w, https://images.unsplash.com/photo-1712669912633-99f7b196497e?auto=format&amp;fit=crop&amp;w=1200&amp;h=675&amp;q=74 1200w, https://images.unsplash.com/photo-1712669912633-99f7b196497e?auto=format&amp;fit=crop&amp;w=1800&amp;h=1012&amp;q=74 1800w, https://images.unsplash.com/photo-1712669912633-99f7b196497e?auto=format&amp;fit=crop&amp;w=2600&amp;h=1462&amp;q=74 2600w" sizes="(min-width: 900px) 100vw, 115vw" width="1920" height="1080" alt="Mesa de madera con tetera, tazas y un libro abierto frente a un sillón de piel" loading="lazy"></figure>
+
+<section class="tema llegar" id="llegar">
+  <div>
+    <h2>A unas dos horas de Guadalajara</h2>
+    <p>Mazamitla está en la Sierra del Tigre, a unos 2,200 metros de altura. Por eso hay pinos, y por eso en la noche se antoja la chimenea aunque sea verano.</p>
+    <dl>
+      <!-- CAMBIAR: escribe la dirección o el kilómetro y pon el enlace de tu ubicación en Google Maps -->
+      <div><dt>Dónde</dt><dd>Mazamitla, Jalisco. <a href="https://www.google.com/maps/search/?api=1&amp;query=Mazamitla%2C%20Jalisco">Ver en el mapa</a></dd></div>
+      <div><dt>En coche</dt><dd>Unos 125 km desde Guadalajara, cerca de 2 horas.</dd></div>
+      <div><dt>En autobús</dt><dd>De 2 a 2 horas y media desde la Central Nueva de Guadalajara.</dd></div>
+      <div><dt>Qué hacer</dt><dd>La cascada El Salto, de 35 metros, a pie o a caballo. Y el centro del pueblo, que es Pueblo Mágico.</dd></div>
+    </dl>
+  </div>
+  <!-- CAMBIAR: foto del camino o del bosque alrededor de las cabañas. Vertical, mínimo 1200 px de ancho -->
+  <figure><img src="https://images.unsplash.com/photo-1768846317240-1f14abd59513?auto=format&amp;fit=crop&amp;w=1200&amp;h=1600&amp;q=74" srcset="https://images.unsplash.com/photo-1768846317240-1f14abd59513?auto=format&amp;fit=crop&amp;w=600&amp;h=800&amp;q=74 600w, https://images.unsplash.com/photo-1768846317240-1f14abd59513?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=74 900w, https://images.unsplash.com/photo-1768846317240-1f14abd59513?auto=format&amp;fit=crop&amp;w=1400&amp;h=1867&amp;q=74 1400w" sizes="(min-width: 900px) 33vw, 92vw" width="1200" height="1600" alt="Cabaña pequeña al pie de pinos muy altos con luz de tarde" loading="lazy"></figure>
+</section>
+
+<section class="tema dudas" id="dudas">
+  <header><h2>Lo que conviene saber antes</h2></header>
+  <div>
+    <!-- CAMBIAR: todas las respuestas de esta sección son de muestra, revísalas una por una -->
+    <details open><summary>¿Puedo quedarme una sola noche?</summary><p>Sí, de domingo a jueves. Si tu estancia toca viernes o sábado, el mínimo son 2 noches.</p></details>
+    <details><summary>¿Qué pasa si tengo que cancelar?</summary><p>Si avisas con 7 días o más, te devolvemos el anticipo completo. Con menos días no se devuelve, pero puedes cambiar la fecha una vez.</p></details>
+    <details><summary>¿A qué hora se entra y se sale?</summary><p>Entras desde las 3 de la tarde y sales a las 12 del día. Si vas a llegar de noche, avísanos para esperarte.</p></details>
+    <details><summary>¿Pueden ir más personas de las que caben?</summary><p>No. Cada cabaña es para el número que dice. Si son más de 10, pueden rentar dos cabañas y quedar cerca.</p></details>
+    <details><summary>¿Hay señal de celular e internet?</summary><p>La señal es débil entre los pinos. Hay wifi en las cabañas, suficiente para mensajes.</p></details>
+    <details><summary>¿Qué llevo?</summary><p>Ropa abrigadora, zapatos para caminar y lo que vayan a cocinar. En el pueblo hay tiendas y mercado.</p></details>
+  </div>
+</section>
+
+<div class="fija num"><span>Desde $1,800<br>la noche</span><a class="boton" href="https://wa.me/523300000000?text=Hola%2C%20quiero%20apartar%20una%20caba%C3%B1a%20en%20El%20Ocotal.%20Somos%20__%20personas%20y%20llegamos%20el%20__.">Apartar por WhatsApp</a></div>
+</div>
+</main>
+
+<footer class="pie oscuro">
+  <div class="cierre">
+    <h2>Dinos cuántos van y qué día llegan</h2>
+    <a class="boton" href="https://wa.me/523300000000?text=Hola%2C%20quiero%20apartar%20una%20caba%C3%B1a%20en%20El%20Ocotal.%20Somos%20__%20personas%20y%20llegamos%20el%20__.">Apartar por WhatsApp</a>
+  </div>
+  <div class="columnas">
+    <div><h2>Cabañas El Ocotal</h2><p>Cuatro cabañas con chimenea en el bosque de Mazamitla, Jalisco.</p></div>
+    <!-- CAMBIAR: teléfono, horario y redes -->
+    <div><h2>Contacto</h2><p>WhatsApp <a href="https://wa.me/523300000000?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20las%20caba%C3%B1as%20El%20Ocotal.">33 0000 0000</a><br>Contestamos de 9 a 21 h, todos los días</p></div>
+    <!-- CAMBIAR: horarios y cancelación de muestra -->
+    <div><h2>Condiciones</h2><p>Se aparta con el 50%. Fin de semana, mínimo 2 noches. Entrada 15:00, salida 12:00. Cancelación sin costo con 7 días de aviso.</p></div>
+    <div><h2>En esta página</h2><ul><li><a href="#cabanas">Cabañas</a></li><li><a href="#trae">Qué trae</a></li><li><a href="#cuenta">Cuánto sale</a></li><li><a href="#llegar">Cómo llegar</a></li><li><a href="#dudas">Dudas</a></li></ul></div>
+  </div>
+  <p class="creditos">Negocio ficticio, página de muestra. Fotos en Unsplash: <a href="https://unsplash.com/@tatianarudneva">Tatiana Rudneva</a>, <a href="https://unsplash.com/@claybanks">Clay Banks</a>, <a href="https://unsplash.com/@visuallaurence">Visual Laurence</a>, <a href="https://unsplash.com/@tanyabarrow">T (@tanyabarrow)</a> y <a href="https://unsplash.com/@abduzeedo">Fabio Sasso</a>.</p>
+</footer>
+
+<script>
+const menu = document.getElementById('secciones'), enlaces = [...menu.querySelectorAll('a')];
+enlaces.forEach(a => a.addEventListener('click', () => menu.matches(':popover-open') && menu.hidePopover()));
+const mira = new IntersectionObserver(v => v.forEach(x => x.isIntersecting &&
+  enlaces.forEach(a => a.toggleAttribute('data-aqui', a.hash === '#' + x.target.id))), { rootMargin: '-45% 0% -54%' });
+enlaces.forEach(a => mira.observe(document.querySelector(a.hash)));
+
+// CAMBIAR: si cambia un precio, cámbialo aquí también
+const PRECIOS = { 2: 1800, 4: 2600, 6: 3400, 10: 5200 };
+function calcular(personas, noches, llegada) {
+  const cabana = [2, 4, 6, 10].find(n => n >= personas);
+  const dia = llegada ? new Date(llegada + 'T12:00').getDay() : -1;
+  const ajustada = noches === 1 && (dia === 5 || dia === 6);
+  if (ajustada) noches = 2;
+  const total = PRECIOS[cabana] * noches;
+  return { cabana, noches, ajustada, total, mitad: total / 2 };
+}
+console.assert(calcular(3, 2, '').total === 5200 && calcular(2, 1, '2027-01-01').noches === 2 && calcular(2, 1, '2027-01-03').noches === 1 && calcular(10, 3, '').mitad === 7800, 'La cuenta no sale');
+
+const forma = document.querySelector('.cuenta form'), pon = (id, t) => document.getElementById(id).textContent = t;
+const pesos = n => '$' + n.toLocaleString('es-MX'), avisoBase = document.getElementById('r-aviso').textContent;
+const hoy = new Date(); forma.llegada.min = new Date(hoy - hoy.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+function mostrar() {
+  const personas = +forma.personas.value, llegada = forma.llegada.value, r = calcular(personas, +forma.noches.value, llegada);
+  const noches = r.noches === 1 ? '1 noche' : r.noches + ' noches';
+  const fecha = llegada && new Date(llegada + 'T12:00').toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  pon('r-cabana', `Para ${r.cabana} personas, ${pesos(PRECIOS[r.cabana])} la noche`);
+  pon('r-noches', noches); pon('r-total', pesos(r.total)); pon('r-mitad', pesos(r.mitad)); pon('r-resto', pesos(r.mitad));
+  pon('r-aviso', r.ajustada ? 'Ese día es fin de semana, así que la cuenta sale con el mínimo de 2 noches.' : avisoBase);
+  document.getElementById('r-enlace').href = 'https://wa.me/523300000000?text=' + encodeURIComponent(
+    `Hola, quiero apartar en El Ocotal.\n${personas === 1 ? 'Va 1 persona' : 'Somos ' + personas}, cabaña para ${r.cabana} personas\n${fecha ? 'Llegada: ' + fecha + '\n' : ''}${noches}\nTotal: ${pesos(r.total)}, anticipo: ${pesos(r.mitad)}\n¿Está libre?`);
+}
+forma.addEventListener('input', mostrar);
+forma.addEventListener('submit', e => e.preventDefault());
+mostrar();
+</script>
+</body>
+</html>

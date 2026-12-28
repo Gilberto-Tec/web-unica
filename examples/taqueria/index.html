@@ -20,7 +20,7 @@
   --orilla: clamp(1.25rem, 4vw, 4rem);
 }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; -webkit-text-size-adjust: 100%; }
 body { background: var(--fondo); color: var(--tinta); font: 400 var(--t-2)/1.5 Archivo, sans-serif; -webkit-font-smoothing: antialiased; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
 a { color: inherit; text-underline-offset: .28em; text-decoration-thickness: 1px; }
@@ -30,12 +30,19 @@ h1, h2 { font-weight: 500; font-stretch: 112%; letter-spacing: -.03em; line-heig
 h2 { font-size: var(--t-4); }
 .gris { color: var(--gris); }
 
-.barra { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: .75rem var(--orilla); }
-.barra a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-.barra a:hover { text-decoration: underline; }
-.marca { font-weight: 600; font-stretch: 112%; letter-spacing: -.01em; }
-.barra nav { display: flex; gap: var(--e3); }
-.barra nav a:first-child { display: none; }
+.barra { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; gap: 1.6rem; min-height: 60px; padding: 0 var(--orilla); background: var(--fondo); }
+.marca { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-stretch: 112%; letter-spacing: -.01em; text-decoration: none; }
+.barra nav[popover] { position: fixed; inset: 60px 0 auto; width: 100%; max-width: none; margin: 0; border: 0; padding: .5rem var(--orilla) 2rem; background: #1d1511; color: var(--tinta); }
+.barra nav::backdrop { background: #0000008c; }
+.barra nav a { display: flex; align-items: center; min-height: 54px; font-size: var(--t-3); text-decoration: none; }
+.abrir { min-height: 44px; margin-left: auto; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; cursor: pointer; }
+@media (min-width: 900px) {
+  .abrir { display: none; }
+  .barra nav[popover] { position: static; display: flex; gap: 1.6rem; width: auto; margin-left: auto; padding: 0; background: none; color: inherit; }
+  .barra nav a { min-height: 44px; font-size: 1rem; }
+  .barra nav a[data-aqui] { text-decoration: underline; text-decoration-thickness: 2px; }
+}
+@media (hover: hover) { .barra nav a:hover { text-decoration: underline; } }
 
 .boton { display: inline-flex; align-items: center; min-height: 50px; padding: 0 1.5rem; background: var(--acento); color: #110c09; font-weight: 600; text-decoration: none; border-radius: 2px; transition: background .15s; }
 @media (hover: hover) { .boton:hover { background: #f4ece4; } }
@@ -101,17 +108,59 @@ dl div { display: flex; justify-content: space-between; gap: 1.5rem; padding: .9
 dt { color: var(--gris); }
 dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e2) var(--e4); padding: var(--e3) var(--orilla); border-top: 1px solid var(--linea); font-size: var(--t-1); color: var(--gris); }
+
+/* El resto de la casa */
+.hechura { padding: 0 var(--orilla) var(--e6); }
+.hechura-fotos { display: grid; gap: .75rem; margin: 0 calc(-1 * var(--orilla)) var(--e4); }
+.hechura-fotos figure { height: 66vw; }
+.horas { list-style: none; padding: 0; display: grid; gap: var(--e3); margin-top: var(--e4); }
+.horas li { padding-top: 1rem; border-top: 1px solid var(--linea); }
+.horas b { display: block; font-size: var(--t-3); font-weight: 500; letter-spacing: -.015em; }
+.horas p { margin-top: .4rem; max-width: 36ch; color: var(--gris); }
+
+.salsas { position: relative; background: #17171a; }
+.salsas figure { height: 78vw; }
+.salsas img { object-position: 0 50%; }
+.salsas-texto { padding: var(--e4) var(--orilla) var(--e5); }
+.salsas dl { margin-bottom: 0; }
+.salsas dl div { display: block; }
+.salsas dt { color: var(--tinta); font-size: var(--t-3); font-weight: 500; }
+.salsas dd { margin-top: .2rem; text-align: left; color: #b9aca1; }
+
+.fiesta { display: grid; background: var(--acento); color: #110c09; }
+.fiesta figure { height: 60vw; }
+.fiesta-texto { padding: var(--e4) var(--orilla) var(--e5); }
+.fiesta-texto > p { margin-top: var(--e2); max-width: 44ch; }
+.fiesta label { display: flex; justify-content: space-between; align-items: baseline; margin-top: var(--e4); }
+.fiesta input { width: 100%; height: 44px; margin: 0; accent-color: #110c09; cursor: pointer; }
+.fiesta .cuenta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.25rem; margin-top: var(--e2); padding-top: 1.25rem; border-top: 1px solid #110c0966; font-variant-numeric: tabular-nums; }
+.fiesta output b { display: block; font-size: var(--t-5); font-weight: 500; font-stretch: 112%; letter-spacing: -.04em; line-height: 1; }
+.fiesta .boton { background: #110c09; color: var(--tinta); }
+
+.dudas { padding: var(--e6) var(--orilla); }
+.dudas > div { margin-top: var(--e4); }
+details { border-top: 1px solid var(--linea); }
+details:last-of-type { border-bottom: 1px solid var(--linea); }
+summary { display: flex; justify-content: space-between; gap: 1.5rem; min-height: 52px; padding: 1.05rem 0; cursor: pointer; list-style: none; font-size: var(--t-3); line-height: 1.3; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--gris); }
+details[open] summary::after { content: "–"; }
+details p { padding-bottom: 1.4rem; color: var(--gris); max-width: 54ch; }
+
+footer { display: grid; gap: var(--e3) 4vw; padding: var(--e5) var(--orilla) var(--e3); border-top: 1px solid var(--linea); color: var(--gris); }
+footer b { font-size: var(--t-3); font-weight: 500; font-stretch: 112%; letter-spacing: -.02em; color: var(--tinta); }
+footer div p { margin-top: .5rem; max-width: 34ch; }
+footer nav a, footer div a { display: flex; align-items: center; min-height: 44px; width: fit-content; }
+.creditos { grid-column: 1 / -1; padding-top: var(--e3); border-top: 1px solid var(--linea); font-size: var(--t-1); }
 
 .ancho { display: none; white-space: pre; }
 .boton[hidden] { display: none; }
 @media (min-width: 560px) { .ancho { display: inline; } .hora, thead th:nth-child(2) { display: table-cell; } tbody .hora-movil { display: none; } }
 @media (min-width: 860px) {
-  .barra nav a:first-child { display: inline-flex; }
   .portada { justify-content: center; }
   .portada figure { inset: 0 0 0 30%; }
   .portada figure img { object-position: 0 28%; }
-  .portada figure::after { background: linear-gradient(90deg, #110c09, #110c0900 26%), linear-gradient(#110c0999, #110c0900 18%); }
+  .portada figure::after { background: linear-gradient(90deg, #110c09, #110c0900 26%), linear-gradient(#110c09e6, #110c0900 24%); }
   .portada-texto { align-self: stretch; margin-top: auto; padding-bottom: var(--e4); }
   .portada h1 { max-width: 8.2em; }
   .menu { display: grid; grid-template-columns: 5fr 7fr; gap: 0 6vw; padding-left: 0; }
@@ -120,14 +169,38 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: va
   .visita { grid-template-columns: 7fr 5fr; }
   .visita figure { height: auto; min-height: 88svh; }
   .visita-datos { align-self: end; }
+  .barra .marca { margin-right: auto; }
+  .hechura-fotos { grid-template-columns: 7fr 5fr; }
+  .hechura-fotos figure { height: 72svh; }
+  .hechura-fotos figure + figure { height: 54svh; align-self: end; }
+  .hechura h2 { max-width: 14em; }
+  .horas { grid-template-columns: repeat(4, 1fr); gap: 2.5vw; }
+  .salsas { min-height: 92svh; display: grid; align-items: center; }
+  .salsas figure { position: absolute; inset: 0; height: auto; }
+  .salsas-texto { position: relative; width: 42vw; margin-left: auto; }
+  .fiesta { grid-template-columns: 7fr 5fr; }
+  .fiesta figure { height: auto; order: 2; }
+  .fiesta-texto { padding: var(--e5) 6vw var(--e5) var(--orilla); }
+  .dudas { display: grid; grid-template-columns: 4fr 8fr; }
+  .dudas > div { margin-top: .4rem; }
+  footer { grid-template-columns: 5fr 3fr 4fr; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow: clip; transition: height .3s cubic-bezier(.23, 1, .32, 1), content-visibility .3s allow-discrete; }
+  details[open]::details-content { height: auto; }
   /* El corte: la foto se abre en diagonal, siguiendo el cuchillo */
   .portada figure { animation: cortar 1.1s cubic-bezier(.77, 0, .175, 1) both; }
   .portada figure img { animation: asentar 2s cubic-bezier(.16, 1, .3, 1) both; }
   @keyframes cortar { from { clip-path: polygon(0 0, 0 0, -45% 100%, -45% 100%); } to { clip-path: polygon(0 0, 145% 0, 100% 100%, -45% 100%); } }
   @keyframes asentar { from { transform: scale(1.08); } }
   @supports (animation-timeline: view()) {
+    .barra { background: none; animation: tapar linear both; animation-timeline: scroll(); animation-range: 30svh 80svh; }
+    @keyframes tapar { from { background: #110c0900; } to { background: var(--fondo); } }
+    /* Las brasas se avivan al pasar */
+    .hechura-fotos figure { overflow: clip; }
+    .hechura-fotos figure:first-child img { animation: avivar linear both; animation-timeline: view(); }
+    @keyframes avivar { from { transform: scale(1.18); opacity: .45; } 55%, to { transform: none; opacity: 1; } }
     .sangre { overflow: clip; }   /* con hidden la animación no avanza */
     .sangre img { animation: alejar linear both; animation-timeline: view(); }
     @keyframes alejar { from { transform: scale(1.3); } to { transform: none; } }
@@ -139,7 +212,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: va
 <body>
 <header class="barra">
   <a class="marca" href="#inicio">La Última Vuelta</a>
-  <nav aria-label="Principal"><a href="#menu">Menú</a><a href="#visita">Cómo llegar</a></nav>
+  <nav id="secciones" popover aria-label="Secciones"><a href="#menu">Tacos y precios</a><a href="#hechura">Cómo se hace</a><a href="#salsas">Salsas</a><a href="#eventos">Eventos</a><a href="#dudas">Dudas</a><a href="#visita">Cómo llegar</a></nav>
+  <button class="abrir" type="button" popovertarget="secciones">Menú</button>
 </header>
 
 <main id="inicio">
@@ -182,6 +256,66 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: va
     <p>La carne se adoba un día antes y se monta a las seis. <span class="gris">Son cuarenta kilos. No guardamos para mañana ni montamos otro: cuando el cuchillo toca el fierro, bajamos la cortina.</span></p>
   </section>
 
+  <section class="hechura" id="hechura" aria-labelledby="t-hechura">
+    <div class="hechura-fotos">
+      <!-- CAMBIAR: foto del fuego o de la plancha, horizontal -->
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1589854880846-842b8fe2ba4b?auto=format&fit=crop&w=1600&h=1067&q=70" srcset="https://images.unsplash.com/photo-1589854880846-842b8fe2ba4b?auto=format&fit=crop&w=600&h=400&q=70 600w, https://images.unsplash.com/photo-1589854880846-842b8fe2ba4b?auto=format&fit=crop&w=1000&h=667&q=70 1000w, https://images.unsplash.com/photo-1589854880846-842b8fe2ba4b?auto=format&fit=crop&w=1600&h=1067&q=70 1600w" sizes="(min-width: 860px) 58vw, 100vw" width="1600" height="1067" alt="Carbón encendido visto de cerca"></figure>
+      <!-- CAMBIAR: foto de tus tortillas, horizontal -->
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1693193433392-da83457dff20?auto=format&fit=crop&w=1600&h=1067&q=70" srcset="https://images.unsplash.com/photo-1693193433392-da83457dff20?auto=format&fit=crop&w=600&h=400&q=70 600w, https://images.unsplash.com/photo-1693193433392-da83457dff20?auto=format&fit=crop&w=1000&h=667&q=70 1000w, https://images.unsplash.com/photo-1693193433392-da83457dff20?auto=format&fit=crop&w=1600&h=1067&q=70 1600w" sizes="(min-width: 860px) 42vw, 100vw" width="1600" height="1067" alt="Tortillas de maíz recién hechas sobre una servilleta de tela"></figure>
+    </div>
+    <h2 id="t-hechura">Empezamos a cocinar para mañana cuando tú ya te fuiste.</h2>
+    <!-- CAMBIAR: tu receta y tus horas -->
+    <ol class="horas">
+      <li><b>Una noche antes</b><p>Pierna de cerdo en láminas, con chile guajillo, achiote, vinagre y piña. Descansa catorce horas en frío.</p></li>
+      <li><b>4 de la tarde</b><p>Se prende el carbón para las papas y se cuecen los frijoles con tocino y cilantro.</p></li>
+      <li><b>6 de la tarde</b><p>Se monta el trompo, capa por capa. La cebolla va abajo, para que reciba la grasa.</p></li>
+      <li><b>7 de la noche</b><p>Sale el primer taco. La tortilla llega de la tortillería de la esquina cada hora.</p></li>
+    </ol>
+  </section>
+
+  <section class="salsas" id="salsas" aria-labelledby="t-salsas">
+    <!-- CAMBIAR: foto de tus salsas o ingredientes; en escritorio el texto va del lado derecho -->
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1704680402763-13049a682a71?auto=format&fit=crop&w=2200&h=1467&q=70" srcset="https://images.unsplash.com/photo-1704680402763-13049a682a71?auto=format&fit=crop&w=600&h=400&q=70 600w, https://images.unsplash.com/photo-1704680402763-13049a682a71?auto=format&fit=crop&w=1000&h=667&q=70 1000w, https://images.unsplash.com/photo-1704680402763-13049a682a71?auto=format&fit=crop&w=1600&h=1067&q=70 1600w, https://images.unsplash.com/photo-1704680402763-13049a682a71?auto=format&fit=crop&w=2200&h=1467&q=70 2200w" sizes="100vw" width="2200" height="1467" alt="Limones verdes partidos en un plato oscuro, junto a un exprimidor de madera"></figure>
+    <div class="salsas-texto">
+      <h2 id="t-salsas">Cuatro salsas, de menos a más.</h2>
+      <!-- CAMBIAR: tus salsas -->
+      <dl>
+        <div><dt>Aguacate</dt><dd>Con tomatillo y leche. La que piden los niños.</dd></div>
+        <div><dt>Verde cruda</dt><dd>Tomatillo, serrano y mucho cilantro. Pica al principio y se va.</dd></div>
+        <div><dt>Roja asada</dt><dd>Jitomate, morita y ajo quemado en el comal.</dd></div>
+        <div><dt>Árbol en aceite</dt><dd>Media cucharadita alcanza. En serio.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="fiesta" id="eventos" aria-labelledby="t-fiesta">
+    <!-- CAMBIAR: foto de un evento que hayas atendido -->
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1688684593180-9d34dc5ce20b?auto=format&fit=crop&w=1600&h=1600&q=70" srcset="https://images.unsplash.com/photo-1688684593180-9d34dc5ce20b?auto=format&fit=crop&w=600&h=600&q=70 600w, https://images.unsplash.com/photo-1688684593180-9d34dc5ce20b?auto=format&fit=crop&w=1000&h=1000&q=70 1000w, https://images.unsplash.com/photo-1688684593180-9d34dc5ce20b?auto=format&fit=crop&w=1600&h=1600&q=70 1600w" sizes="(min-width: 860px) 42vw, 100vw" width="1600" height="1600" alt="Patio de noche con focos colgados entre los árboles y una mesa puesta"></figure>
+    <div class="fiesta-texto">
+      <h2 id="t-fiesta">También vamos a tu patio.</h2>
+      <p>Llevamos trompo, plancha, taquero, tortillas, salsas y platos. Servimos tres horas y nos llevamos la basura.</p>
+      <label for="invitados">Invitados <output id="cuantos-son" for="invitados">60</output></label>
+      <input type="range" id="invitados" min="30" max="200" step="5" value="60">
+      <div class="cuenta">
+        <output for="invitados"><b id="precio-fiesta">$8,700</b>$145 por persona, con todo incluido</output><!-- CAMBIAR: precio por persona, también en el script -->
+        <a class="boton" id="apartar" href="https://wa.me/528100000000?text=Hola%2C%20quiero%20tacos%20para%20un%20evento%20de%2060%20personas.">Preguntar por mi fecha</a><!-- CAMBIAR: teléfono -->
+      </div>
+    </div>
+  </section>
+
+  <section class="dudas" id="dudas" aria-labelledby="t-dudas">
+    <h2 id="t-dudas">Lo que nos preguntan en la barra</h2>
+    <!-- CAMBIAR: confirma cada respuesta -->
+    <div>
+      <details open><summary>¿Y si llego y ya se acabó el trompo?</summary><p>Te hacemos quesadillas y frijoles mientras haya. Si vienes de lejos, mándanos mensaje antes de salir y te decimos cuánto queda.</p></details>
+      <details><summary>¿Tienen algo sin carne?</summary><p>Quesadillas y papa asada con mantequilla y queso. No están en el menú, pídelas en la barra.</p></details>
+      <details><summary>¿Apartan mesa?</summary><p>No. Son nueve mesas y se van desocupando rápido; la espera de un sábado a las nueve anda en veinte minutos.</p></details>
+      <details><summary>¿Mandan a domicilio?</summary><p>Por ahora solo recoges. Pide por WhatsApp y te decimos a qué hora está listo.</p></details>
+      <details><summary>¿Con cuánto tiempo aparto un evento?</summary><p>Dos semanas entre semana y un mes para sábados. Se aparta con la mitad.</p></details>
+      <details><summary>¿Hay dónde estacionarse?</summary><p>En la calle, y hay un estacionamiento a media cuadra que cierra a la una.</p></details>
+    </div>
+  </section>
+
   <section class="visita" id="visita" aria-labelledby="t-visita">
     <!-- CAMBIAR: foto propia -->
     <figure><img loading="lazy" src="https://images.unsplash.com/photo-1687918154068-618fc795f62b?auto=format&fit=crop&w=1600&q=75" width="1600" height="1030" alt="Interior de un local con luz cálida, mesas con sillas claras y refrigeradores de refresco encendidos"></figure>
@@ -205,10 +339,21 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: va
 </aside>
 
 <footer>
-  <span>La Última Vuelta. Negocio ficticio, página de muestra.</span>
-  <span>Fotos en Unsplash: <a href="https://unsplash.com/@francis_ledger">francis_ledger</a>, <a href="https://unsplash.com/@thisisnando">thisisnando</a>, <a href="https://unsplash.com/@angelicahasbon">angelicahasbon</a>, <a href="https://unsplash.com/@adriccihc">adriccihc</a></span>
+  <div><b>La Última Vuelta</b><p>Tacos de trompo en Mitras Centro, Monterrey. Abrimos a las 7 pm y cerramos cuando se acaba.</p></div>
+  <nav aria-label="Pie de página"><a href="#menu">Tacos y precios</a><a href="#hechura">Cómo se hace</a><a href="#eventos">Eventos</a><a href="#dudas">Dudas</a></nav>
+  <!-- CAMBIAR: teléfono y redes -->
+  <div><a href="tel:+528100000000">81 0000 0000</a><a href="https://wa.me/528100000000?text=Hola%2C%20tengo%20una%20duda.">WhatsApp</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Mitras%20Centro%2C%20Monterrey">Calle de muestra 210</a></div>
+  <p class="creditos">Negocio ficticio, página de muestra. Fotos en Unsplash: <a href="https://unsplash.com/@francis_ledger">francis_ledger</a>, <a href="https://unsplash.com/@thisisnando">thisisnando</a>, <a href="https://unsplash.com/@angelicahasbon">angelicahasbon</a>, <a href="https://unsplash.com/@adriccihc">adriccihc</a>, <a href="https://unsplash.com/@ben_mcleod">ben_mcleod</a>, <a href="https://unsplash.com/@mklibrary">mklibrary</a>, <a href="https://unsplash.com/@kairika">kairika</a></p>
 </footer>
 <script>
+// El menú: se cierra al escoger y marca la sección que se está leyendo
+{
+  const menu = document.getElementById('secciones'), enlaces = [...menu.querySelectorAll('a')];
+  enlaces.forEach(a => a.addEventListener('click', () => menu.matches(':popover-open') && menu.hidePopover()));
+  const mira = new IntersectionObserver(v => v.forEach(x => x.isIntersecting &&
+    enlaces.forEach(a => a.toggleAttribute('data-aqui', a.hash === '#' + x.target.id))), { rootMargin: '-45% 0% -54%' });
+  enlaces.forEach(a => { const s = a.hash && document.getElementById(a.hash.slice(1)); if (s) mira.observe(s); });
+}
 const $ = id => document.getElementById(id), filas = [...document.querySelectorAll('tbody tr')], lleva = {};
 const reloj = m => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m >= 1440 ? 'am' : 'pm'}`;
 function pintar() {
@@ -241,6 +386,14 @@ filas.forEach(f => f.addEventListener('click', e => {
   pintar();
 }));
 pintar();
+
+const POR_PERSONA = 145; // CAMBIAR: precio por invitado
+$('invitados').addEventListener('input', e => {
+  const n = Number(e.target.value);
+  $('cuantos-son').textContent = n;
+  $('precio-fiesta').textContent = '$' + (n * POR_PERSONA).toLocaleString('es-MX');
+  $('apartar').href = 'https://wa.me/528100000000?text=' + encodeURIComponent(`Hola, quiero tacos para un evento de ${n} personas.`);
+});
 </script>
 </body>
 </html>

@@ -29,7 +29,7 @@ La trampa más común al intentar "tener personalidad". Prohibido por defecto:
 
 Lo que sale cuando se pide "tipo Apple" sin mirar a Apple:
 
-- Fondo crema + serif elegante + acento terracota.
+- Fondo crema + serif elegante + acento terracota, los tres juntos. Una romana sobre blanco apenas teñido, con el color de la foto, sí se vale.
 - Casi negro + un acento neón o ámbar + letra monoespaciada.
 - Etiquetita en mayúsculas espaciadas arriba de cada título.
 - Secciones numeradas 01, 02, 03 cuando el orden no importa.
@@ -52,8 +52,9 @@ Lo de las tres listas solo se vale si la persona lo pide con esas palabras.
 4. Carga ligera: sin librerías si CSS o 40 líneas de JS alcanzan.
 5. Diseñada primero para celular.
 
-## Tres pruebas rápidas
+## Cuatro pruebas rápidas
 
 - **Quitar:** borra un elemento de cada sección. Si nada se pierde, sobraba.
+- **Media página:** tapa la portada. Si lo de abajo parece de otro sitio o son bloques de foto y texto alternados, falta diseño.
 - **Cambio de giro:** pon el nombre de otro negocio. Si sigue funcionando, faltan foto y datos propios.
 - **Misma carpeta:** pon tu captura junto a las 3 referencias. ¿Cuál es la que no pertenece, y por qué?

@@ -19,7 +19,7 @@
   --orilla: clamp(1.25rem, 4vw, 4rem); --r: 10px;
 }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
 body { background: var(--papel); color: var(--tinta); font: 400 var(--t-2)/1.5 "Geist", sans-serif; -webkit-font-smoothing: antialiased; }
 h1, h2 { font-weight: 500; letter-spacing: -.035em; line-height: 1.06; text-wrap: balance; }
 h2 { font-size: var(--t-4); }
@@ -32,10 +32,20 @@ a { color: inherit; text-underline-offset: .28em; text-decoration-thickness: 1px
 .boton { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.35rem; border-radius: var(--r); background: var(--hoja); color: var(--tinta); font-weight: 500; text-decoration: none; transition: background .15s; }
 .boton.lleno { background: var(--verde); color: #fff; }
 
+.barra { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 1.6rem; min-height: 64px; padding: 0 var(--orilla); background: var(--verde); color: #fff; }
+.barra .marca { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; font-weight: 600; font-size: var(--t-3); letter-spacing: -.02em; text-decoration: none; }
+.barra nav[popover] { position: fixed; inset: 64px 0 auto; width: 100%; max-width: none; margin: 0; border: 0; padding: .5rem var(--orilla) 2rem; background: var(--verde); color: #fff; }
+.barra nav::backdrop { background: #0000008c; }
+.barra nav a { display: flex; align-items: center; min-height: 54px; font-size: var(--t-3); text-decoration: none; }
+.abrir { min-height: 44px; margin-left: auto; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; cursor: pointer; }
+@media (min-width: 900px) {
+  .abrir { display: none; }
+  .barra nav[popover] { position: static; display: flex; gap: 1.6rem; width: auto; margin-left: auto; padding: 0; background: none; color: inherit; }
+  .barra nav a { min-height: 44px; font-size: 1rem; }
+  .barra nav a[data-aqui] { text-decoration: underline; text-decoration-thickness: 2px; }
+}
+@media (hover: hover) { .barra nav a:hover { text-decoration: underline; } }
 .portada { background: var(--verde); color: #fff; padding: 0 var(--orilla); }
-header { display: flex; justify-content: space-between; align-items: center; min-height: 72px; }
-header b { font-weight: 600; font-size: var(--t-3); letter-spacing: -.02em; }
-header a { display: inline-flex; align-items: center; min-height: 44px; }
 .dicho { padding: var(--e4) 0 var(--e4); }
 h1 { font-size: var(--t-5); max-width: 13em; }
 .dicho p { margin: var(--e2) 0 var(--e3); font-size: var(--t-3); color: var(--claro); max-width: 36em; text-wrap: pretty; }
@@ -80,7 +90,52 @@ mark { color: inherit; background: #cfe6da; }
 .precio .boton { margin-top: var(--e3); }
 .necesita { margin-top: var(--e5); }
 .necesita li { padding: 1rem 0; border-top: 1px solid var(--linea); max-width: 60ch; }
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 3rem; padding: var(--e3) var(--orilla); border-top: 1px solid var(--linea); font-size: var(--t-1); color: var(--gris); }
+/* Cómo funciona: los archivos entran y sale el resultado */
+.como > p { margin-top: var(--e2); max-width: 44ch; color: var(--gris); }
+.como ol { list-style: none; padding: 0; margin-top: var(--e4); }
+.como li { display: grid; gap: 1rem 4vw; padding: 1.5rem 0; border-top: 1px solid var(--linea); }
+.como h3 { font-size: var(--t-3); font-weight: 500; letter-spacing: -.015em; }
+.como li > div:first-child p { margin-top: .3rem; max-width: 44ch; color: var(--gris); }
+.archivo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .9rem 1.1rem; background: var(--hoja); border-radius: var(--r); font-variant-numeric: tabular-nums; }
+.archivo span { color: var(--gris); text-align: right; }
+.archivo.listo { background: var(--verde); color: #fff; }
+.archivo.listo span { color: #fff; font-weight: 600; }
+
+.calculo { background: var(--verde); color: #fff; }
+.calculo label { display: flex; justify-content: space-between; align-items: baseline; margin-top: var(--e4); font-variant-numeric: tabular-nums; }
+.calculo input { width: 100%; height: 48px; margin: 0; accent-color: #fff; cursor: pointer; }
+.calculo output b { font-weight: 500; font-size: var(--t-3); }
+.calculo .sale { display: block; margin-top: var(--e2); font-size: clamp(3.25rem, 2rem + 6vw, 7rem); font-weight: 500; letter-spacing: -.055em; line-height: 1; font-variant-numeric: tabular-nums; }
+.calculo p { margin-top: var(--e2); max-width: 46ch; color: var(--claro); }
+
+.giros { padding: 0; background: var(--hoja); }
+.giros figure { height: 104vw; }
+.giros img, .local img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.giros > div { padding: var(--e5) var(--orilla); }
+.giros dl { margin-top: var(--e4); }
+.giros dl div { padding: 1.1rem 0; border-top: 1px solid var(--linea); }
+.giros dt { font-weight: 500; font-size: var(--t-3); letter-spacing: -.015em; }
+.giros dd { margin-top: .2rem; color: var(--gris); max-width: 48ch; }
+
+.seguro ul { margin-top: var(--e3); }
+.seguro li { padding: .9rem 0; border-top: 1px solid var(--linea); max-width: 44ch; }
+.seguro h3 { margin-top: var(--e4); font-size: var(--t-3); font-weight: 500; letter-spacing: -.015em; }
+
+.local { padding: 0; height: 74svh; }
+.dudas > div { margin-top: var(--e4); }
+details { border-top: 1px solid var(--linea); }
+details:last-of-type { border-bottom: 1px solid var(--linea); }
+summary { display: flex; justify-content: space-between; gap: 1.5rem; min-height: 52px; padding: 1.05rem 0; cursor: pointer; list-style: none; font-size: var(--t-3); line-height: 1.3; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--gris); }
+details[open] summary::after { content: "–"; }
+details p { padding-bottom: 1.4rem; color: var(--gris); max-width: 54ch; }
+footer { display: grid; gap: var(--e3) 4vw; padding: var(--e5) var(--orilla) var(--e3); border-top: 1px solid var(--linea); color: var(--gris); }
+footer b { font-size: var(--t-3); font-weight: 500; letter-spacing: -.02em; color: var(--tinta); }
+footer div p { margin-top: .5rem; max-width: 34ch; }
+footer nav a, footer div a { display: flex; align-items: center; min-height: 44px; width: fit-content; }
+.creditos { padding-top: var(--e3); border-top: 1px solid var(--linea); font-size: var(--t-1); }
+@media (min-width: 860px) { footer { grid-template-columns: 5fr 3fr 4fr; } .creditos { grid-column: 1 / -1; } }
 
 @media (max-width: 859px) { .est { grid-column: 1; } }
 @media (min-width: 860px) {
@@ -95,6 +150,17 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
   .carta, .precio { display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--e4); }
   .carta blockquote { margin-top: .3rem; }
   .necesita { margin-top: .3rem; }
+  .como li { grid-template-columns: 5fr 7fr; align-items: center; }
+  .calculo { display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--e4); }
+  .calculo label { margin-top: .3rem; }
+  .giros { display: grid; grid-template-columns: 5fr 7fr; }
+  .giros figure { height: auto; min-height: 100svh; }
+  .giros > div { align-self: center; padding: var(--e5) var(--orilla) var(--e5) 5vw; }
+  .seguro { display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--e4); }
+  .seguro > div { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e4); }
+  .seguro h3 { margin-top: .6rem; }
+  .dudas { display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--e4); }
+  .dudas > div { margin-top: .3rem; }
 }
 @media (hover: hover) {
   .boton:hover { background: #dfe8e3; } .boton.lleno:hover { background: #1d4a40; }
@@ -102,6 +168,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .boton { transition: none; } }
 @media (prefers-reduced-motion: no-preference) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow: clip; transition: height .3s cubic-bezier(.23, 1, .32, 1), content-visibility .3s allow-discrete; }
+  details[open]::details-content { height: auto; }
   /* Al abrir: la app sube y revisa día por día, que es lo que hace el producto */
   .app { animation: subir .9s cubic-bezier(.23, 1, .32, 1) both; }
   .app li { position: relative; }
@@ -120,9 +189,13 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
 </style>
 </head>
 <body>
-<main>
+<header class="barra">
+  <a class="marca" href="#inicio">Cuadre</a>
+  <nav id="secciones" popover aria-label="Secciones"><a href="#casos">Qué encuentra</a><a href="#como">Cómo funciona</a><a href="#giros">Para quién</a><a href="#seguridad">Seguridad</a><a href="#precio">Precio</a><a href="#dudas">Dudas</a></nav>
+  <button class="abrir" type="button" popovertarget="secciones">Menú</button>
+</header>
+<main id="inicio">
   <div class="portada">
-    <header><b>Cuadre</b><a href="#precio">Precio</a></header>
     <div class="dicho">
       <h1>Vendiste con tarjeta. ¿Te llegó todo al banco?</h1>
       <p>Cuadre compara cada venta de tu terminal con tu estado de cuenta y te dice qué falta, cuánto y por qué. El primer mes es gratis; después, $290 por sucursal.</p>
@@ -200,7 +273,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
     </div>
   </div>
 
-  <section class="casos">
+  <section class="casos" id="casos">
     <h2>Lo que casi nadie revisa <span class="gris">porque hay que hacerlo venta por venta.</span></h2>
     <dl>
       <div><dt>Ventas que no se depositaron</dt><dd>El cliente vio el cargo en su tarjeta y a ti no te llegó. Pasa cuando la terminal pierde señal a medio cobro.</dd></div>
@@ -209,6 +282,16 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
       <div><dt>Meses sin intereses a tu cargo</dt><dd>Una promoción que se quedó activa y sigues pagando tú.</dd></div>
       <div><dt>Depósitos que solo van tarde</dt><dd>También te lo dice, para que no reclames algo que llega mañana.</dd></div>
     </dl>
+  </section>
+
+  <section class="como" id="como" aria-labelledby="t-como">
+    <h2 id="t-como">Dos archivos entran y sale una lista</h2>
+    <p>Una vez al mes, o cada semana si prefieres. No hay nada que instalar en la terminal ni en la caja.</p>
+    <ol>
+      <li><div><h3>Subes el reporte de tu terminal</h3><p>Se descarga desde la página del banco o del proveedor. Si no sabes dónde, te mandamos la guía del tuyo.</p></div><p class="archivo">ventas-marzo.xlsx <span>1,284 ventas</span></p></li>
+      <li><div><h3>Subes tu estado de cuenta</h3><p>En PDF o Excel. Cuadre lee solo los depósitos de la terminal y borra lo demás.</p></div><p class="archivo">estado-marzo.pdf <span>22 depósitos</span></p></li>
+      <li><div><h3>Revisas lo que no cuadró</h3><p>Tarda menos de un minuto. Cada diferencia trae el motivo y la carta para reclamarla.</p></div><p class="archivo listo">Marzo revisado <span>3 diferencias</span></p></li>
+    </ol>
   </section>
 
   <section class="carta">
@@ -226,6 +309,45 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
     </div>
   </section>
 
+  <section class="calculo" id="calculo" aria-labelledby="t-calculo">
+    <div>
+      <h2 id="t-calculo">Siete décimas de más, en un año</h2>
+      <p>Es la diferencia del martes del ejemplo: 3.6% cobrado contra 2.9% en contrato, más IVA. Es una cuenta, no una promesa; quizá a ti te cobran bien.</p>
+    </div>
+    <div>
+      <label for="ventas">Vendes con tarjeta al mes <output for="ventas"><b id="ventas-dichas">$180,000</b></output></label>
+      <input type="range" id="ventas" min="30000" max="900000" step="10000" value="180000">
+      <output class="sale" id="fuga" for="ventas">$17,539</output>
+      <p>al año, sin que nadie te avise.</p>
+    </div>
+  </section>
+
+  <section class="giros" id="giros" aria-labelledby="t-giros">
+    <!-- CAMBIAR: foto de un cliente real, con su permiso, vertical -->
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1601205741712-b261aff33a7d?auto=format&fit=crop&w=1000&h=1462&q=70" srcset="https://images.unsplash.com/photo-1601205741712-b261aff33a7d?auto=format&fit=crop&w=600&h=877&q=70 600w, https://images.unsplash.com/photo-1601205741712-b261aff33a7d?auto=format&fit=crop&w=1000&h=1462&q=70 1000w" sizes="(min-width: 860px) 42vw, 100vw" width="1300" height="1900" style="object-position:50% 70%" alt="Cafetería con mostrador de azulejo verde y una vitrina llena de pan"></figure>
+    <div>
+      <h2 id="t-giros">Hecho para quien cobra muchas veces al día</h2>
+      <dl>
+        <div><dt>Cafeterías y restaurantes</dt><dd>Tickets chicos y propinas en la misma terminal. Separa la propina para que no parezca faltante.</dd></div>
+        <div><dt>Consultorios y estéticas</dt><dd>Pocas ventas, pero grandes. Una que no llega se nota en la quincena.</dd></div>
+        <div><dt>Tiendas con meses sin intereses</dt><dd>Revisa cuánto te descuentan por cada plazo y si la promoción ya debió terminar.</dd></div>
+        <div><dt>Varias sucursales</dt><dd>Una lista por sucursal y un total. Cada gerente ve solo la suya.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="seguro" id="seguridad" aria-labelledby="t-seguro">
+    <h2 id="t-seguro">Qué ve Cuadre y qué no</h2>
+    <!-- CAMBIAR: tiene que ser cierto en tu producto -->
+    <div>
+      <div><h3>Sí ve</h3><ul><li>Fecha, monto y autorización de cada venta.</li><li>Los depósitos de tu terminal.</li><li>La comisión que dice tu contrato.</li></ul></div>
+      <div><h3>No ve</h3><ul><li>El número de tarjeta de tus clientes.</li><li>Tu contraseña del banco.</li><li>Los demás movimientos de tu cuenta: se borran al leer el archivo.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- CAMBIAR: foto de un mostrador, horizontal -->
+  <section class="local" aria-label="Un negocio que cobra con tarjeta"><img loading="lazy" src="https://images.unsplash.com/photo-1556740767-414a9c4860c1?auto=format&fit=crop&w=2200&h=1467&q=70" srcset="https://images.unsplash.com/photo-1556740767-414a9c4860c1?auto=format&fit=crop&w=600&h=400&q=70 600w, https://images.unsplash.com/photo-1556740767-414a9c4860c1?auto=format&fit=crop&w=1000&h=667&q=70 1000w, https://images.unsplash.com/photo-1556740767-414a9c4860c1?auto=format&fit=crop&w=1600&h=1067&q=70 1600w, https://images.unsplash.com/photo-1556740767-414a9c4860c1?auto=format&fit=crop&w=2200&h=1467&q=70 2200w" sizes="100vw" width="2200" height="1467" alt="Cliente pagando en el mostrador de una tienda blanca, frente a la persona que atiende"></section>
+
   <section class="precio" id="precio">
     <div>
       <!-- CAMBIAR: precio y condiciones -->
@@ -235,12 +357,30 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
     </div>
     <ul class="necesita">
       <li>Necesita dos archivos: el reporte de ventas de tu terminal y tu estado de cuenta en PDF o Excel.</li>
-      <li>No te pide la contraseña del banco ni mueve dinero.</li>
+      <li>Incluye revisiones sin límite, usuario para tu contador y respuesta por correo el mismo día hábil.</li>
       <li>No factura y no lleva tu contabilidad. Hace una sola cosa.</li>
     </ul>
   </section>
+  <section class="dudas" id="dudas" aria-labelledby="t-dudas">
+    <h2 id="t-dudas">Dudas antes de subir un archivo</h2>
+    <!-- CAMBIAR: confirma cada respuesta -->
+    <div>
+      <details open><summary>¿Funciona con mi terminal?</summary><p>Si te deja descargar un reporte de ventas en Excel o CSV, sí. Mándanos uno y te decimos el mismo día.</p></details>
+      <details><summary>¿Ustedes reclaman por mí?</summary><p>No. Te damos la carta y los comprobantes; el reclamo lo haces tú, porque el banco solo atiende al titular.</p></details>
+      <details><summary>¿Cuánto tiempo tengo para reclamar?</summary><p>Depende de tu contrato, y suele contarse desde la fecha de la venta. Por eso conviene revisar cada mes.</p></details>
+      <details><summary>¿Qué pasa con mis archivos?</summary><p>Se borran a los 90 días, o antes si lo pides. Se queda solo el resultado.</p></details>
+      <details><summary>¿Puedo cancelar?</summary><p>Cuando quieras, desde tu cuenta. Sigues entrando hasta que termine el mes que pagaste.</p></details>
+      <details><summary>¿Mi contador puede entrar?</summary><p>Sí, con su propio usuario y sin costo. Puede ver y descargar, no borrar.</p></details>
+    </div>
+  </section>
 </main>
-<footer><span>Cuadre es un producto ficticio, página de muestra.</span><span>Los datos de la semana son un ejemplo.</span></footer>
+<footer>
+  <div><b>Cuadre</b><p>Compara lo que vendiste con lo que te depositaron.</p></div>
+  <nav aria-label="Pie de página"><a href="#casos">Qué encuentra</a><a href="#como">Cómo funciona</a><a href="#precio">Precio</a><a href="#dudas">Dudas</a></nav>
+  <!-- CAMBIAR: contacto y redes -->
+  <div><a href="mailto:hola@ejemplo.com">hola@ejemplo.com</a><a href="mailto:hola@ejemplo.com?subject=Quiero%20revisar%20un%20mes">Revisar un mes gratis</a><a href="#seguridad">Qué datos usamos</a></div>
+  <p class="creditos">Producto ficticio, página de muestra. Los datos de la semana son un ejemplo. Fotos en Unsplash: <a href="https://unsplash.com/@ceydaciftci">ceydaciftci</a>, <a href="https://unsplash.com/@blakewisz">blakewisz</a></p>
+</footer>
 <script>
 const mueve = matchMedia('(prefers-reduced-motion: no-preference)');
 const dias = document.querySelectorAll('[data-dia]');
@@ -269,6 +409,22 @@ document.getElementById('copiar').addEventListener('click', async e => {
     e.target.textContent = 'Seleccionado, cópialo';
   }
 });
+
+// Diferencia de comisión: 0.7 puntos más IVA, por doce meses
+document.getElementById('ventas').addEventListener('input', e => {
+  const v = Number(e.target.value), redondo = n => '$' + Math.round(n).toLocaleString('es-MX');
+  document.getElementById('ventas-dichas').textContent = redondo(v);
+  document.getElementById('fuga').textContent = redondo(v * 0.007 * 1.16 * 12);
+});
+
+// El menú: se cierra al escoger y marca la sección que se está leyendo
+{
+  const menu = document.getElementById('secciones'), enlaces = [...menu.querySelectorAll('a')];
+  enlaces.forEach(a => a.addEventListener('click', () => menu.matches(':popover-open') && menu.hidePopover()));
+  const mira = new IntersectionObserver(v => v.forEach(x => x.isIntersecting &&
+    enlaces.forEach(a => a.toggleAttribute('data-aqui', a.hash === '#' + x.target.id))), { rootMargin: '-45% 0% -54%' });
+  enlaces.forEach(a => { const s = a.hash && document.getElementById(a.hash.slice(1)); if (s) mira.observe(s); });
+}
 </script>
 </body>
 </html>

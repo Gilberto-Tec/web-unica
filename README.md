@@ -1,8 +1,8 @@
-![Seis páginas hechas con Web Única: una tienda de bolsas, un software, una taquería, una bocina, una taza y un portafolio](docs/portada.jpg)
+![Seis páginas hechas con Web Única: unas cabañas, un software, una taquería, una bocina, una taza y una tienda de bolsas](docs/portada.jpg)
 
 # Web Única
 
-Una skill para Claude Code que hace páginas web con acabado profesional y estilo propio, sin la cara de "esto lo hizo una IA".
+Una skill para Claude Code que hace páginas web completas, con acabado profesional y estilo propio, sin la cara de "esto lo hizo una IA".
 
 En lugar de diseñar de memoria, **estudia páginas reales** de marcas que lo hacen bien, consigue fotografía de verdad y toma pocas decisiones firmes. Después se revisa con capturas, puestas al lado de esas mismas referencias.
 
@@ -36,11 +36,46 @@ Pide tu página como se la pedirías a una persona:
 
 La skill se activa sola. También puedes llamarla directo con `/web-unica:web-unica`.
 
-Entre más le cuentes de tu negocio, mejor queda: qué vendes, quién te compra, cómo es tu local, qué dicen tus clientes cuando llegan.
+### Qué te entrega
+
+El sitio completo de tu negocio en una sola página, no solo una portada con un botón:
+
+- **Menú arriba** que lleva a cada sección. En celular se abre con un botón.
+- **De 7 a 10 secciones según tu giro**: precios, cómo se hace, qué incluye, dudas, cómo llegar y un pie con todos tus datos.
+- **De 6 a 12 fotos fáciles de cambiar.** Cada lugar dice qué foto va ahí, y la que pongas cabe sin mover el diseño.
+- **El mismo estilo de arriba a abajo.** Si ya tienes logo, colores o fotos, tu marca manda.
+
+### Qué mandarle
+
+En el primer mensaje te pide esto. Contesta lo que tengas:
+
+1. Nombre, qué vendes y a quién
+2. Productos o servicios con precio
+3. Cómo trabajan, tiempos y qué incluye
+4. Quién atiende y desde cuándo
+5. Dirección, horario, WhatsApp y redes
+6. Lo que más te preguntan
+7. Logo, colores y fotos. De celular sirve
+
+¿No tienes todo? Te la entrega como **borrador**: completa, con lo que falta marcado como `CAMBIAR` y la lista de qué revisar antes de publicar.
 
 ## Páginas hechas con la skill
 
-Mismo proceso, ocho resultados distintos. Los negocios son ficticios, las páginas son reales y las fotos son de Unsplash. Toca cualquiera para abrirla y probarla.
+Mismo proceso, nueve resultados distintos. Así se ven completas:
+
+![Las nueve páginas de arriba a abajo, una junto a otra: cada una con sus colores, su letra y sus secciones](docs/completas.jpg)
+
+Los negocios son ficticios, las páginas son reales y las fotos son de Unsplash. Toca cualquiera para abrirla y probarla.
+
+### Cabañas El Ocotal
+
+*"quiero la pagina de mis cabañas porfa, estan en Mazamitla, son 4 en el bosque, cada una con chimenea... no tengo logo ni fotos buenas todavia"*
+
+[![La lumbre de la chimenea se acerca al bajar y después se hace la cuenta de una estancia](docs/cabanas.webp)](https://gilberto-tec.github.io/web-unica/examples/cabanas/)
+
+La más nueva, y **la prueba de la versión 2.3**: un mensaje así, en una sesión limpia que no conocía las otras páginas. La foto de cada cabaña crece según cuántos caben, y la persona **hace su cuenta**: cuántos van, cuántas noches, cuánto deposita. El WhatsApp sale ya escrito.
+
+**[Abrir la página](https://gilberto-tec.github.io/web-unica/examples/cabanas/)** · [Ver el código](examples/cabanas/index.html)
 
 ### Aldana
 
@@ -48,7 +83,7 @@ Mismo proceso, ocho resultados distintos. Los negocios son ficticios, las págin
 
 [![Las fotos del catálogo cambian de estudio a la calle y una bolsa viaja al carrito](docs/tienda.webp)](https://gilberto-tec.github.io/web-unica/examples/tienda/)
 
-Un botón cambia todo el catálogo de **foto de estudio a bolsa puesta en la calle**, para que veas el tamaño real. Están ordenadas por lo que les cabe. Lo que agregas viaja al carrito, que funciona y arma el pedido por WhatsApp, sin pagar ninguna plataforma.
+Un botón cambia todo el catálogo de **foto de estudio a bolsa puesta en la calle**, para que veas el tamaño real. Están ordenadas por lo que les cabe. Lo que agregas viaja al carrito, que funciona y arma el pedido por WhatsApp, sin pagar ninguna plataforma. Más abajo dices qué es lo más grande que cargas y te recomienda una.
 
 **[Abrir la página](https://gilberto-tec.github.io/web-unica/examples/tienda/)** · [Ver el código](examples/tienda/index.html)
 
@@ -78,7 +113,7 @@ Bajas y el frente se convierte en **la parte de atrás, que es donde se abre par
 
 [![Se arma un pedido y, al mover la hora de llegada, se tacha lo que ya se acabó](docs/taqueria.webp)](https://gilberto-tec.github.io/web-unica/examples/taqueria/)
 
-Abre con el cuchillo entrando al trompo. El menú está **ordenado por la hora en que se acaba cada platillo**, que es lo que de verdad quieres saber a las 11 de la noche. Dices a qué hora llegas, se tacha lo que ya no habrá y **tu pedido sale escrito y sumado por WhatsApp**.
+Abre con el cuchillo entrando al trompo. El menú está **ordenado por la hora en que se acaba cada platillo**, que es lo que de verdad quieres saber a las 11 de la noche. Dices a qué hora llegas, se tacha lo que ya no habrá y **tu pedido sale escrito y sumado por WhatsApp**. También calcula un evento para tus invitados.
 
 **[Abrir la página](https://gilberto-tec.github.io/web-unica/examples/taqueria/)** · [Ver el código](examples/taqueria/index.html)
 
@@ -104,7 +139,7 @@ El producto solo, con los colores sacados de su propia foto. **Bajas y te acerca
 
 ### Segunda Pregunta
 
-*"Una landing para una comunidad que enseña a usar IA"*
+*"Una página para una comunidad que enseña a usar IA"*
 
 [![La segunda pregunta pasa por encima de la primera y se marcan los datos que la mejoran](docs/comunidad-ia.webp)](https://gilberto-tec.github.io/web-unica/examples/comunidad-ia/)
 
@@ -118,7 +153,7 @@ En vez de prometer, **enseña un ejercicio completo**: la primera pregunta, la r
 
 [![La cámara recorre una bici oxidada y se detiene en el manubrio, el asiento, el cuadro y las ruedas](docs/bicicletas.webp)](https://gilberto-tec.github.io/web-unica/examples/bicicletas/)
 
-Esta fue la prueba de fuego: ese único mensaje, en una sesión limpia que no conocía las otras páginas. Toma una bici oxidada y dice, pieza por pieza, **qué se conserva, qué se arregla y qué se cambia**. Después le sumamos el recorrido de cámara y el botón que te acompaña.
+La primera prueba en una sesión limpia, con ese único mensaje. Toma una bici oxidada y dice, pieza por pieza, **qué se conserva, qué se arregla y qué se cambia**. Después le sumamos el recorrido de cámara y más secciones.
 
 **[Abrir la página](https://gilberto-tec.github.io/web-unica/examples/bicicletas/)** · [Ver el código](examples/bicicletas/index.html)
 
@@ -126,11 +161,11 @@ Esta fue la prueba de fuego: ese único mensaje, en una sesión limpia que no co
 
 ## Cómo trabaja
 
-1. **Entiende** para quién es, qué debe lograr y qué se puede mostrar, y contesta lo que frena a quien compra. Te hace 3 preguntas como máximo.
+1. **Entiende** para quién es, qué debe lograr y qué se puede mostrar, y contesta lo que frena a quien compra. Te hace 3 preguntas como máximo, junto con la lista de datos.
 2. **Estudia páginas reales.** Abre 3 referencias para tu caso, las mide y las captura. Toma decisiones de cada una, no las copia.
 3. **Consigue la imagen**: tus fotos primero; si no hay, fotografía con licencia libre.
 4. **Elige una dirección** y te la escribe en pocas líneas antes de tocar código.
-5. **Construye** la página completa, primero para celular y con textos concretos.
+5. **Construye** la página completa, con menú y todas sus secciones, primero para celular y con textos concretos.
 6. **Le da movimiento** con una escena que enseñe algo del producto.
 7. **Se revisa** junto a sus referencias y corrige lo que la delate.
 
@@ -220,7 +255,7 @@ Para revisar la tuya, aunque no la haya hecho esta skill:
 node plugins/web-unica/skills/web-unica/scripts/revisar.mjs tu-pagina.html --tramos
 ```
 
-Guarda capturas de celular y escritorio en `capturas/` y busca letras prohibidas, contraste bajo, desbordes, imágenes rotas, dibujos de relleno, animaciones que se traban, textos que nunca se ven, tramos largos sin botón, enlaces de WhatsApp sin mensaje, frases vacías, emojis, controles sin nombre y animaciones que ignoran `prefers-reduced-motion`. Si no encuentra tu navegador, pon su ruta en la variable `CHROME_PATH`.
+Guarda capturas de celular y escritorio en `capturas/` y busca letras prohibidas, contraste bajo, desbordes, imágenes rotas, dibujos de relleno, animaciones que se traban, textos que nunca se ven, tramos largos sin botón, enlaces de WhatsApp sin mensaje, frases vacías, emojis, controles sin nombre, enlaces del menú que no llevan a nada y animaciones que ignoran `prefers-reduced-motion`. Si no encuentra tu navegador, pon su ruta en la variable `CHROME_PATH`.
 
 </details>
 
@@ -246,7 +281,7 @@ plugins/web-unica/
     SKILL.md                         el flujo de trabajo
     references/                      guías que se cargan solo cuando hacen falta
     scripts/revisar.mjs              capturas y revisión automática
-examples/                            las 8 páginas de muestra
+examples/                            las 9 páginas de muestra
 tests/                               pruebas del revisor: node --test
 ```
 

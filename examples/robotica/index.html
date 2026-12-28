@@ -20,7 +20,7 @@
   --orilla: clamp(1.25rem, 3vw, 3rem);
 }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; -webkit-text-size-adjust: 100%; }
 body { background: var(--fondo); color: var(--tinta); font: 400 var(--t-2)/1.5 "Host Grotesk", sans-serif; -webkit-font-smoothing: antialiased; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
 a { color: inherit; text-underline-offset: .28em; text-decoration-thickness: 1px; }
@@ -30,8 +30,20 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -.035em; line-height: 1.02; text-
 .gris { color: var(--gris); }
 
 .barra { position: fixed; z-index: 4; inset: 0 0 auto; display: flex; justify-content: space-between; padding: .75rem var(--orilla); background: var(--fondo); }
-.barra a { display: inline-flex; align-items: center; min-height: 44px; }
-.barra a:first-child { text-decoration: none; font-weight: 500; }
+.barra { align-items: center; gap: 1.6rem; min-height: 60px; padding-block: 0; }
+.barra .marca { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; font-weight: 500; text-decoration: none; }
+.barra nav[popover] { position: fixed; inset: 60px 0 auto; width: 100%; max-width: none; margin: 0; border: 0; padding: .5rem var(--orilla) 2rem; background: var(--fondo); color: var(--tinta); }
+.barra nav::backdrop { background: #0000008c; }
+.barra nav a { display: flex; align-items: center; min-height: 54px; font-size: var(--t-3); text-decoration: none; }
+.escribir { display: inline-flex; align-items: center; min-height: 44px; color: var(--acento); font-weight: 500; }
+.abrir { min-height: 44px; margin-left: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; cursor: pointer; }
+@media (min-width: 900px) {
+  .abrir { display: none; }
+  .barra nav[popover] { position: static; display: flex; gap: 1.6rem; width: auto; margin-left: auto; padding: 0; background: none; color: inherit; }
+  .barra nav a { min-height: 44px; font-size: 1rem; }
+  .barra nav a[data-aqui] { text-decoration: underline; text-decoration-thickness: 2px; }
+}
+@media (hover: hover) { .barra nav a:hover { text-decoration: underline; } }
 
 .portada { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--orilla) var(--e3); overflow: hidden; }
 /* La misma foto tres veces: el brazo y cada dedo recortado, para que la pinza se mueva */
@@ -61,16 +73,46 @@ dl { font-variant-numeric: tabular-nums; }
 dl div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--linea); }
 dt { color: var(--gris); } dd { margin: 0; }
 
-.taller { margin-top: var(--e6); }
 .taller figure { height: 70svh; }
 .taller img { object-position: 30% 50%; }
 .sobre { padding: var(--e4) var(--orilla) var(--e6); display: grid; gap: var(--e3); }
 .sobre p { font-size: var(--t-3); line-height: 1.4; letter-spacing: -.01em; max-width: 30em; }
 
+/* Una pieza contada completa */
+.bitacora { margin-top: var(--e6); background: var(--tinta); color: var(--fondo); }
+.bitacora figure { height: 96vw; }
+.bitacora-texto { padding: var(--e4) var(--orilla) var(--e5); }
+.bitacora h2, .metodo h2, .experiencia h2 { font-size: var(--t-4); }
+.bitacora-texto > p { margin-top: var(--e2); max-width: 42ch; color: #b9bdc1; }
+.bitacora ol { list-style: none; padding: 0; margin-top: var(--e4); font-variant-numeric: tabular-nums; }
+.bitacora li { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: 1rem; align-items: baseline; padding: 1rem 0; border-top: 1px solid #ffffff2e; }
+.bitacora b { font-weight: 500; }
+.bitacora li span { color: #b9bdc1; }
+
+.metodo { padding: var(--e6) var(--orilla); }
+.metodo dl { margin-top: var(--e4); }
+.metodo dl div { display: block; padding: 1.4rem 0; }
+.metodo dt { color: var(--tinta); font-size: var(--t-3); font-weight: 500; letter-spacing: -.015em; }
+.metodo dd { margin-top: .4rem; max-width: 46ch; color: var(--gris); }
+.metodo figure { height: 80vw; margin: var(--e4) calc(-1 * var(--orilla)) 0; }
+
+.experiencia { padding: 0 var(--orilla) var(--e6); }
+.experiencia ul { list-style: none; padding: 0; margin-top: var(--e4); }
+.experiencia li { display: grid; gap: .25rem 2rem; padding: 1.2rem 0; border-top: 1px solid var(--linea); font-variant-numeric: tabular-nums; }
+.experiencia b { font-weight: 500; font-size: var(--t-3); letter-spacing: -.015em; line-height: 1.25; }
+.experiencia span, .experiencia li p { color: var(--gris); }
+.experiencia li p { max-width: 46ch; }
+.experiencia > p { margin-top: var(--e3); }
+
 .contacto { padding: var(--e5) var(--orilla); border-top: 1px solid var(--linea); }
 .contacto h2 { font-size: var(--t-3); letter-spacing: -.015em; }
 .contacto a { display: inline-block; margin-top: .25rem; padding: .5rem 0; font-size: clamp(1.7rem, 7.6vw, 5.4rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.15; color: var(--acento); text-decoration-thickness: 2px; text-underline-offset: .14em; }
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 3rem; padding: var(--e3) var(--orilla); border-top: 1px solid var(--linea); font-size: var(--t-1); color: var(--gris); }
+footer { display: grid; gap: var(--e3) 4vw; padding: var(--e5) var(--orilla) var(--e3); border-top: 1px solid var(--linea); color: var(--gris); }
+footer b { font-size: var(--t-3); font-weight: 500; letter-spacing: -.02em; color: var(--tinta); }
+footer div p { margin-top: .5rem; max-width: 34ch; }
+footer nav a, footer div a { display: flex; align-items: center; min-height: 44px; width: fit-content; }
+.creditos { padding-top: var(--e3); border-top: 1px solid var(--linea); font-size: var(--t-1); }
+@media (min-width: 900px) { footer { grid-template-columns: 5fr 3fr 4fr; } .creditos { grid-column: 1 / -1; } }
 
 @media (min-width: 900px) {
   .portada { padding-bottom: 2.5rem; }
@@ -86,6 +128,16 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
   .proyecto.chico figure { grid-column: 6 / 13; grid-row: 1; height: 70svh; }
   .proyecto.chico .proyecto-texto { grid-column: 1 / 6; padding: 0 4vw 0 var(--orilla); }
   .sobre { grid-template-columns: 5fr 8fr; }
+  .bitacora { display: grid; grid-template-columns: 5fr 7fr; }
+  .bitacora figure { height: auto; min-height: 100svh; }
+  .bitacora-texto { align-self: center; padding: var(--e5) var(--orilla) var(--e5) 5vw; }
+  .bitacora li { grid-template-columns: 3rem 1fr 9rem; }
+  .bitacora li span:last-child { text-align: right; }
+  .metodo { display: grid; grid-template-columns: 7fr 5fr; gap: 0 5vw; }
+  .metodo h2 { grid-column: 1 / -1; max-width: 12em; }
+  .metodo figure { grid-row: 2; height: 74svh; margin: var(--e5) 0 0 calc(-1 * var(--orilla)); }
+  .metodo dl { align-self: end; }
+  .experiencia li { grid-template-columns: 2fr 5fr 5fr; align-items: baseline; }
 }
 @media (hover: hover) {
   .indice li:hover a { background: var(--tinta); color: var(--fondo); }
@@ -99,7 +151,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
   @keyframes cerrar-izq { from { transform: rotate(9deg); } to { transform: rotate(-4deg); } }
   @keyframes cerrar-der { from { transform: rotate(-9deg); } to { transform: rotate(4deg); } }
   @supports (animation-timeline: view()) {
-    .barra { background: none; animation: tapar linear both; animation-timeline: scroll(); animation-range: 20svh 60svh; }
+    .barra { background: none; animation: tapar linear both; animation-timeline: scroll(); animation-range: 0 8svh; }
     @keyframes tapar { from { background: #f4f4f400; } to { background: var(--fondo); } }
     .cerca { view-timeline: --cerca block; }
     .cerca .dedo { animation-duration: auto; animation-delay: 0s; animation-timing-function: linear; animation-timeline: --cerca; animation-range: cover 25% cover 60%; }
@@ -112,7 +164,12 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
 </style>
 </head>
 <body>
-<header class="barra"><a href="#inicio">Renata Ibarra</a><a href="mailto:renata@ejemplo.mx?subject=Pr%C3%A1cticas">Escribirme</a></header>
+<header class="barra">
+  <a class="marca" href="#inicio">Renata Ibarra</a>
+  <nav id="secciones" popover aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#bitacora">Bitácora</a><a href="#metodo">Cómo trabajo</a><a href="#experiencia">Experiencia</a><a href="#sobre">Sobre mí</a></nav>
+  <a class="escribir" href="mailto:renata@ejemplo.mx?subject=Pr%C3%A1cticas">Escribirme</a>
+  <button class="abrir" type="button" popovertarget="secciones">Menú</button>
+</header>
 
 <main id="inicio">
   <section class="portada">
@@ -122,7 +179,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
     <p>Soy Renata, estudio robótica en Monterrey y busco prácticas para agosto de 2027.</p>
   </section>
 
-  <nav class="indice" aria-label="Proyectos">
+  <nav class="indice" id="proyectos" aria-label="Proyectos">
     <ul>
       <li><a href="#pinza"><b>Pinza suave</b><span>2026</span><span>Levanta un huevo y una llave inglesa</span></a></li>
       <li><a href="#mano"><b>Mano 5</b><span>2025</span><span>Quince articulaciones y un solo cable por dedo</span></a></li>
@@ -182,7 +239,48 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
     </div>
   </article>
 
-  <section class="taller" aria-labelledby="t-sobre">
+  <section class="bitacora" id="bitacora" aria-labelledby="t-bitacora">
+    <!-- CAMBIAR: foto de una pieza en proceso, vertical -->
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1609862776364-897efc7dafdb?auto=format&fit=crop&w=1000&h=1308&q=70" srcset="https://images.unsplash.com/photo-1609862776364-897efc7dafdb?auto=format&fit=crop&w=600&h=785&q=70 600w, https://images.unsplash.com/photo-1609862776364-897efc7dafdb?auto=format&fit=crop&w=1000&h=1308&q=70 1000w" sizes="(min-width: 900px) 42vw, 100vw" width="1300" height="1700" alt="Impresora 3D depositando las primeras capas de un anillo dentado"></figure>
+    <div class="bitacora-texto">
+      <h2 id="t-bitacora">Seis dedos para llegar a uno</h2>
+      <p>El dedo de la Pinza suave cambió seis veces en cuatro meses. Guardo todas las versiones en una caja, con la fecha y lo que salió mal.</p>
+      <!-- CAMBIAR: tus versiones -->
+      <ol>
+        <li><span>1</span><b>PLA rígido, plano</b><span>Rompió el huevo</span></li>
+        <li><span>2</span><b>Goma pegada en la punta</b><span>Se despegó</span></li>
+        <li><span>3</span><b>TPU completo</b><span>Muy blando</span></li>
+        <li><span>4</span><b>Hueso de PLA, piel de TPU</b><span>Resbalaba</span></li>
+        <li><span>5</span><b>La misma, con estrías</b><span>Funcionó a medias</span></li>
+        <li><span>6</span><b>Estrías cada 2 mm y punta curva</b><span>Es la de hoy</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="metodo" id="metodo" aria-labelledby="t-metodo">
+    <h2 id="t-metodo">Primero lo armo feo, luego lo mido.</h2>
+    <!-- CAMBIAR: foto tuya trabajando -->
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1612300857278-a9d36109d258?auto=format&fit=crop&w=1600&h=1224&q=70" srcset="https://images.unsplash.com/photo-1612300857278-a9d36109d258?auto=format&fit=crop&w=600&h=459&q=70 600w, https://images.unsplash.com/photo-1612300857278-a9d36109d258?auto=format&fit=crop&w=1000&h=765&q=70 1000w, https://images.unsplash.com/photo-1612300857278-a9d36109d258?auto=format&fit=crop&w=1600&h=1224&q=70 1600w" sizes="(min-width: 900px) 55vw, 100vw" width="1700" height="1300" alt="Manos armando un mecanismo sobre una placa de aluminio perforada"></figure>
+    <dl>
+      <div><dt>Una semana, un prototipo</dt><dd>Cartón, ligas o lo que haya. Sirve para saber si la idea se mueve antes de abrir el programa de diseño.</dd></div>
+      <div><dt>Una prueba que se pueda perder</dt><dd>Escribo antes qué número cuenta como falla. Si no lo puedo medir, todavía no sé qué estoy haciendo.</dd></div>
+      <div><dt>Todo queda abierto</dt><dd>Archivos, código y lista de piezas con precio, para que alguien más lo arme sin preguntarme.</dd></div>
+    </dl>
+  </section>
+
+  <section class="experiencia" id="experiencia" aria-labelledby="t-experiencia">
+    <h2 id="t-experiencia">Dónde he aprendido</h2>
+    <!-- CAMBIAR: tu trayectoria real -->
+    <ul>
+      <li><span>2026, a la fecha</span><b>Ayudante del taller de prototipos</b><p>Mantengo seis impresoras y enseño a usarlas a quienes van en primer semestre.</p></li>
+      <li><span>Verano de 2025</span><b>Estancia en una fábrica de empaques</b><p>Cambié el sensor de una banda que se detenía sola y documenté el arreglo para el turno de noche.</p></li>
+      <li><span>2024 a 2025</span><b>Equipo de robótica de la facultad</b><p>Electrónica y cableado. Ahí nació la tarjeta P2.</p></li>
+      <li><span>Desde 2023</span><b>Ingeniería en Robótica</b><p>Sexto semestre. Termino en diciembre de 2027.</p></li>
+    </ul>
+    <p><a href="mailto:renata@ejemplo.mx?subject=Tu%20CV">Pedirme el CV en PDF</a></p>
+  </section>
+
+  <section class="taller" id="sobre" aria-labelledby="t-sobre">
     <figure><img loading="lazy" src="https://images.unsplash.com/photo-1521798604188-0d6595d6d6ae?auto=format&fit=crop&w=2200&q=76" width="2200" height="1467" alt="Dos manos soldando un componente con un cautín humeante"></figure>
     <div class="sobre">
       <h2 class="gris" id="t-sobre" style="font-size:var(--t-3);letter-spacing:-.01em;line-height:1.4">Sobre mí</h2>
@@ -196,8 +294,21 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
   </section>
 </main>
 <footer>
-  <span>Persona y proyectos ficticios, página de muestra.</span>
-  <span>Fotos en Unsplash: <a href="https://unsplash.com/@yordan__stoyanov">yordan__stoyanov</a>, <a href="https://unsplash.com/@possessedphotography">possessedphotography</a>, <a href="https://unsplash.com/@junxuanb">junxuanb</a>, <a href="https://unsplash.com/@brechtcorbeel">brechtcorbeel</a>, <a href="https://unsplash.com/@mariana42">mariana42</a></span>
+  <div><b>Renata Ibarra</b><p>Estudiante de robótica en Monterrey. Busco prácticas para agosto de 2027.</p></div>
+  <nav aria-label="Pie de página"><a href="#proyectos">Proyectos</a><a href="#bitacora">Bitácora</a><a href="#experiencia">Experiencia</a><a href="#sobre">Sobre mí</a></nav>
+  <!-- CAMBIAR: contacto y redes -->
+  <div><a href="mailto:renata@ejemplo.mx">renata@ejemplo.mx</a><a href="mailto:renata@ejemplo.mx?subject=Tu%20CV">Pedir el CV</a></div>
+  <p class="creditos">Persona y proyectos ficticios, página de muestra. Fotos en Unsplash: <a href="https://unsplash.com/@yordan__stoyanov">yordan__stoyanov</a>, <a href="https://unsplash.com/@possessedphotography">possessedphotography</a>, <a href="https://unsplash.com/@junxuanb">junxuanb</a>, <a href="https://unsplash.com/@brechtcorbeel">brechtcorbeel</a>, <a href="https://unsplash.com/@mariana42">mariana42</a>, <a href="https://unsplash.com/@itsag">itsag</a>, <a href="https://unsplash.com/@aedrian">aedrian</a></p>
 </footer>
+<script>
+// El menú: se cierra al escoger y marca la sección que se está leyendo
+{
+  const menu = document.getElementById('secciones'), enlaces = [...menu.querySelectorAll('a')];
+  enlaces.forEach(a => a.addEventListener('click', () => menu.matches(':popover-open') && menu.hidePopover()));
+  const mira = new IntersectionObserver(v => v.forEach(x => x.isIntersecting &&
+    enlaces.forEach(a => a.toggleAttribute('data-aqui', a.hash === '#' + x.target.id))), { rootMargin: '-45% 0% -54%' });
+  enlaces.forEach(a => { const s = a.hash && document.getElementById(a.hash.slice(1)); if (s) mira.observe(s); });
+}
+</script>
 </body>
 </html>

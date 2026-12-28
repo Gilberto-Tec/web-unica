@@ -42,11 +42,16 @@ export function revisarHtml(html) {
   const trabados = cuadros.filter(([, , c]) => /(?:^|[;{\s])(?:width|height|top|left|right|bottom|margin[\w-]*|padding[\w-]*)\s*:/i.test(c)).map(c => c[1]);
   if (trabados.length) avisos.push(`Animaciones que se traban en celular (${trabados.join(', ')}): usa transform, opacity o clip-path`);
   if (/href=["']https:\/\/(?:wa\.me|api\.whatsapp\.com)\/(?![^"']*[?&]text=)/i.test(html)) avisos.push('Hay enlaces de WhatsApp sin mensaje: agrega ?text= con lo que la persona quiere');
+  const ids = new Set([...html.matchAll(/\sid=["']?([^"'\s>]+)/gi)].map(m => m[1]));
+  const perdidos = [...new Set([...html.matchAll(/href=["']#([^"']+)/gi)].map(m => m[1]))].filter(d => d !== 'top' && !ids.has(d) && !ids.has(decodificar(d)));
+  if (perdidos.length) errores.push(`Enlaces a secciones que no existen: ${perdidos.map(d => '#' + d).join(', ')}`);
   if (/transition(?:-property)?:\s*all\b/i.test(css)) avisos.push('Hay transition: all: nombra solo lo que cambia');
   if ((cuadros.length || /\.animate\(/.test(html)) && !/prefers-reduced-motion/.test(html)) errores.push('Hay animaciones y nada las apaga con prefers-reduced-motion');
   if (html.length > 300_000) avisos.push(`El HTML pesa ${Math.round(html.length / 1024)} KB`);
   return { errores, avisos };
 }
+
+function decodificar(t) { try { return decodeURIComponent(t); } catch { return t; } }
 
 function esMorado(hex) {
   const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
@@ -77,6 +82,10 @@ function revisarEnPagina(ancho) {
     !(e.textContent.trim() || e.getAttribute('aria-label') || e.getAttribute('aria-labelledby') || e.title || e.labels?.length || e.querySelector('img[alt]:not([alt=""]),svg title')));
   if (sinNombre.length) errores.push(`Controles sin nombre accesible: ${resumen(sinNombre.map(nombre))}`);
 
+  const alMenu = [...document.querySelectorAll('nav a[href^="#"]')];
+  if (alMenu.length < 3 && document.documentElement.scrollHeight > innerHeight * 5) avisos.push('Página larga sin menú: pon en <nav> de 4 a 6 enlaces a sus secciones');
+  else if (alMenu.length >= 3 && !alMenu.some(visible) && ![...document.querySelectorAll('button[popovertarget],button[aria-expanded],button[aria-controls],header summary')].some(visible)) errores.push('El menú está escondido y no hay un botón visible que lo abra');
+
   const familia = e => getComputedStyle(e).fontFamily.split(',')[0].replace(/["']/g, '').trim();
   const cargadas = new Set([...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/["']/g, '')));
   const fuentes = [...new Set([document.querySelector('h1'), document.querySelector('main p'), document.body].filter(Boolean).map(familia))];
@@ -89,9 +98,19 @@ function revisarEnPagina(ancho) {
   const malos = [], chicos = []; let sinMedir = 0;
   const pasos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const vistos = new Set(), encimados = [], salidos = [];
+  // Una foto ampliada con scale() mide más de lo que su contenedor deja ver
+  const loQueSeVe = e => {
+    let { left, top, right, bottom } = e.getBoundingClientRect();
+    for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) {
+      if (getComputedStyle(n).overflowX === 'visible') continue;
+      const c = n.getBoundingClientRect();
+      left = Math.max(left, c.left); top = Math.max(top, c.top); right = Math.min(right, c.right); bottom = Math.min(bottom, c.bottom);
+    }
+    return { left, top, right, bottom, width: right - left, height: bottom - top };
+  };
   const dibujos = [...document.querySelectorAll('svg,img,video,canvas')].filter(visible).map(e => {
     let n = e; while (n !== document.body && getComputedStyle(n).position === 'static') n = n.parentElement;
-    return { n, e, foto: e.matches('img,video,canvas'), suelto: n !== document.body && ['absolute', 'fixed'].includes(getComputedStyle(n).position), r: e.getBoundingClientRect() };
+    return { n, e, foto: e.matches('img,video,canvas'), suelto: n !== document.body && ['absolute', 'fixed'].includes(getComputedStyle(n).position), r: loQueSeVe(e) };
   }).filter(d => d.suelto && d.r.width > 40 && d.r.height > 40);
   while (pasos.nextNode()) {
     const e = pasos.currentNode.parentElement;
@@ -145,7 +164,7 @@ function revisarEnPagina(ancho) {
     const bajos = [...document.querySelectorAll('button,input:not([type=hidden]),select,a')].filter(e => {
       const r = e.getBoundingClientRect();
       const enLinea = e.tagName === 'A' && getComputedStyle(e).display === 'inline';
-      return visible(e) && r.height && r.height < 43.5 && !enLinea && !e.labels?.length;
+      return visible(e) && r.height && r.bottom + scrollY > 0 && r.right > 0 && r.height < 43.5 && !enLinea && !e.labels?.length;
     });
     if (bajos.length) avisos.push(`Controles de menos de 44px de alto: ${resumen(bajos.map(e => `${nombre(e)} ${Math.round(e.getBoundingClientRect().height)}px`))}`);
   }
@@ -312,6 +331,8 @@ async function estudiar(navegador, urls, salida) {
       const { errorText } = await p('Page.navigate', { url });
       if (errorText) throw new Error(errorText);
       await espera(7000);
+      const estado = await evalua(`performance.getEntriesByType('navigation')[0]?.responseStatus`);
+      if (estado >= 400) throw new Error(`el sitio contestó ${estado}`);
       await evalua(`(${esconderAvisos})()`);
       const nombre = new URL(url).hostname.replace(/^www\./, '').replace(/[^a-z0-9]+/gi, '-');
       for (let n = 1; n <= 5; n++) {
@@ -321,12 +342,13 @@ async function estudiar(navegador, urls, salida) {
         await evalua(`(${esconderAvisos})()`);
       }
       const m = await evalua(`(${medirReferencia})()`);
+      await hoja(navegador, salida, `hoja-${nombre}.png`, [1, 2, 3, 4, 5].map(n => join(salida, `${nombre}-${n}.png`)), 3, 1900);
       console.log(`\n${url}\n${Object.entries(m).map(([k, v]) => `  ${k}: ${v}`).join('\n')}`);
       medidas++;
     } catch (e) { console.log(`\n${url}\n  No se pudo estudiar: ${e.message}`); }
     await navegador.enviar('Target.closeTarget', { targetId });
   }
-  console.log(`\nCapturas en ${salida}\nÁbrelas: si un sitio salió bloqueado o tapado, usa otro.`);
+  console.log(`\nCapturas en ${salida}\nAbre hoja-<sitio>.png de cada una: si un sitio salió bloqueado o tapado, usa otro.`);
   if (!medidas) process.exitCode = 2;
 }
 

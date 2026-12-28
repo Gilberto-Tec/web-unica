@@ -9,6 +9,14 @@ Mira las capturas de celular y escritorio junto a las de tus referencias y conte
 - [ ] Cero dibujos SVG de comida, personas u objetos.
 - [ ] Ninguna imagen rota; todas con medidas, `alt` y crédito si son de banco.
 
+## Página completa
+- [ ] El menú lleva a secciones que existen, se ve en escritorio y se abre y se cierra en celular.
+- [ ] Al tocar un enlace, la barra no tapa el título de la sección.
+- [ ] Cada sección contesta una pregunta distinta; ninguna está para hacer bulto.
+- [ ] La mitad de abajo tiene fotos y se ve tan trabajada como la primera pantalla.
+- [ ] Cualquier foto se puede cambiar por otra sin que se mueva el diseño, y dice qué debe mostrar.
+- [ ] El pie trae secciones, contacto completo, condiciones y créditos.
+
 ## Oficio
 - [ ] Una o dos familias, de 5 a 9 tamaños, máximo 3 pesos.
 - [ ] El acento aparece solo en la acción principal.

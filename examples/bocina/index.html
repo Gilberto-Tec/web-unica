@@ -18,7 +18,7 @@
   --e2: 1rem; --e3: 1.75rem; --e4: 3rem; --e5: 5rem; --e6: clamp(6.5rem, 13vw, 12rem); --orilla: clamp(1.25rem, 4vw, 4rem);
 }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; -webkit-text-size-adjust: 100%; }
 body { background: var(--bruma); color: var(--tinta); font: 400 var(--t-2)/1.5 "Onest", sans-serif; -webkit-font-smoothing: antialiased; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
 a { color: inherit; text-underline-offset: .28em; text-decoration-thickness: 1px; }
@@ -28,11 +28,23 @@ p { text-wrap: pretty; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .boton { display: inline-flex; align-items: center; min-height: 50px; padding: 0 1.6rem; border-radius: 99px; background: var(--tela); color: #fff; font-weight: 500; text-decoration: none; transition: background .15s; }
 
-.portada { display: flex; flex-direction: column; min-height: 100svh; }
-.portada figure { height: 56svh; }
+.barra { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 1.6rem; min-height: 60px; padding: 0 var(--orilla); background: var(--bruma); }
+.barra .marca { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; font-weight: 500; text-decoration: none; }
+.barra nav[popover] { position: fixed; inset: 60px 0 auto; width: 100%; max-width: none; margin: 0; border: 0; padding: .5rem var(--orilla) 2rem; background: var(--bruma); color: var(--tinta); }
+.barra nav::backdrop { background: #0000008c; }
+.barra nav a { display: flex; align-items: center; min-height: 54px; font-size: var(--t-3); text-decoration: none; }
+.abrir { min-height: 44px; margin-left: auto; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; cursor: pointer; }
+@media (min-width: 900px) {
+  .abrir { display: none; }
+  .barra nav[popover] { position: static; display: flex; gap: 1.6rem; width: auto; margin-left: auto; padding: 0; background: none; color: inherit; }
+  .barra nav a { min-height: 44px; font-size: 1rem; }
+  .barra nav a[data-aqui] { text-decoration: underline; text-decoration-thickness: 2px; }
+}
+@media (hover: hover) { .barra nav a:hover { text-decoration: underline; } }
+
+.portada { display: flex; flex-direction: column; min-height: calc(100svh - 60px); }
+.portada figure { height: 52svh; }
 .lado { display: contents; }
-.marca { display: flex; justify-content: space-between; align-items: center; min-height: 60px; padding: 0 var(--orilla); }
-.marca a { display: inline-flex; align-items: center; min-height: 44px; }
 .portada figure { order: 1; }
 .nombre { order: 2; padding: var(--e3) var(--orilla) var(--e3); }
 h1 { font-size: var(--t-5); line-height: .85; margin-left: -.05em; letter-spacing: -.065em; }
@@ -62,12 +74,52 @@ dt { color: var(--gris); } dd { margin: 0; }
 .fija { position: sticky; z-index: 3; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem var(--orilla) calc(.6rem + env(safe-area-inset-bottom)); background: var(--bruma); border-top: 1px solid var(--linea); }
 .fin { margin-top: var(--e4); }
 .fin .trato { display: block; margin-top: var(--e2); max-width: 44ch; font-size: var(--t-1); }
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 3rem; padding: var(--e3) var(--orilla); border-top: 1px solid var(--linea); font-size: var(--t-1); color: var(--gris); }
+/* Detrás de la tela */
+.sonido { background: #15191d; color: var(--claro); }
+.sonido figure { height: 118vw; }
+.sonido-texto { padding: var(--e4) var(--orilla) var(--e5); }
+.sonido-texto > p { margin-top: var(--e2); max-width: 40ch; color: #aeb9c3; }
+.sonido dl div { border-color: #ffffff2e; }
+.sonido dt { color: #aeb9c3; }
+
+/* Cuarto por cuarto */
+.casa figure { height: 84vw; }
+.casa-texto { padding: var(--e4) var(--orilla) 0; }
+.cuartos { list-style: none; padding: 0; margin: var(--e4) var(--orilla) 0; display: grid; gap: var(--e3); }
+.cuartos li { padding-top: 1rem; border-top: 1px solid var(--linea); }
+.cuartos b { display: block; font-size: var(--t-3); font-weight: 500; letter-spacing: -.02em; }
+.cuartos p { margin-top: .3rem; max-width: 34ch; color: var(--gris); }
+
+/* Refacciones */
+.reparar { margin-top: var(--e6); background: var(--claro); }
+.reparar figure { height: 76vw; }
+.reparar-texto { padding: var(--e4) var(--orilla) var(--e5); }
+.reparar-texto > p { margin-top: var(--e2); max-width: 42ch; color: var(--gris); }
+.piezas { list-style: none; padding: 0; margin-top: var(--e4); font-variant-numeric: tabular-nums; }
+.piezas li { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; padding: 1rem 0; border-top: 1px solid var(--linea); }
+.piezas b { font-weight: 500; }
+.piezas span:last-child { grid-column: 1 / -1; color: var(--gris); }
+
+.dudas { padding: 0 var(--orilla) var(--e6); }
+.dudas > div { margin-top: var(--e4); }
+details { border-top: 1px solid var(--linea); }
+details:last-of-type { border-bottom: 1px solid var(--linea); }
+summary { display: flex; justify-content: space-between; gap: 1.5rem; min-height: 52px; padding: 1.05rem 0; cursor: pointer; list-style: none; font-size: var(--t-3); line-height: 1.3; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--gris); }
+details[open] summary::after { content: "–"; }
+details p { padding-bottom: 1.4rem; color: var(--gris); max-width: 54ch; }
+footer { display: grid; gap: var(--e3) 4vw; padding: var(--e5) var(--orilla) var(--e3); border-top: 1px solid var(--linea); color: var(--gris); }
+footer b { font-size: var(--t-3); font-weight: 500; letter-spacing: -.02em; color: var(--tinta); }
+footer div p { margin-top: .5rem; max-width: 34ch; }
+footer nav a, footer div a { display: flex; align-items: center; min-height: 44px; width: fit-content; }
+.creditos { padding-top: var(--e3); border-top: 1px solid var(--linea); font-size: var(--t-1); }
+@media (min-width: 860px) { footer { grid-template-columns: 5fr 3fr 4fr; } .creditos { grid-column: 1 / -1; } }
 
 @media (min-width: 860px) {
-  .portada { display: grid; grid-template-columns: 1fr 1fr; height: 100svh; min-height: 620px; }
+  .portada { display: grid; grid-template-columns: 1fr 1fr; height: calc(100svh - 60px); min-height: 560px; }
   .portada figure { height: 100%; min-height: 0; }
-  .lado { display: flex; flex-direction: column; justify-content: space-between; order: 0; }
+  .lado { display: flex; flex-direction: column; justify-content: flex-end; order: 0; }
   .nombre { padding-bottom: var(--e4); }
   .nombre p { margin-top: var(--e4); }
   .textos { grid-template-columns: 1fr 1fr; }
@@ -76,9 +128,26 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
   .ficha { display: grid; grid-template-columns: 5fr 7fr; }
   .ficha dl { margin-top: .5rem; }
   .fin { grid-column: 2; }
+  .sonido { display: grid; grid-template-columns: 7fr 5fr; }
+  .sonido figure { order: 2; height: 100svh; }
+  .sonido-texto { align-self: end; padding-right: 6vw; }
+  .casa figure { height: 92svh; }
+  .casa-texto h2 { max-width: 12em; }
+  .cuartos { grid-template-columns: 3fr 4fr 5fr; gap: 3vw; }
+  .reparar { display: grid; grid-template-columns: 5fr 7fr; }
+  .reparar figure { height: auto; min-height: 100%; }
+  .reparar-texto { padding: var(--e5) var(--orilla) var(--e5) 5vw; }
+  .piezas li { grid-template-columns: 3fr 6rem 5fr; }
+  .piezas span:last-child { grid-column: auto; }
+  .piezas li span:nth-child(2) { text-align: right; }
+  .dudas { display: grid; grid-template-columns: 5fr 7fr; }
+  .dudas > div { margin-top: .5rem; }
 }
 @media (hover: hover) { .boton:hover { background: #21374f; } }
 @media (prefers-reduced-motion: no-preference) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow: clip; transition: height .3s cubic-bezier(.23, 1, .32, 1), content-visibility .3s allow-discrete; }
+  details[open]::details-content { height: auto; }
   .portada img { animation: asentar 1.6s cubic-bezier(.16, 1, .3, 1) both; }
   .portada figure { overflow: hidden; }
   @keyframes asentar { from { transform: scale(1.05); } }
@@ -86,7 +155,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
   /* Con scroll: la escena se fija y cada pieza avanza con la barra, no con un reloj */
   @supports (animation-timeline: view()) {
     .giro { height: 340svh; view-timeline: --giro block; }
-    .escena { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: 60svh 1fr; overflow: hidden; }
+    .escena { position: sticky; top: 60px; height: calc(100svh - 60px); display: grid; grid-template-rows: 54svh 1fr; overflow: hidden; }
     .vuelta { position: relative; display: block; height: 100%; }
     .vuelta img { position: absolute; inset: 0; }
     .textos { padding: var(--e3) var(--orilla); }
@@ -102,7 +171,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
     @keyframes acercar { to { transform: scale(1.35); } }
     @media (min-width: 860px) {
       .escena { grid-template: 1fr / 7fr 5fr; }
-      .textos { grid-template-columns: 1fr; align-items: end; padding: var(--e4) var(--orilla) var(--e4) var(--e4); }
+      .textos { grid-template-columns: 1fr; align-items: end; padding: var(--e4) var(--orilla) 6.5rem var(--e4); }
     }
   }
 }
@@ -110,10 +179,14 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
 </style>
 </head>
 <body>
-<main>
+<header class="barra">
+  <a class="marca" href="#inicio">Taller Nueve</a>
+  <nav id="secciones" popover aria-label="Secciones"><a href="#sonido">Sonido</a><a href="#pila">Batería</a><a href="#casa">En casa</a><a href="#reparar">Refacciones</a><a href="#ficha">Ficha técnica</a><a href="#dudas">Dudas</a></nav>
+  <button class="abrir" type="button" popovertarget="secciones">Menú</button>
+</header>
+<main id="inicio">
   <section class="portada">
     <div class="lado">
-      <div class="marca"><span>Taller Nueve</span><a href="#ficha">Ficha técnica</a></div>
       <div class="nombre">
         <h1>Ronda</h1>
         <p>Una bocina con una perilla. La giras y prende, la giras más y sube.</p>
@@ -148,13 +221,58 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
 
   <figure class="perilla"><img src="https://images.unsplash.com/photo-1565209559032-5a73935b73d7?auto=format&amp;fit=crop&amp;q=75&amp;rect=960,790,1216,760&amp;w=1600&amp;h=1000" srcset="https://images.unsplash.com/photo-1565209559032-5a73935b73d7?auto=format&amp;fit=crop&amp;q=75&amp;rect=960,790,1216,760&amp;w=600&amp;h=375 600w, https://images.unsplash.com/photo-1565209559032-5a73935b73d7?auto=format&amp;fit=crop&amp;q=75&amp;rect=960,790,1216,760&amp;w=1000&amp;h=625 1000w, https://images.unsplash.com/photo-1565209559032-5a73935b73d7?auto=format&amp;fit=crop&amp;q=75&amp;rect=960,790,1216,760&amp;w=1600&amp;h=1000 1600w" sizes="100vw" width="2000" height="1250" alt="Acercamiento a la perilla blanca sobre la trama de la tela" loading="lazy"></figure>
 
-  <section class="pila">
+  <section class="sonido" id="sonido" aria-labelledby="t-sonido">
+    <!-- CAMBIAR: foto de tu producto sin la tela, vertical -->
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1608538770329-65941f62f9f8?auto=format&fit=crop&w=1000&h=1267&q=70" srcset="https://images.unsplash.com/photo-1608538770329-65941f62f9f8?auto=format&fit=crop&w=600&h=760&q=70 600w, https://images.unsplash.com/photo-1608538770329-65941f62f9f8?auto=format&fit=crop&w=1000&h=1267&q=70 1000w" sizes="(min-width: 860px) 42vw, 100vw" width="1500" height="1900" alt="Altavoz de cono plateado y un tweeter de cobre sobre una caja negra"></figure>
+    <div class="sonido-texto">
+      <h2 id="t-sonido">Dos altavoces y una caja que no vibra.</h2>
+      <p>La caja es de triplay de 9 mm, no de plástico. Por eso las voces suenan al frente y el bajo se siente sin que tiemble la mesa.</p>
+      <!-- CAMBIAR: datos medidos -->
+      <dl>
+        <div><dt>Voces e instrumentos</dt><dd>Cono de aluminio, 10 cm</dd></div>
+        <div><dt>Platillos y eses</dt><dd>Domo de seda, 2 cm</dd></div>
+        <div><dt>Graves</dt><dd>Salida trasera, desde 55 Hz</dd></div>
+        <div><dt>Un solo canal</dt><dd>Suena igual desde cualquier lado del cuarto</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pila" id="pila">
     <h2>¿A qué volumen la usas?</h2>
     <div>
       <label for="volumen">Volumen <span id="nivel">5</span> de 10</label>
       <input type="range" id="volumen" min="1" max="10" value="5" aria-describedby="horas">
       <output id="horas" for="volumen">24 horas</output>
       <p class="nota" id="uso">Una comida larga y todavía alcanza para mañana.</p>
+    </div>
+  </section>
+
+  <section class="casa" id="casa" aria-labelledby="t-casa">
+    <!-- CAMBIAR: foto de tu producto en una casa, horizontal -->
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1550581190-9c1c48d21d6c?auto=format&fit=crop&w=2200&h=1500&q=70" srcset="https://images.unsplash.com/photo-1550581190-9c1c48d21d6c?auto=format&fit=crop&w=600&h=409&q=70 600w, https://images.unsplash.com/photo-1550581190-9c1c48d21d6c?auto=format&fit=crop&w=1000&h=682&q=70 1000w, https://images.unsplash.com/photo-1550581190-9c1c48d21d6c?auto=format&fit=crop&w=1600&h=1091&q=70 1600w, https://images.unsplash.com/photo-1550581190-9c1c48d21d6c?auto=format&fit=crop&w=2200&h=1500&q=70 2200w" sizes="100vw" width="2200" height="1500" alt="Sala con sillón gris, muro de madera y dos mesas redondas"></figure>
+    <div class="casa-texto"><h2 id="t-casa">Va a donde vas tú, por el asa.</h2></div>
+    <!-- CAMBIAR: confirma los tamaños de cuarto -->
+    <ul class="cuartos">
+      <li><b>En la cocina, en el 3</b><p>Se oye arriba de la campana y todavía puedes platicar.</p></li>
+      <li><b>En la sala, en el 5</b><p>Llena 25 metros cuadrados. Pégala a la pared si quieres más bajo.</p></li>
+      <li><b>En el patio, en el 8</b><p>Alcanza para veinte personas. Al aire libre el bajo se pierde: ponla en una esquina, no en medio.</p></li>
+    </ul>
+  </section>
+
+  <section class="reparar" id="reparar" aria-labelledby="t-reparar">
+    <!-- CAMBIAR: foto de una reparación real -->
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=1000&h=1067&q=70" srcset="https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=600&h=640&q=70 600w, https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=1000&h=1067&q=70 1000w" sizes="(min-width: 860px) 42vw, 100vw" width="1500" height="1600" alt="Manos apretando un tornillo en una tarjeta con capacitores"></figure>
+    <div class="reparar-texto">
+      <h2 id="t-reparar">Todo lo que se gasta se vende suelto.</h2>
+      <p>Con un desarmador de cruz. Cada pieza trae una hoja con dibujos, y si prefieres no abrirla, la arreglamos en el taller por $250 más la pieza.</p>
+      <!-- CAMBIAR: refacciones y precios -->
+      <ul class="piezas">
+        <li><b>Batería</b><span>$420</span><span>Dura unos cinco años de uso diario</span></li>
+        <li><b>Tela del frente</b><span>$260</span><span>Azul, gris o arena</span></li>
+        <li><b>Asa</b><span>$180</span><span>Aluminio, con sus dos tornillos</span></li>
+        <li><b>Perilla</b><span>$90</span><span>Entra a presión</span></li>
+        <li><b>Altavoz grande</b><span>$540</span><span>Se conecta con dos clips, sin soldar</span></li>
+      </ul>
     </div>
   </section>
 
@@ -176,8 +294,25 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
     </dl>
     <p class="fin"><a class="boton" href="mailto:hola@ejemplo.com?subject=Quiero%20una%20Ronda">Comprar por $3,490</a><span class="trato">Dos años de garantía y 30 días para regresarla. No necesitas crear una cuenta.</span></p><!-- CAMBIAR: confirma la política -->
   </section>
+  <section class="dudas" id="dudas" aria-labelledby="t-dudas">
+    <h2 id="t-dudas">Lo que falta por saber</h2>
+    <!-- CAMBIAR: confirma cada respuesta -->
+    <div>
+      <details open><summary>¿Qué trae la caja?</summary><p>La bocina, un cable USB-C de metro y medio y la hoja de piezas. El cargador no viene; sirve el de cualquier celular de 20 W o más.</p></details>
+      <details><summary>¿Se pueden juntar dos?</summary><p>No. Es una sola bocina y la hicimos para sonar completa así. Si buscas estéreo, esta no es.</p></details>
+      <details><summary>¿Funciona conectada?</summary><p>Sí, y no gasta la batería: cuando llega a 80% deja de cargar y usa la corriente directa.</p></details>
+      <details><summary>¿Se escucha con la televisión?</summary><p>Con el cable de 3.5 mm, sin retraso. Por Bluetooth el sonido puede ir un poco tarde.</p></details>
+      <details><summary>¿Cuándo llega?</summary><p>De dos a cinco días hábiles en todo México. Te mandamos la guía el día que sale.</p></details>
+    </div>
+  </section>
 </main>
-<footer><span>Ronda es un producto ficticio, página de muestra.</span><span>Fotos: <a href="https://unsplash.com/@seffen99">@seffen99</a>, en Unsplash.</span></footer>
+<footer>
+  <div><b>Taller Nueve</b><p>Hacemos una sola bocina y las piezas para que dure.</p></div>
+  <nav aria-label="Pie de página"><a href="#sonido">Sonido</a><a href="#reparar">Refacciones</a><a href="#ficha">Ficha técnica</a><a href="#dudas">Dudas</a></nav>
+  <!-- CAMBIAR: contacto y redes -->
+  <div><a href="mailto:hola@ejemplo.com?subject=Quiero%20una%20Ronda">Comprar una Ronda</a><a href="mailto:hola@ejemplo.com?subject=Refacciones">Pedir una refacción</a><a href="mailto:hola@ejemplo.com">hola@ejemplo.com</a></div>
+  <p class="creditos">Producto ficticio, página de muestra. Fotos en Unsplash: <a href="https://unsplash.com/@seffen99">seffen99</a>, <a href="https://unsplash.com/@takeshi2">takeshi2</a>, <a href="https://unsplash.com/@www_erzetich_com">www_erzetich_com</a></p>
+</footer>
 <script>
 const HORAS = [42, 38, 34, 29, 24, 20, 16, 12, 9, 7]; // CAMBIAR: duración medida en cada nivel
 const usos = [[2, 'De fondo mientras trabajas, casi toda la semana.'], [5, 'Una comida larga y todavía alcanza para mañana.'], [8, 'Una fiesta en el patio, completa.'], [10, 'A todo lo que da. Llévate el cable.']];
@@ -190,6 +325,15 @@ function calcular() {
 }
 volumen.addEventListener('input', calcular);
 calcular();
+
+// El menú: se cierra al escoger y marca la sección que se está leyendo
+{
+  const menu = document.getElementById('secciones'), enlaces = [...menu.querySelectorAll('a')];
+  enlaces.forEach(a => a.addEventListener('click', () => menu.matches(':popover-open') && menu.hidePopover()));
+  const mira = new IntersectionObserver(v => v.forEach(x => x.isIntersecting &&
+    enlaces.forEach(a => a.toggleAttribute('data-aqui', a.hash === '#' + x.target.id))), { rootMargin: '-45% 0% -54%' });
+  enlaces.forEach(a => { const s = a.hash && document.getElementById(a.hash.slice(1)); if (s) mira.observe(s); });
+}
 </script>
 </body>
 </html>

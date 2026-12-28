@@ -26,3 +26,9 @@ test('pide que WhatsApp lleve el mensaje escrito', () => {
   assert.ok(avisa('https://wa.me/5210000'));
   assert.ok(!avisa('https://wa.me/5210000?text=Hola'));
 });
+
+test('detecta enlaces del menú que no llevan a ninguna sección', () => {
+  const errores = cuerpo => revisarHtml(`<html lang="es"><title>x</title><meta name="viewport" content="x">${cuerpo}</html>`).errores.join('\n');
+  assert.match(errores('<nav><a href="#precios">Precios</a><a href="#taller">Taller</a></nav><section id="taller"></section>'), /#precios/);
+  assert.equal(errores('<a href="#">Arriba</a><a href="#top">Arriba</a><a href="#men%C3%BA">Menú</a><section id=menú></section>'), '');
+});

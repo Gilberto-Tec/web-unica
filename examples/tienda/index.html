@@ -19,7 +19,7 @@
   --orilla: clamp(1rem, 2.2vw, 2.25rem);
 }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; -webkit-text-size-adjust: 100%; }
 body { background: var(--fondo); color: var(--tinta); font: 400 var(--t-2)/1.45 "Albert Sans", sans-serif; -webkit-font-smoothing: antialiased; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
 ul { list-style: none; padding: 0; }
@@ -28,8 +28,19 @@ a { color: inherit; text-underline-offset: .28em; text-decoration-thickness: 1px
 h1, h2 { font-weight: 500; letter-spacing: -.02em; line-height: 1.15; }
 :focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
 
-header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; min-height: 60px; padding: 0 var(--orilla); background: var(--fondo); }
-header b { font-weight: 600; font-size: var(--t-3); letter-spacing: -.02em; }
+.barra { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 1.5rem; min-height: 60px; padding: 0 var(--orilla); background: var(--fondo); }
+.barra .marca { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; text-decoration: none; font-weight: 600; font-size: var(--t-3); letter-spacing: -.02em; }
+.barra nav[popover] { position: fixed; inset: 60px 0 auto; width: 100%; max-width: none; margin: 0; border: 0; padding: .5rem var(--orilla) 2rem; background: var(--fondo); color: var(--tinta); }
+.barra nav::backdrop { background: #0000008c; }
+.barra nav a { display: flex; align-items: center; min-height: 54px; font-size: var(--t-3); text-decoration: none; }
+.abrir { min-height: 44px; margin-left: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; cursor: pointer; }
+@media (min-width: 900px) {
+  .abrir { display: none; }
+  .barra nav[popover] { position: static; display: flex; gap: 1.6rem; width: auto; margin-left: auto; padding: 0; background: none; color: inherit; }
+  .barra nav a { min-height: 44px; font-size: 1rem; }
+  .barra nav a[data-aqui] { text-decoration: underline; text-decoration-thickness: 2px; }
+}
+@media (hover: hover) { .barra nav a:hover { text-decoration: underline; } }
 #abrir { min-height: 44px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .entrada { display: grid; gap: var(--e3); padding: var(--e3) var(--orilla) var(--e3); }
 h1 { font-size: var(--t-4); letter-spacing: -.03em; line-height: 1.12; max-width: 17em; text-wrap: balance; }
@@ -69,7 +80,51 @@ body:has(#v-calle:checked) .calle { clip-path: inset(0); }
 dl { margin-top: var(--e4); }
 dl div { padding: 1rem 0; border-top: 1px solid var(--linea); }
 dt { font-weight: 500; } dd { margin: 0; color: var(--gris); max-width: 56ch; }
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 3rem; padding: var(--e3) var(--orilla); border-top: 1px solid var(--linea); font-size: var(--t-1); color: var(--gris); }
+/* Las dos pieles */
+.pieles { display: grid; gap: var(--e4) var(--orilla); padding: var(--e6) var(--orilla) 0; }
+.pieles h2, .taller h2, .cual h2, .dudas h2 { font-size: var(--t-4); letter-spacing: -.03em; text-wrap: balance; }
+.pieles figure { height: 84vw; }
+.pieles h3 { margin-top: 1rem; font-size: var(--t-3); font-weight: 500; letter-spacing: -.01em; }
+.pieles li p { margin-top: .3rem; max-width: 44ch; color: var(--gris); }
+
+/* A dónde se va el precio */
+.taller { padding: var(--e6) 0; }
+.taller-fotos { display: grid; gap: var(--orilla); }
+.taller-fotos figure { height: 70vw; }
+.taller-texto { padding: var(--e4) var(--orilla) 0; }
+.taller-texto > p { margin-top: var(--e2); max-width: 46ch; color: var(--gris); }
+.gasto { margin-top: var(--e4); font-variant-numeric: tabular-nums; }
+.gasto div { position: relative; display: flex; justify-content: space-between; gap: 1rem; padding: .9rem 0; border: 0; }
+.gasto div::before { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: calc(var(--p) * 1%); background: var(--verde); }
+.gasto dt { font-weight: 400; } .gasto dd { color: var(--tinta); font-weight: 500; }
+
+/* Cuál me queda */
+.cual { margin-top: var(--e6); background: var(--blanco); padding: var(--e5) var(--orilla); }
+.cual > div > p { margin-top: var(--e2); color: var(--gris); max-width: 40ch; }
+.cual fieldset { flex-wrap: wrap; gap: .6rem; margin-top: var(--e3); }
+.cual fieldset label { padding: 0 1.1rem; border: 1px solid var(--linea); }
+.cual fieldset label:has(:checked) { border-color: var(--tinta); text-decoration: none; }
+.sale { display: grid; gap: var(--e2); margin-top: var(--e4); }
+.sale .foto { aspect-ratio: 5 / 4; }
+.sale h3 { font-size: var(--t-4); font-weight: 500; letter-spacing: -.03em; }
+.sale p { color: var(--gris); }
+.sale .pedir { margin-top: var(--e2); padding: 0 1.5rem; width: fit-content; }
+
+.dudas { padding: 0 var(--orilla) var(--e6); }
+.dudas > div { margin-top: var(--e4); }
+details { border-top: 1px solid var(--linea); }
+details:last-of-type { border-bottom: 1px solid var(--linea); }
+summary { display: flex; justify-content: space-between; gap: 1.5rem; min-height: 52px; padding: 1.05rem 0; cursor: pointer; list-style: none; font-size: var(--t-3); line-height: 1.3; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--gris); }
+details[open] summary::after { content: "–"; }
+details p { padding-bottom: 1.4rem; color: var(--gris); max-width: 54ch; }
+footer { display: grid; gap: var(--e3) 4vw; padding: var(--e5) var(--orilla) var(--e3); border-top: 1px solid var(--linea); color: var(--gris); }
+footer b { font-size: var(--t-3); font-weight: 500; letter-spacing: -.02em; color: var(--tinta); }
+footer div p { margin-top: .5rem; max-width: 34ch; }
+footer nav a, footer div a { display: flex; align-items: center; min-height: 44px; width: fit-content; }
+.creditos { padding-top: var(--e3); border-top: 1px solid var(--linea); font-size: var(--t-1); }
+@media (min-width: 860px) { footer { grid-template-columns: 5fr 3fr 4fr; } .creditos { grid-column: 1 / -1; } }
 
 /* Carrito */
 dialog { width: min(27rem, 100vw); height: 100dvh; max-width: none; max-height: none; margin: 0 0 0 auto; border: 0; padding: 0; background: var(--blanco); color: var(--tinta); }
@@ -107,16 +162,37 @@ dialog:not([open])::backdrop { opacity: 0; }
   .trato { display: grid; grid-template-columns: 5fr 7fr; }
   .trato dl { margin-top: .3rem; }
   dl div { display: grid; grid-template-columns: 2fr 5fr; gap: 1rem; }
+  .pieles { grid-template-columns: 4fr 8fr; }
+  .pieles ul { display: grid; grid-template-columns: 5fr 3fr; gap: var(--orilla); align-items: start; }
+  .pieles figure { height: 38vw; }
+  .pieles li + li figure { height: 26vw; }
+  .taller-fotos { grid-template-columns: 8fr 4fr; align-items: end; }
+  .taller-fotos figure { height: 84svh; }
+  .taller-fotos figure + figure { height: 56svh; }
+  .taller-texto { display: grid; grid-template: auto 1fr / 5fr 7fr; padding-top: var(--e5); }
+  .taller-texto > p { grid-column: 1; }
+  .gasto { grid-column: 2; grid-row: 1 / 3; margin-top: .3rem; }
+  .gasto div { display: flex; }
+  .cual { display: grid; grid-template-columns: 5fr 7fr; gap: var(--orilla); align-items: center; }
+  .sale { grid-template-columns: 7fr 5fr; align-items: end; margin-top: 0; }
+  .dudas { display: grid; grid-template-columns: 5fr 7fr; }
+  .dudas > div { margin-top: .3rem; }
 }
 @media (hover: hover) {
   .dato button:hover { background: var(--tinta); color: #fff; }
   .pedir:hover { background: #12363a; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow: clip; transition: height .3s cubic-bezier(.23, 1, .32, 1), content-visibility .3s allow-discrete; }
+  details[open]::details-content { height: auto; }
   .c5:first-child .foto, .c7:nth-child(2) .foto { animation: descubrir 1s cubic-bezier(.23, 1, .32, 1) both; }
   .c7:nth-child(2) .foto { animation-delay: .12s; }
   @keyframes descubrir { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
   @supports (animation-timeline: view()) {
+    /* Las barras crecen hasta su parte del precio */
+    .gasto div::before { transform-origin: 0 50%; animation: crecer linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+    @keyframes crecer { from { transform: scaleX(0); } }
     .grande figure { overflow: clip; }
     .grande img { animation: acercar linear both; animation-timeline: view(); }
     @keyframes acercar { from { transform: scale(1.25); } to { transform: none; } }
@@ -126,8 +202,13 @@ dialog:not([open])::backdrop { opacity: 0; }
 </style>
 </head>
 <body>
-<header><b>Aldana</b><button type="button" id="abrir">Carrito (<span id="cuenta" aria-live="polite">0</span>)</button></header>
-<main>
+<header class="barra">
+  <a class="marca" href="#inicio">Aldana</a>
+  <nav id="secciones" popover aria-label="Secciones"><a href="#bolsas">Bolsas</a><a href="#cual">Cuál me queda</a><a href="#pieles">La piel</a><a href="#taller">El taller</a><a href="#trato">Envíos y cambios</a><a href="#dudas">Dudas</a></nav>
+  <button type="button" id="abrir">Carrito (<span id="cuenta" aria-live="polite">0</span>)</button>
+  <button class="abrir" type="button" popovertarget="secciones">Menú</button>
+</header>
+<main id="inicio">
   <div class="entrada">
     <h1>Bolsas de piel hechas en León. <span>De la que lleva las llaves a la que lleva el fin de semana.</span></h1>
     <p class="incluye">Envío incluido y 15 días para cambiarla.</p>
@@ -137,7 +218,7 @@ dialog:not([open])::backdrop { opacity: 0; }
     </fieldset>
   </div>
   <!-- CAMBIAR: fotos, nombres, medidas y precios. El carrito lee data-nombre y data-precio de cada botón -->
-  <ul class="catalogo">
+  <ul class="catalogo" id="bolsas">
     <li class="c5">
       <div class="foto">
         <img class="estudio" src="https://images.unsplash.com/photo-1665832102671-74fc84821a3b?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.42&amp;fp-y=0.6&amp;fp-z=1.35&amp;w=1000&amp;h=1108" srcset="https://images.unsplash.com/photo-1665832102671-74fc84821a3b?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.42&amp;fp-y=0.6&amp;fp-z=1.35&amp;w=600&amp;h=665 600w, https://images.unsplash.com/photo-1665832102671-74fc84821a3b?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=0.42&amp;fp-y=0.6&amp;fp-z=1.35&amp;w=1000&amp;h=1108 1000w" sizes="(min-width: 860px) 42vw, 100vw" width="830" height="920" alt="Bolsa azul con cadena, foto de estudio" fetchpriority="high">
@@ -224,6 +305,27 @@ dialog:not([open])::backdrop { opacity: 0; }
     </li>
   </ul>
 
+  <section class="cual" id="cual" aria-labelledby="t-cual">
+    <div>
+      <h2 id="t-cual">¿Qué es lo más grande que cargas?</h2>
+      <p>Escoge una cosa y te decimos cuál la lleva sin forzar el cierre.</p>
+      <!-- CAMBIAR: cada opción lleva el data-id de una bolsa del catálogo -->
+      <fieldset aria-label="Lo más grande que cargas">
+        <label><input type="radio" name="carga" value="cena">Llaves y celular</label>
+        <label><input type="radio" name="carga" value="paseo">Un libro y una botella</label>
+        <label><input type="radio" name="carga" value="cafe">Un suéter</label>
+        <label><input type="radio" name="carga" value="escuela">Tableta y cuadernos</label>
+        <label><input type="radio" name="carga" value="mercado" checked>Laptop de 13</label>
+        <label><input type="radio" name="carga" value="oficina">Laptop de 15</label>
+        <label><input type="radio" name="carga" value="finde">Ropa para dos días</label>
+      </fieldset>
+    </div>
+    <div class="sale" aria-live="polite">
+      <div class="foto"><img id="sale-foto" src="https://images.unsplash.com/photo-1665832102484-9163e4d51ca9?auto=format&fit=crop&w=760&h=950&q=70" width="760" height="950" alt="Bolsa Mercado" loading="lazy"></div>
+      <div><h3 id="sale-nombre">Mercado</h3><p id="sale-dato">Laptop de 13 pulgadas y las compras. 38 × 34 × 16 cm, tirante ancho</p><button type="button" class="pedir" id="sale-boton">Agregar por $3,150</button></div>
+    </div>
+  </section>
+
   <section class="grande">
     <figure><img src="https://images.unsplash.com/photo-1665832102823-166094d10e27?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=.45&amp;fp-y=.62&amp;fp-z=1.5&amp;w=1000&amp;h=1273" srcset="https://images.unsplash.com/photo-1665832102823-166094d10e27?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=.45&amp;fp-y=.62&amp;fp-z=1.5&amp;w=600&amp;h=764 600w, https://images.unsplash.com/photo-1665832102823-166094d10e27?auto=format&amp;fit=crop&amp;q=75&amp;crop=focalpoint&amp;fp-x=.45&amp;fp-y=.62&amp;fp-z=1.5&amp;w=1000&amp;h=1273 1000w" sizes="(min-width: 860px) 50vw, 100vw" width="1100" height="1400" alt="Mujer de espaldas con la bolsa Mercado al hombro" loading="lazy"></figure>
     <div>
@@ -232,7 +334,36 @@ dialog:not([open])::backdrop { opacity: 0; }
     </div>
   </section>
 
-  <section class="trato">
+  <section class="pieles" id="pieles" aria-labelledby="t-pieles">
+    <h2 id="t-pieles">Dos pieles, y por qué usamos cada una</h2>
+    <!-- CAMBIAR: tus materiales y sus fotos -->
+    <ul>
+      <li><figure><img loading="lazy" src="https://images.unsplash.com/photo-1639155363442-a37bcd4aaaff?auto=format&fit=crop&w=1600&h=1318&q=70" srcset="https://images.unsplash.com/photo-1639155363442-a37bcd4aaaff?auto=format&fit=crop&w=600&h=494&q=70 600w, https://images.unsplash.com/photo-1639155363442-a37bcd4aaaff?auto=format&fit=crop&w=1000&h=824&q=70 1000w, https://images.unsplash.com/photo-1639155363442-a37bcd4aaaff?auto=format&fit=crop&w=1600&h=1318&q=70 1600w" sizes="(min-width: 860px) 42vw, 100vw" width="1700" height="1400" alt="Dos pieles color arena dobladas, una lisa y otra afelpada por el reverso"></figure><h3>Flor entera, por fuera</h3><p>La capa de arriba, sin lijar. Conserva los poros y alguna marca del animal, y es la que más dura. Mide 1.8 mm.</p></li>
+      <li><figure><img loading="lazy" src="https://images.unsplash.com/photo-1599568723850-14196ee0f991?auto=format&fit=crop&w=1000&h=917&q=70" srcset="https://images.unsplash.com/photo-1599568723850-14196ee0f991?auto=format&fit=crop&w=600&h=550&q=70 600w, https://images.unsplash.com/photo-1599568723850-14196ee0f991?auto=format&fit=crop&w=1000&h=917&q=70 1000w" sizes="(min-width: 860px) 25vw, 100vw" width="1200" height="1100" alt="Gamuza color café rojizo con pliegues suaves"></figure><h3>Gamuza, por dentro</h3><p>Suave y con agarre: el celular no se resbala al fondo. Se limpia con goma blanca.</p></li>
+    </ul>
+  </section>
+
+  <section class="taller" id="taller" aria-labelledby="t-taller">
+    <div class="taller-fotos">
+      <!-- CAMBIAR: fotos de tu taller -->
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1787070534639-8fc823677aff?auto=format&fit=crop&w=1600&h=1120&q=70" srcset="https://images.unsplash.com/photo-1787070534639-8fc823677aff?auto=format&fit=crop&w=600&h=420&q=70 600w, https://images.unsplash.com/photo-1787070534639-8fc823677aff?auto=format&fit=crop&w=1000&h=700&q=70 1000w, https://images.unsplash.com/photo-1787070534639-8fc823677aff?auto=format&fit=crop&w=1600&h=1120&q=70 1600w" sizes="(min-width: 860px) 66vw, 100vw" width="2000" height="1400" alt="Manos marcando con pluma el contorno de un molde sobre una piel"></figure>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1768550005921-8782adcb798c?auto=format&fit=crop&w=1000&h=1000&q=70" srcset="https://images.unsplash.com/photo-1768550005921-8782adcb798c?auto=format&fit=crop&w=600&h=600&q=70 600w, https://images.unsplash.com/photo-1768550005921-8782adcb798c?auto=format&fit=crop&w=1000&h=1000&q=70 1000w" sizes="(min-width: 860px) 33vw, 100vw" width="1200" height="1200" alt="Persona sentada frente a una mesa de trabajo con piezas y herramienta"></figure>
+    </div>
+    <div class="taller-texto">
+      <h2 id="t-taller">A dónde se van los $2,980 de una Paseo</h2>
+      <p>Una persona la corta, la cose y la termina en día y medio. Hacemos unas treinta bolsas al mes, y por eso a veces hay que esperar un color.</p>
+      <!-- CAMBIAR: tus costos reales; --p es el porcentaje del precio -->
+      <dl class="gasto">
+        <div style="--p: 30.9"><dt>Mano de obra</dt><dd>$920</dd></div>
+        <div style="--p: 26.5"><dt>Renta, máquinas e impuestos</dt><dd>$790</dd></div>
+        <div style="--p: 26.2"><dt>Piel</dt><dd>$780</dd></div>
+        <div style="--p: 10.4"><dt>Herrajes, hilo y gamuza</dt><dd>$310</dd></div>
+        <div style="--p: 6"><dt>Caja y envío</dt><dd>$180</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="trato" id="trato">
     <h2>Antes de comprar</h2>
     <!-- CAMBIAR: confirma cada condición -->
     <dl>
@@ -242,8 +373,25 @@ dialog:not([open])::backdrop { opacity: 0; }
       <div><dt>Cuidado</dt><dd>Paño seco. Si se moja, déjala secar a la sombra y rellena con papel. Crema para piel dos veces al año.</dd></div>
     </dl>
   </section>
+  <section class="dudas" id="dudas" aria-labelledby="t-dudas">
+    <h2 id="t-dudas">Otras dudas</h2>
+    <!-- CAMBIAR: confirma cada respuesta -->
+    <div>
+      <details open><summary>¿Cómo pago?</summary><p>Transferencia o tarjeta, con un enlace que te mandamos por WhatsApp. Nada se cobra antes de que confirmemos que hay existencia.</p></details>
+      <details><summary>¿Tienen tienda para verlas?</summary><p>El taller recibe visitas con cita, de martes a viernes. En León siempre hay una de cada modelo para probártela.</p></details>
+      <details><summary>¿Puedo pedir otro color?</summary><p>Sí, en los modelos que ya hacemos. Tarda tres semanas y se paga la mitad al pedirlo.</p></details>
+      <details><summary>¿Le ponen iniciales?</summary><p>Grabadas en seco, sin costo. Una bolsa con iniciales ya no se puede cambiar.</p></details>
+      <details><summary>¿Venden al mayoreo?</summary><p>Desde seis piezas. Escríbenos y te mandamos la lista.</p></details>
+    </div>
+  </section>
 </main>
-<footer><span>Aldana es una tienda ficticia, página de muestra.</span><span>Fotos: <a href="https://unsplash.com/@visualkamikaze">visualkamikaze</a>, en Unsplash.</span></footer>
+<footer>
+  <div><b>Aldana</b><p>Bolsas de piel hechas en León, Guanajuato, de una en una.</p></div>
+  <nav aria-label="Pie de página"><a href="#bolsas">Bolsas</a><a href="#pieles">La piel</a><a href="#trato">Envíos y cambios</a><a href="#dudas">Dudas</a></nav>
+  <!-- CAMBIAR: contacto y redes -->
+  <div><a href="https://wa.me/520000000000?text=Hola%2C%20tengo%20una%20duda%20sobre%20una%20bolsa.">WhatsApp</a><a href="mailto:hola@ejemplo.com">hola@ejemplo.com</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Le%C3%B3n%2C%20Guanajuato">León, Guanajuato</a></div>
+  <p class="creditos">Tienda ficticia, página de muestra. Fotos en Unsplash: <a href="https://unsplash.com/@visualkamikaze">visualkamikaze</a>, <a href="https://unsplash.com/@cohenberg">cohenberg</a>, <a href="https://unsplash.com/@evomao">evomao</a>, <a href="https://unsplash.com/@divazus">divazus</a>, <a href="https://unsplash.com/@noahkroes">noahkroes</a></p>
+</footer>
 
 <dialog id="carrito" aria-labelledby="t-carrito">
   <div class="caja">
@@ -317,6 +465,28 @@ $('abrir').addEventListener('click', () => $('carrito').showModal());
 $('cerrar').addEventListener('click', () => $('carrito').close());
 $('carrito').addEventListener('click', e => { if (e.target === $('carrito')) $('carrito').close(); });
 pintar();
+
+// Cuál me queda: toma foto, medidas y precio del mismo catálogo
+const elegida = () => document.querySelector('[name=carga]:checked').value;
+function recomendar() {
+  const id = elegida(), li = botones.find(b => b.dataset.id === id).closest('li'), { nombre, precio } = catalogo[id];
+  $('sale-foto').src = li.querySelector('.estudio').src;
+  $('sale-foto').alt = 'Bolsa ' + nombre;
+  $('sale-nombre').textContent = nombre;
+  $('sale-dato').textContent = `${li.querySelector('.cabe').textContent}. ${li.querySelector('.medida').textContent}`;
+  $('sale-boton').textContent = `Agregar por ${pesos(precio)}`;
+}
+document.querySelectorAll('[name=carga]').forEach(r => r.addEventListener('change', recomendar));
+$('sale-boton').addEventListener('click', () => { cambiar(elegida(), 1); $('carrito').showModal(); });
+
+// El menú: se cierra al escoger y marca la sección que se está leyendo
+{
+  const menu = document.getElementById('secciones'), enlaces = [...menu.querySelectorAll('a')];
+  enlaces.forEach(a => a.addEventListener('click', () => menu.matches(':popover-open') && menu.hidePopover()));
+  const mira = new IntersectionObserver(v => v.forEach(x => x.isIntersecting &&
+    enlaces.forEach(a => a.toggleAttribute('data-aqui', a.hash === '#' + x.target.id))), { rootMargin: '-45% 0% -54%' });
+  enlaces.forEach(a => { const s = a.hash && document.getElementById(a.hash.slice(1)); if (s) mira.observe(s); });
+}
 </script>
 </body>
 </html>

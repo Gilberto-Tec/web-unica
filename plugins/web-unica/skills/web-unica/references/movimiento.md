@@ -22,7 +22,7 @@ Antes de animar, completa esta frase: "se mueve para que se vea ___" (la parte d
 | Tienda | Lo agregado viaja al carrito; el carrito entra de lado | 5 |
 | Un objeto con varias partes que explicar | Una foto y la cámara la recorre | 8 |
 | Algo que se abre, gira o cierra | El objeto hace su función | 9 |
-| Un lugar, comida, una sola foto muy buena | La foto se asienta al abrir y nada más | 6 |
+| Un lugar, comida, una sola foto muy buena | La foto se asienta al abrir. Si más abajo hay fuego, comida o textura de cerca, ahí va la 2 | 6 |
 | Un texto con datos clave | Se marcan al pasar | 7 |
 
 ## Reglas

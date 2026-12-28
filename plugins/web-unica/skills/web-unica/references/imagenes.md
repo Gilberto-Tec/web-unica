@@ -9,15 +9,15 @@ Ninguna decisión pesa tanto. Con una buena foto casi no hay que diseñar; con u
 3. **Generadas**, si hay herramienta conectada. Avisa que puede costar y pide permiso. No las presentes como fotos reales del negocio, su comida o su gente.
 4. **El producto como imagen**: una interfaz hecha en HTML, un menú, una conversación, una ficha técnica, una tabla. Con contenido creíble y a buen tamaño.
 
+**Una foto de banco tampoco es el negocio.** Cuando la foto es lo que se compra (la cabaña, el departamento, el trabajo terminado), dilo en la entrega: hay que cambiarla antes de publicar, porque alguien puede pagar creyendo que es esa.
+
 Fotos de Google, Pinterest o de otras marcas, no.
 
-Para elegir, reúne de 8 a 16 direcciones de los resultados (en la página de Unsplash, las imágenes que empiezan con `images.unsplash.com/photo-`; ignora las de Unsplash+) y míralas juntas. La hoja también te da el color de la orilla de cada una, que sirve para el fondo:
+Para elegir, reúne de 8 a 16 direcciones de los resultados (en la página de Unsplash, las imágenes que empiezan con `images.unsplash.com/photo-`; ignora las de Unsplash+), anota de una vez el autor que sale junto a cada una, que va en los créditos, y míralas juntas. La hoja también te da el color de la orilla de cada una, que sirve para el fondo:
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/scripts/revisar.mjs" --fotos "https://images.unsplash.com/photo-ID1?w=640" "https://images.unsplash.com/photo-ID2?w=640" --salida fotos
 ```
-
-Si `${CLAUDE_SKILL_DIR}` no está definida, usa la carpeta donde está SKILL.md.
 
 ## Elegir una serie, no fotos sueltas
 
@@ -32,7 +32,7 @@ Si `${CLAUDE_SKILL_DIR}` no está definida, usa la carpeta donde está SKILL.md.
 - **El fondo de la página sale de la foto.** Toma el color de su orilla y úsalo de fondo: la foto deja de verse pegada.
 - Si aun así se nota la orilla: `mix-blend-mode: lighten` funde un fondo negro con una página oscura; `multiply` con un poco de `brightness()` funde uno blanco con una página clara.
 - El texto nunca pisa al producto. Corre la foto hacia un lado o estrecha la columna de texto hasta que quede libre.
-- Un acercamiento se saca de la misma foto con `&rect=x,y,ancho,alto` en pixeles del original. Pide `?fm=json` para saber cuánto mide (solo te interesan `PixelWidth` y `PixelHeight`) y revisa el recorte en la captura.
+- Un acercamiento se saca de la misma foto con `&rect=x,y,ancho,alto` en pixeles del original. Pide `?fm=json` para saber cuánto mide (solo te interesan `PixelWidth`, `PixelHeight` y `Orientation`: si es de 5 a 8, ancho y alto van al revés) y revisa el recorte en la captura.
 - **Encuadra con intención**: `object-fit: cover` y `object-position` distintos en celular y escritorio, o `<picture>` con dos recortes.
 - ¿Foto apagada? Súbele con `filter: brightness()` y `contrast()` antes de descartarla.
 - Texto sobre foto solo en zona tranquila. Si hace falta, un degradado del color de la foto hacia transparente en esa orilla; nunca un velo gris parejo.

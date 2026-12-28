@@ -21,20 +21,30 @@
   --orilla: clamp(1.25rem, 5vw, 5rem);
 }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 62px; -webkit-text-size-adjust: 100%; }
 body { background: var(--fondo); color: var(--tinta); font: 400 var(--t-2)/1.55 var(--serif); -webkit-font-smoothing: antialiased; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
 a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
 :focus-visible { outline: 2px solid var(--tinta); outline-offset: 4px; }
 ::selection { background: #ffcf9a; color: var(--tinta); }
-h1, h2 { font-weight: 400; letter-spacing: -.028em; line-height: 1.06; text-wrap: balance; }
+h1, h2, h3 { font-weight: 400; letter-spacing: -.028em; line-height: 1.06; text-wrap: balance; }
 h2 { font-size: var(--t-4); }
 .gris { color: var(--gris); }
 .sans, .barra, .boton, table, footer { font-family: var(--sans); }
 
-.barra { display: flex; justify-content: space-between; align-items: center; padding: .75rem var(--orilla); font-size: var(--t-1); }
-.barra a { display: inline-flex; align-items: center; min-height: 44px; }
-.barra a:first-child { font-family: var(--serif); font-size: 1.3rem; letter-spacing: -.02em; text-decoration: none; }
+.barra { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 1.6rem; min-height: 62px; padding: 0 var(--orilla); background: var(--fondo); }
+.barra .marca { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; font-family: var(--serif); font-size: 1.3rem; letter-spacing: -.02em; text-decoration: none; }
+.barra nav[popover] { position: fixed; inset: 62px 0 auto; width: 100%; max-width: none; margin: 0; border: 0; padding: .5rem var(--orilla) 2rem; background: var(--fondo); color: var(--tinta); }
+.barra nav::backdrop { background: #0000008c; }
+.barra nav a { display: flex; align-items: center; min-height: 54px; font-size: var(--t-3); text-decoration: none; }
+.abrir { min-height: 44px; margin-left: auto; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; cursor: pointer; }
+@media (min-width: 900px) {
+  .abrir { display: none; }
+  .barra nav[popover] { position: static; display: flex; gap: 1.4rem; width: auto; margin-left: auto; padding: 0; background: none; color: inherit; }
+  .barra nav a { min-height: 44px; font-size: 1rem; }
+  .barra nav a[data-aqui] { text-decoration: underline; text-decoration-thickness: 2px; }
+}
+@media (hover: hover) { .barra nav a:hover { text-decoration: underline; } }
 .boton { display: inline-flex; align-items: center; min-height: 50px; padding: 0 1.5rem; border-radius: 99px; background: var(--tinta); color: #fff; font-size: 1rem; font-weight: 500; text-decoration: none; transition: background .15s; }
 @media (hover: hover) { .boton:hover { background: #2b4a63; } }
 
@@ -84,7 +94,40 @@ details p { padding-bottom: 1.4rem; color: var(--gris); max-width: 34em; }
 
 .entrar { padding: var(--e6) var(--orilla); border-top: 1px solid var(--linea); }
 .entrar p { margin: var(--e2) 0 var(--e3); max-width: 34em; }
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 3rem; padding: var(--e3) var(--orilla); border-top: 1px solid var(--linea); font-size: var(--t-1); color: var(--gris); }
+/* Quién guía */
+.guia { display: grid; background: #0b0a0a; color: #fff; }
+.guia figure { height: 78vw; }
+.guia-texto { padding: var(--e4) var(--orilla) var(--e5); }
+.guia-texto p { margin-top: var(--e2); max-width: 34em; color: #cbc4bb; }
+
+/* Tres meses */
+.temario { padding: var(--e6) var(--orilla) 0; }
+.meses { display: grid; gap: var(--e4); margin-top: var(--e4); }
+.meses h3 { font-size: var(--t-3); font-weight: 400; letter-spacing: -.015em; line-height: 1.25; }
+.meses ul { list-style: none; padding: 0; margin-top: 1rem; }
+.meses li { padding: .8rem 0; border-top: 1px solid var(--linea); color: var(--gris); }
+
+/* Para quién */
+.para { padding: 0 var(--orilla) var(--e6); }
+.para > figure { height: 70vw; margin: 0 calc(-1 * var(--orilla)); }
+.para-listas { display: grid; gap: var(--e4); margin-top: var(--e4); }
+.para h2 { margin-top: var(--e5); }
+.para h3 { font-size: var(--t-3); font-weight: 400; letter-spacing: -.015em; }
+.para ul { list-style: none; padding: 0; margin-top: 1rem; }
+.para li { padding: .9rem 0; border-top: 1px solid var(--linea); max-width: 36em; }
+
+/* Precio */
+.costo { background: var(--bruma); padding: var(--e5) var(--orilla); }
+.cifra { font-size: clamp(5rem, 3rem + 10vw, 12rem); line-height: .9; letter-spacing: -.055em; }
+.cifra small { font: 400 var(--t-1)/1.5 var(--sans); letter-spacing: 0; color: var(--gris); }
+.costo ul { list-style: none; padding: 0; margin: var(--e4) 0 var(--e3); }
+.costo li { padding: .9rem 0; border-top: 1px solid var(--linea); }
+footer { display: grid; gap: var(--e3) 4vw; padding: var(--e5) var(--orilla) var(--e3); border-top: 1px solid var(--linea); color: var(--gris); }
+footer b { font-size: var(--t-3); font-weight: 500; letter-spacing: -.02em; color: var(--tinta); }
+footer div p { margin-top: .5rem; max-width: 34ch; }
+footer nav a, footer div a { display: flex; align-items: center; min-height: 44px; width: fit-content; }
+.creditos { padding-top: var(--e3); border-top: 1px solid var(--linea); font-size: var(--t-1); }
+@media (min-width: 900px) { footer { grid-template-columns: 5fr 3fr 4fr; } .creditos { grid-column: 1 / -1; } }
 
 @media (min-width: 900px) {
   .mesa { height: 82svh; }
@@ -94,6 +137,17 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
   tbody th { width: 18%; }
   .dudas { grid-template-columns: 1fr 1fr; }
   .dudas figure { height: auto; min-height: 90svh; }
+  .guia { grid-template-columns: 8fr 5fr; }
+  .guia figure { height: 100svh; }
+  .guia-texto { align-self: end; padding-left: 4vw; }
+  .meses { grid-template-columns: repeat(3, 1fr); gap: 3vw; }
+  .para > figure { height: 78svh; margin-right: 0; }
+  .para { padding-right: 0; }
+  .para > figure { width: 84%; margin-left: auto; }
+  .para h2 { max-width: 12em; }
+  .para-listas { grid-template-columns: 5fr 4fr; gap: 6vw; padding-right: var(--orilla); }
+  .costo { display: grid; grid-template-columns: 7fr 5fr; gap: 4vw; align-items: end; }
+  .costo ul { margin-top: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .mesa { overflow: hidden; }
@@ -119,7 +173,11 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
 </style>
 </head>
 <body>
-<header class="barra"><a href="#inicio">Segunda Pregunta</a><a href="#fechas">Próximos martes</a></header>
+<header class="barra">
+  <a class="marca" href="#inicio">Segunda Pregunta</a>
+  <nav id="secciones" popover aria-label="Secciones"><a href="#charla">Un ejemplo</a><a href="#noche">Un martes</a><a href="#guia">Quién guía</a><a href="#temario">Qué se practica</a><a href="#fechas">Fechas</a><a href="#precio">Precio</a><a href="#dudas">Dudas</a></nav>
+  <button class="abrir" type="button" popovertarget="secciones">Menú</button>
+</header>
 
 <main id="inicio">
   <section class="portada">
@@ -132,7 +190,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
   <!-- CAMBIAR: foto propia -->
   <figure class="mesa"><img src="https://images.unsplash.com/photo-1762512346988-045f4d5ad2b3?auto=format&fit=crop&w=2200&q=78" srcset="https://images.unsplash.com/photo-1762512346988-045f4d5ad2b3?auto=format&fit=crop&w=900&q=74 900w, https://images.unsplash.com/photo-1762512346988-045f4d5ad2b3?auto=format&fit=crop&w=2200&q=78 2200w" sizes="100vw" width="2200" height="1467" fetchpriority="high" alt="Mesa larga vista desde arriba con ocho personas trabajando en sus computadoras y cuadernos"></figure>
 
-  <section class="charla" aria-labelledby="t-charla">
+  <section class="charla" id="charla" aria-labelledby="t-charla">
     <div class="charla-cabeza">
       <h2 id="t-charla">Casi todo se decide en la segunda pregunta.</h2>
       <p>Este es un ejercicio como los de la mesa, completo. Una contadora quiere avisar a sus clientes que sube sus precios.</p>
@@ -165,7 +223,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
     </div>
   </section>
 
-  <section class="noche" aria-labelledby="t-noche">
+  <section class="noche" id="noche" aria-labelledby="t-noche">
     <h2 id="t-noche">Un martes cualquiera</h2>
     <ol>
       <li><time datetime="19:30">7:30 pm</time><b>Decir qué traes</b><p>Una frase por persona. Con eso se arman mesas de cuatro.</p></li>
@@ -173,6 +231,27 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
       <li><time datetime="20:15">8:15 pm</time><b>Trabajar en lo tuyo</b><p>Una hora en tu mesa. Quien guía pasa por cada una.</p></li>
       <li><time datetime="21:15">9:15 pm</time><b>Enseñar cómo quedó</b><p>Tres personas muestran su resultado y las preguntas que lo lograron.</p></li>
     </ol>
+  </section>
+
+  <section class="guia" id="guia" aria-labelledby="t-guia">
+    <!-- CAMBIAR: foto de quien guía, en una sesión real -->
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1690788210614-9052cffd8a14?auto=format&fit=crop&w=1600&h=1263&q=70" srcset="https://images.unsplash.com/photo-1690788210614-9052cffd8a14?auto=format&fit=crop&w=600&h=474&q=70 600w, https://images.unsplash.com/photo-1690788210614-9052cffd8a14?auto=format&fit=crop&w=1000&h=789&q=70 1000w, https://images.unsplash.com/photo-1690788210614-9052cffd8a14?auto=format&fit=crop&w=1600&h=1263&q=70 1600w" sizes="(min-width: 900px) 62vw, 100vw" width="1900" height="1500" alt="Dos personas de noche frente a una computadora, una señala la pantalla y la otra toma notas"></figure>
+    <div class="guia-texto">
+      <h2 id="t-guia">Guía alguien que lo usó ese mismo día.</h2>
+      <!-- CAMBIAR: nombre y oficio de quien guía -->
+      <p>Quien está al frente cambia cada mes y siempre tiene otro trabajo: contabilidad, clases, ventas, diseño. Enseña lo que le funcionó y también lo que tuvo que rehacer a mano.</p>
+      <p>Hay una persona de apoyo por cada tres mesas. Si te atoras, no esperas al final.</p>
+    </div>
+  </section>
+
+  <section class="temario" id="temario" aria-labelledby="t-temario">
+    <h2 id="t-temario">Lo que se practica en tres meses</h2>
+    <!-- CAMBIAR: tu temario -->
+    <div class="meses">
+      <div><h3>Primero, pedir bien</h3><ul><li>Dar contexto sin escribir de más</li><li>Pedir que pregunte antes de contestar</li><li>Usar un ejemplo tuyo como modelo</li><li>Escribir como tú hablas</li></ul></div>
+      <div><h3>Después, desconfiar</h3><ul><li>Encontrar el dato inventado</li><li>Pedir la fuente y abrirla</li><li>Quitar nombres y datos de clientes</li><li>Saber cuándo es más rápido a mano</li></ul></div>
+      <div><h3>Al final, repetir</h3><ul><li>Guardar lo que ya funcionó</li><li>Hojas de cálculo y documentos largos</li><li>Una tarea de cada semana, resuelta</li><li>Enseñárselo a tu equipo</li></ul></div>
+    </div>
   </section>
 
   <section class="fechas" id="fechas" aria-labelledby="t-fechas">
@@ -188,14 +267,33 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
     </table>
   </section>
 
-  <section class="dudas" aria-labelledby="t-dudas">
+  <section class="para" id="para" aria-labelledby="t-para">
+    <!-- CAMBIAR: foto del grupo -->
+    <figure><img loading="lazy" src="https://images.unsplash.com/photo-1671055997465-10aa1cc908e1?auto=format&fit=crop&w=1600&h=1024&q=70" srcset="https://images.unsplash.com/photo-1671055997465-10aa1cc908e1?auto=format&fit=crop&w=600&h=384&q=70 600w, https://images.unsplash.com/photo-1671055997465-10aa1cc908e1?auto=format&fit=crop&w=1000&h=640&q=70 1000w, https://images.unsplash.com/photo-1671055997465-10aa1cc908e1?auto=format&fit=crop&w=1600&h=1024&q=70 1600w" sizes="(min-width: 900px) 84vw, 100vw" width="2000" height="1280" alt="Seis personas platicando alrededor de una mesa junto a una ventana, con luz de tarde"></figure>
+    <h2 id="t-para">Para quién sí, y para quién todavía no</h2>
+    <div class="para-listas">
+      <div><h3>Te va a servir si</h3><ul><li>Tienes trabajo de escritorio que se repite cada semana.</li><li>Ya probaste la IA y te pareció que contesta puras generalidades.</li><li>Prefieres practicar con otros que ver videos.</li></ul></div>
+      <div><h3>Mejor busca otra cosa si</h3><ul><li>Quieres programar o entrenar modelos.</li><li>Necesitas un certificado. No damos.</li><li>No puedes separar dos horas seguidas.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="costo" id="precio" aria-labelledby="t-costo">
+    <h2 id="t-costo" class="cifra">$350 <small>al mes. El primer martes no se paga.</small></h2><!-- CAMBIAR: precio -->
+    <div>
+      <ul><li>Todos los martes del mes, los que puedas venir.</li><li>Las grabaciones del caso en vivo.</li><li>El grupo de WhatsApp para dudas entre semana.</li><li>Sin inscripción. Si un mes no vienes, no lo pagues.</li></ul>
+      <a class="boton" href="https://wa.me/525500000000?text=Hola%2C%20quiero%20apartar%20mi%20primer%20martes.">Apartar mi primer martes</a>
+    </div>
+  </section>
+
+  <section class="dudas" id="dudas" aria-labelledby="t-dudas">
     <figure><img loading="lazy" src="https://images.unsplash.com/photo-1769092992447-18050cf9bd26?auto=format&fit=crop&w=1500&q=76" width="1500" height="1000" style="object-position:48% 50%" alt="Tres personas de espaldas estudiando juntas en una biblioteca con lámparas verdes"></figure>
     <div>
       <h2 id="t-dudas">Antes de venir</h2>
-      <details open><summary>¿Cuánto cuesta?</summary><p>Tu primer martes es gratis. Después son $350 al mes y vienes los martes que quieras.<!-- CAMBIAR: precio --></p></details>
-      <details><summary>¿Qué necesito?</summary><p>Una computadora, una cuenta gratuita en el asistente que prefieras y algo pendiente por resolver.</p></details>
+      <details open><summary>¿Qué necesito?</summary><p>Una computadora, una cuenta gratuita en el asistente que prefieras y algo pendiente por resolver.</p></details>
       <details><summary>¿Y si falto?</summary><p>El caso en vivo queda grabado. Las mesas no, para que se pueda hablar de trabajo real.</p></details>
       <details><summary>¿Puedo llevar información de mis clientes?</summary><p>Sin nombres ni datos personales. Los primeros minutos enseñamos a quitarlos.</p></details>
+      <details><summary>¿Qué asistente usan?</summary><p>El que ya tengas. Los ejercicios sirven igual en cualquiera, y cuando uno contesta distinto lo comparamos.</p></details>
+      <details><summary>¿Tengo que hablar frente a todos?</summary><p>No. Dices tu frase al principio y, si quieres, te quedas solo en tu mesa de cuatro.</p></details>
     </div>
   </section>
 
@@ -206,8 +304,21 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
   </section>
 </main>
 <footer>
-  <span>Comunidad ficticia, página de muestra.</span>
-  <span>Fotos en Unsplash: <a href="https://unsplash.com/@hashcode_error">hashcode_error</a>, <a href="https://unsplash.com/@siiog">siiog</a></span>
+  <div><b>Segunda Pregunta</b><p>Una comunidad para usar la IA en el trabajo de todos los días. Martes, 7:30 pm, en línea.</p></div>
+  <nav aria-label="Pie de página"><a href="#noche">Un martes</a><a href="#fechas">Fechas</a><a href="#precio">Precio</a><a href="#dudas">Dudas</a></nav>
+  <!-- CAMBIAR: contacto y redes -->
+  <div><a href="https://wa.me/525500000000?text=Hola%2C%20tengo%20una%20duda.">WhatsApp 55 0000 0000</a><a href="mailto:hola@ejemplo.mx">hola@ejemplo.mx</a></div>
+  <p class="creditos">Comunidad ficticia, página de muestra. Fotos en Unsplash: <a href="https://unsplash.com/@hashcode_error">hashcode_error</a>, <a href="https://unsplash.com/@siiog">siiog</a>, <a href="https://unsplash.com/@nizametdinova">nizametdinova</a>, <a href="https://unsplash.com/@anitamonteiro">anitamonteiro</a></p>
 </footer>
+<script>
+// El menú: se cierra al escoger y marca la sección que se está leyendo
+{
+  const menu = document.getElementById('secciones'), enlaces = [...menu.querySelectorAll('a')];
+  enlaces.forEach(a => a.addEventListener('click', () => menu.matches(':popover-open') && menu.hidePopover()));
+  const mira = new IntersectionObserver(v => v.forEach(x => x.isIntersecting &&
+    enlaces.forEach(a => a.toggleAttribute('data-aqui', a.hash === '#' + x.target.id))), { rootMargin: '-45% 0% -54%' });
+  enlaces.forEach(a => { const s = a.hash && document.getElementById(a.hash.slice(1)); if (s) mira.observe(s); });
+}
+</script>
 </body>
 </html>
